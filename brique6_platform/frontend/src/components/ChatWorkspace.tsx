@@ -834,7 +834,7 @@ export function ChatWorkspace({
                         return;
                       setMemoryBusy(true);
                       try {
-                        await workspace(role, history.id).clearMemory();
+                        await workspace(role, history.id).reset();
                         await refresh();
                       } finally {
                         setMemoryBusy(false);
