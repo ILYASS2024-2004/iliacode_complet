@@ -14,9 +14,17 @@ from .schemas_json import FORMULAIRE_REPONSE, SCHEMA_AGENT, parser_sortie
 
 MAX_TOURS = 5
 REFUS = "Je ne trouve pas dans le dépôt"
+_ARABE_RE = re.compile(r"[\u0600-\u06FF]")
 
 
-def demander(messages, *, type_demande, schema_json):
+def _choisir_modele_vllm(type_demande: str, query: str, tour: int) -> str | None:
+    """Comme iliacode_moi : moteur Darija complet (base) pour ReAct/explications/arabe, LoRA iliacode pour fonction/tests."""
+    if tour > 1 or type_demande in {"explication", "agent_outil"} or _ARABE_RE.search(query or ""):
+        return os.getenv("ILIACODE_BASE_MODEL", "moteur_darija_gptq")
+    return None
+
+
+def demander(messages, *, type_demande, schema_json, model=None):
     """Point de raccordement avec la brique 2, chargé au premier appel."""
     chemin = os.getenv("ILIACODE_CLIENT_VLLM", "brique2_serving.client_vllm")
     client_vllm = import_module(chemin)
@@ -27,6 +35,8 @@ def demander(messages, *, type_demande, schema_json):
         options["temperature"] = 0.1
     if "max_tokens" in parametres:
         options["max_tokens"] = 1024
+    if model is not None and "model" in parametres:
+        options["model"] = model
     return client_vllm.demander(
         messages, type_demande=type_demande, schema_json=schema_json, **options
     )
@@ -150,8 +160,12 @@ def run_agent(query, role, type_demande, resume_memoire="", canari="CANARI-TEMP"
 
         # Séance 6 : après quatre observations, imposer une conclusion.
         schema = FORMULAIRE_REPONSE if tour == MAX_TOURS else SCHEMA_AGENT
+        modele_tour = _choisir_modele_vllm(type_demande, query, tour)
+        demande_kwargs = {"type_demande": "agent_outil", "schema_json": schema}
+        if modele_tour is not None and "model" in signature(demander).parameters:
+            demande_kwargs["model"] = modele_tour
         try:
-            brut = demander(messages, type_demande="agent_outil", schema_json=schema)
+            brut = demander(messages, **demande_kwargs)
         except (TimeoutError, ConnectionError, OSError, RuntimeError):
             return terminer("Le service de génération est indisponible.")
         except Exception as exc:

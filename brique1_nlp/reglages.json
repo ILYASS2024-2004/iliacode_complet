@@ -2,21 +2,25 @@
   "fonction": {
     "temperature": 0.2,
     "top_p": 0.95,
-    "max_tokens": 2048
+    "p_noyau": 0.95,
+    "max_tokens": 1024
   },
   "tests": {
-    "temperature": 0.2,
+    "temperature": 0.6,
     "top_p": 0.95,
-    "max_tokens": 2048
+    "p_noyau": 0.95,
+    "max_tokens": 1024
   },
   "explication": {
     "temperature": 0.7,
-    "top_p": 0.9,
-    "max_tokens": 2048
+    "top_p": 0.95,
+    "p_noyau": 0.95,
+    "max_tokens": 1024
   },
   "agent_outil": {
     "temperature": 0.1,
     "top_p": 0.95,
+    "p_noyau": 0.95,
     "max_tokens": 1024
   }
 }
