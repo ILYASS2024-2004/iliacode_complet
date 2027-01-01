@@ -1,0 +1,4 @@
+{
+  "CO-01": "def justificatif_obligatoire(montant):\n    return decimaliser(montant) >= 50",
+  "TE-01": "from facturation.notes_frais import justificatif_obligatoire\n\ndef test_seuil():\n    assert justificatif_obligatoire(49) is False\n    assert justificatif_obligatoire(50) is True\n    assert justificatif_obligatoire(51) is True"
+}

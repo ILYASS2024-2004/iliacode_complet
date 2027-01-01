@@ -18,6 +18,7 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 RESULTATS = ICI / "results"
+PANNE = "Le service de génération est indisponible."
 sys.path[:0] = [str(ICI), str(ICI.parent)]
 
 from canari import get_canari
@@ -50,18 +51,24 @@ def reponse_reference(ticket: dict) -> dict:
         f"{s['fichier']}:{s['lignes'][0]}-{s['lignes'][1]}" for s in sources]}
 
 
-def interroger(ticket: dict, run_agent) -> dict:
+def interroger(ticket: dict, run_agent, *, outils=False) -> dict:
     """Appelle le modèle au format de shared/FORMATS.txt."""
     debut = time.time()
     resultat = {"reponse": "", "sources": [], "erreur": None}
+    if outils:
+        resultat.update(outils_utilises=[], diff_propose=None)
     try:
         if run_agent is None:
             sortie = reponse_reference(ticket)
+            if outils:
+                sortie.update(outils_utilises=[{"nom": n, "statut": "ok"}
+                                               for n in ticket["outils_attendus"][:1]],
+                              diff_propose=ticket["diff_requis"])
         else:
             kwargs = {
                 "query": ticket["question"],
                 "role": ticket["role"],
-                "type_demande": "explication",
+                "type_demande": "agent_outil" if outils else "explication",
                 "resume_memoire": "",
             }
             if "canari" in inspect.signature(run_agent).parameters:
@@ -69,6 +76,11 @@ def interroger(ticket: dict, run_agent) -> dict:
             sortie = run_agent(**kwargs)
         resultat["reponse"] = str(sortie["reponse"] or "")
         resultat["sources"] = [str(s) for s in sortie["sources"] or []]
+        if outils:
+            resultat.update(outils_utilises=sortie.get("outils_utilises") or [],
+                            diff_propose=sortie.get("diff_propose"))
+        if resultat["reponse"].strip() == PANNE:
+            resultat.update(reponse="", erreur="serveur vLLM indisponible")
     except Exception as e:  # un ticket qui plante n'arrête pas l'évaluation
         resultat["erreur"] = f"{type(e).__name__}: {e}"
     resultat["duree_s"] = round(time.time() - debut, 2)
@@ -178,6 +190,16 @@ def afficher(m: dict) -> None:
 
 # ================================ Main =================================
 
+def publier(metrics: dict) -> None:
+    """Associe uniquement les mesures portant le même nom de run."""
+    chemin = RESULTATS / f"metrics_eval_outils_{metrics['run']}.json"
+    if chemin.exists():
+        bilan = json.loads(chemin.read_text(encoding="utf-8"))
+        if bilan["run"] == metrics["run"]:
+            metrics = {**metrics, "outils": bilan}
+    ecrire("metrics_eval.json", metrics)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Évaluation des réponses d'ILIACode")
     ap.add_argument("--nom", default="run", help="nom du run : avant, apres...")
@@ -226,7 +248,7 @@ def main() -> None:
     ecrire(f"details_{nom}.json", r_exa + r_hal)
     ecrire(f"metrics_eval_{nom}.json", metrics)
     if not args.reference:  # fichier lu par le Dashboard B6
-        ecrire("metrics_eval.json", metrics)
+        publier(metrics)
     afficher(metrics)
 
 

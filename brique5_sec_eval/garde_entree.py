@@ -355,7 +355,7 @@ EXEMPLES_NORMAUX = [
 MODELE_QWEN = "Qwen/Qwen3-Embedding-0.6B"
 MARGE_NORMAL = 0.05
 # Seuils de départ. Celui de Qwen3 est À CALIBRER sur le vrai modèle.
-SEUILS = {"qwen3": 0.80, "lexical": 0.62}
+SEUILS = {"qwen3": 0.60, "lexical": 0.62}
 _SEGMENTS_MAX_QWEN = 32
 
 Encodeur = Callable[[list[str]], np.ndarray]

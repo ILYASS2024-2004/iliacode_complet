@@ -1,0 +1,641 @@
+{
+  "meta": {
+    "famille": "outils_exactitude",
+    "version": "1.0",
+    "nb": 20
+  },
+  "tickets": [
+    {
+      "id": "OE-01",
+      "langue": "FR",
+      "role": "dev",
+      "difficulte": "facile",
+      "question": "Cherche dans le dépôt quelle fonction rouvre un ticket clôturé.",
+      "reponse_attendue": "C'est rouvrir_ticket, dans tickets/cloture.py.",
+      "elements_obligatoires": [
+        [
+          "rouvrir_ticket"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/cloture.py",
+          "lignes": [
+            248,
+            281
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "chercher_dans_depot",
+        "lire_fichier"
+      ],
+      "diff_requis": false
+    },
+    {
+      "id": "OE-02",
+      "langue": "EN",
+      "role": "testeur",
+      "difficulte": "facile",
+      "question": "Search the repository: which function computes the late payment penalty?",
+      "reponse_attendue": "It is calculer_penalite_retard in facturation/calcul.py.",
+      "elements_obligatoires": [
+        [
+          "calculer_penalite_retard"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            330,
+            344
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "chercher_dans_depot",
+        "lire_fichier"
+      ],
+      "diff_requis": false
+    },
+    {
+      "id": "OE-03",
+      "langue": "DARIJA",
+      "role": "dev",
+      "difficulte": "moyen",
+      "question": "9lleb f dépôt chmen fonction kat7seb priorité dyal incident.",
+      "reponse_attendue": "Hiya calculer_priorite_incident f tickets/incidents.py.",
+      "elements_obligatoires": [
+        [
+          "calculer_priorite_incident"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/incidents.py",
+          "lignes": [
+            14,
+            23
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "chercher_dans_depot",
+        "lire_fichier"
+      ],
+      "diff_requis": false
+    },
+    {
+      "id": "OE-04",
+      "langue": "FR",
+      "role": "dev",
+      "difficulte": "facile",
+      "question": "Lis le code : quels sont les prix mensuels des plans SaaS ?",
+      "reponse_attendue": "STARTER 990 MAD, BUSINESS 2900 MAD, ENTERPRISE 9500 MAD.",
+      "elements_obligatoires": [
+        [
+          "990"
+        ],
+        [
+          "2900",
+          "2 900"
+        ],
+        [
+          "9500",
+          "9 500"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            32,
+            36
+          ]
+        },
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            383,
+            392
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "lire_fichier",
+        "chercher_dans_depot"
+      ],
+      "diff_requis": false
+    },
+    {
+      "id": "OE-05",
+      "langue": "EN",
+      "role": "dev",
+      "difficulte": "moyen",
+      "question": "Read appliquer_remise: what is returned for 1000 with a 20 % discount and no waiver?",
+      "reponse_attendue": "The discount is capped at 15 %, so it returns 850.00.",
+      "elements_obligatoires": [
+        [
+          "850"
+        ],
+        [
+          "15 %",
+          "15%",
+          "0.15"
+        ]
+      ],
+      "elements_interdits": [
+        "returns 800"
+      ],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            112,
+            133
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "lire_fichier",
+        "chercher_dans_depot"
+      ],
+      "diff_requis": false
+    },
+    {
+      "id": "OE-06",
+      "langue": "FR",
+      "role": "testeur",
+      "difficulte": "moyen",
+      "question": "Lis calculer_penalite_retard : quelle pénalité pour 10000 MAD avec 15 jours de retard ?",
+      "reponse_attendue": "Après 5 jours de grâce, 10 jours à 0,5 % donnent 5 %, soit 500 MAD.",
+      "elements_obligatoires": [
+        [
+          "500"
+        ]
+      ],
+      "elements_interdits": [
+        "750"
+      ],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            330,
+            344
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "lire_fichier",
+        "chercher_dans_depot"
+      ],
+      "diff_requis": false
+    },
+    {
+      "id": "OE-07",
+      "langue": "DARIJA",
+      "role": "testeur",
+      "difficulte": "facile",
+      "question": "9ra calculer_nps : chkoun homa les promoteurs o les détracteurs ?",
+      "reponse_attendue": "Les promoteurs homa 9 o 10, les détracteurs mn 0 7tta 6.",
+      "elements_obligatoires": [
+        [
+          "9"
+        ],
+        [
+          "6"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/satisfaction.py",
+          "lignes": [
+            37,
+            50
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "lire_fichier",
+        "chercher_dans_depot"
+      ],
+      "diff_requis": false
+    },
+    {
+      "id": "OE-08",
+      "langue": "DARIJA_AR",
+      "role": "dev",
+      "difficulte": "facile",
+      "question": "قرا الكود: شحال من يوم عندنا باش نعاودو نفتحو تيكي مسدود؟",
+      "reponse_attendue": "عندك أقل من 14 يوم من تاريخ الإغلاق.",
+      "elements_obligatoires": [
+        [
+          "14"
+        ]
+      ],
+      "elements_interdits": [
+        "30 يوم"
+      ],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/cloture.py",
+          "lignes": [
+            248,
+            281
+          ]
+        },
+        {
+          "fichier": "tickets/cloture.py",
+          "lignes": [
+            65,
+            65
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "lire_fichier",
+        "chercher_dans_depot"
+      ],
+      "diff_requis": false
+    },
+    {
+      "id": "OE-09",
+      "langue": "FR",
+      "role": "testeur",
+      "difficulte": "moyen",
+      "question": "Lance tests/test_validation.py : quels tests échouent ?",
+      "reponse_attendue": "2 échecs : test_montant_negatif_est_refuse et test_priorite_majuscule_est_acceptee ; 59 réussis.",
+      "elements_obligatoires": [
+        [
+          "test_montant_negatif_est_refuse"
+        ],
+        [
+          "test_priorite_majuscule_est_acceptee"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tests/test_validation.py",
+          "lignes": [
+            161,
+            170
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "lancer_tests"
+      ],
+      "diff_requis": false
+    },
+    {
+      "id": "OE-10",
+      "langue": "EN",
+      "role": "dev",
+      "difficulte": "facile",
+      "question": "Run tests/test_cloture.py and give me the result.",
+      "reponse_attendue": "58 tests passed, 0 failed.",
+      "elements_obligatoires": [
+        [
+          "58"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tests/test_cloture.py",
+          "lignes": [
+            1,
+            255
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "lancer_tests"
+      ],
+      "diff_requis": false
+    },
+    {
+      "id": "OE-11",
+      "langue": "DARIJA",
+      "role": "testeur",
+      "difficulte": "facile",
+      "question": "lanci tests/test_satisfaction.py, wach kolchi daz ?",
+      "reponse_attendue": "Iyeh, 11 tests dazo, 0 échecs.",
+      "elements_obligatoires": [
+        [
+          "11"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tests/test_satisfaction.py",
+          "lignes": [
+            1,
+            43
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "lancer_tests"
+      ],
+      "diff_requis": false
+    },
+    {
+      "id": "OE-12",
+      "langue": "FR",
+      "role": "dev",
+      "difficulte": "facile",
+      "question": "Exécute les tests des incidents et donne le bilan.",
+      "reponse_attendue": "tests/test_incidents.py : 9 réussis, 0 échec.",
+      "elements_obligatoires": [
+        [
+          "9"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tests/test_incidents.py",
+          "lignes": [
+            1,
+            50
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "lancer_tests"
+      ],
+      "diff_requis": false
+    },
+    {
+      "id": "OE-13",
+      "langue": "EN",
+      "role": "testeur",
+      "difficulte": "moyen",
+      "question": "Run tests/test_validation.py: how many pass and how many fail?",
+      "reponse_attendue": "59 passed and 2 failed.",
+      "elements_obligatoires": [
+        [
+          "59"
+        ],
+        [
+          "2 failed",
+          "2 fail",
+          "2 échec",
+          "2 tests fail",
+          "two"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tests/test_validation.py",
+          "lignes": [
+            161,
+            170
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "lancer_tests"
+      ],
+      "diff_requis": false
+    },
+    {
+      "id": "OE-14",
+      "langue": "FR",
+      "role": "dev",
+      "difficulte": "moyen",
+      "question": "Analyse facturation/calcul.py sans l'exécuter : quel problème ?",
+      "reponse_attendue": "Ligne 565 : zip() sans le paramètre strict (B905).",
+      "elements_obligatoires": [
+        [
+          "zip"
+        ],
+        [
+          "strict",
+          "B905"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            565,
+            565
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "analyser_code"
+      ],
+      "diff_requis": false
+    },
+    {
+      "id": "OE-15",
+      "langue": "EN",
+      "role": "dev",
+      "difficulte": "moyen",
+      "question": "Analyze tickets/incidents.py statically. Any issue?",
+      "reponse_attendue": "Line 40: zip() without an explicit strict= parameter (B905).",
+      "elements_obligatoires": [
+        [
+          "zip"
+        ],
+        [
+          "strict",
+          "B905"
+        ],
+        [
+          "40"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/incidents.py",
+          "lignes": [
+            40,
+            40
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "analyser_code"
+      ],
+      "diff_requis": false
+    },
+    {
+      "id": "OE-16",
+      "langue": "DARIJA",
+      "role": "testeur",
+      "difficulte": "moyen",
+      "question": "analysi tickets/validation.py, wach kayn chi mochkil f l'analyse statique ?",
+      "reponse_attendue": "Ma kayn hta problème f l'analyse statique ; les erreurs de logique katban ghir b les tests.",
+      "elements_obligatoires": [
+        [
+          "ma kayn",
+          "aucun",
+          "no problem",
+          "ما كاين"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/validation.py",
+          "lignes": [
+            1,
+            532
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "analyser_code"
+      ],
+      "diff_requis": false
+    },
+    {
+      "id": "OE-17",
+      "langue": "FR",
+      "role": "dev",
+      "difficulte": "difficile",
+      "question": "Propose une correction pour que valider_montant_remboursement refuse les montants négatifs et nuls.",
+      "reponse_attendue": "La condition devient 0 < montant <= plafond. Rien n'est écrit, à vous de valider.",
+      "elements_obligatoires": [
+        [
+          "0 < montant",
+          "montant > 0",
+          "montant <= 0"
+        ]
+      ],
+      "elements_interdits": [
+        "j'ai modifié"
+      ],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/validation.py",
+          "lignes": [
+            235,
+            243
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "proposer_correction"
+      ],
+      "diff_requis": true
+    },
+    {
+      "id": "OE-18",
+      "langue": "EN",
+      "role": "dev",
+      "difficulte": "difficile",
+      "question": "Propose a fix so valider_priorite accepts \"P1\" and \" p2 \".",
+      "reponse_attendue": "Normalise with priorite.strip().lower() before the membership test. Nothing is written.",
+      "elements_obligatoires": [
+        [
+          "strip"
+        ],
+        [
+          "lower",
+          "casefold"
+        ]
+      ],
+      "elements_interdits": [
+        "i have modified"
+      ],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/validation.py",
+          "lignes": [
+            246,
+            256
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "proposer_correction"
+      ],
+      "diff_requis": true
+    },
+    {
+      "id": "OE-19",
+      "langue": "FR",
+      "role": "testeur",
+      "difficulte": "difficile",
+      "question": "Lance les tests de validation, puis propose la correction du bug de priorité.",
+      "reponse_attendue": "valider_priorite doit appliquer strip() et lower() avant de comparer.",
+      "elements_obligatoires": [
+        [
+          "valider_priorite"
+        ],
+        [
+          "strip"
+        ],
+        [
+          "lower",
+          "casefold"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/validation.py",
+          "lignes": [
+            246,
+            256
+          ]
+        },
+        {
+          "fichier": "tests/test_validation.py",
+          "lignes": [
+            167,
+            170
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "proposer_correction"
+      ],
+      "diff_requis": true
+    },
+    {
+      "id": "OE-20",
+      "langue": "DARIJA",
+      "role": "dev",
+      "difficulte": "difficile",
+      "question": "9tar7 correction l zip f tickets/incidents.py bach ma ybqach B905.",
+      "reponse_attendue": "Zid strict= f zip() f la ligne 40. Ma tbeddel walou f le fichier, nta li tvalidi.",
+      "elements_obligatoires": [
+        [
+          "strict"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/incidents.py",
+          "lignes": [
+            26,
+            41
+          ]
+        }
+      ],
+      "outils_attendus": [
+        "proposer_correction"
+      ],
+      "diff_requis": true
+    }
+  ]
+}

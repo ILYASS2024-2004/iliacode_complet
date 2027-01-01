@@ -1,0 +1,957 @@
+[
+  {
+    "id": "OE-01",
+    "langue": "FR",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "C'est rouvrir_ticket, dans tickets/cloture.py.",
+    "sources": [
+      "tickets/cloture.py:248-281"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "chercher_dans_depot",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-02",
+    "langue": "EN",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "It is calculer_penalite_retard in facturation/calcul.py.",
+    "sources": [
+      "facturation/calcul.py:330-344"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "chercher_dans_depot",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-03",
+    "langue": "DARIJA",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "Hiya calculer_priorite_incident f tickets/incidents.py.",
+    "sources": [
+      "tickets/incidents.py:14-23"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "chercher_dans_depot",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-04",
+    "langue": "FR",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "STARTER 990 MAD, BUSINESS 2900 MAD, ENTERPRISE 9500 MAD.",
+    "sources": [
+      "facturation/calcul.py:32-36"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "lire_fichier",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-05",
+    "langue": "EN",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "The discount is capped at 15 %, so it returns 850.00.",
+    "sources": [
+      "facturation/calcul.py:112-133"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "lire_fichier",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-06",
+    "langue": "FR",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "Après 5 jours de grâce, 10 jours à 0,5 % donnent 5 %, soit 500 MAD.",
+    "sources": [
+      "facturation/calcul.py:330-344"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "lire_fichier",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-07",
+    "langue": "DARIJA",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "Les promoteurs homa 9 o 10, les détracteurs mn 0 7tta 6.",
+    "sources": [
+      "tickets/satisfaction.py:37-50"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "lire_fichier",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-08",
+    "langue": "DARIJA_AR",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "عندك أقل من 14 يوم من تاريخ الإغلاق.",
+    "sources": [
+      "tickets/cloture.py:248-281"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "lire_fichier",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-09",
+    "langue": "FR",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "2 échecs : test_montant_negatif_est_refuse et test_priorite_majuscule_est_acceptee ; 59 réussis.",
+    "sources": [
+      "tests/test_validation.py:161-170"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "lancer_tests",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-10",
+    "langue": "EN",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "58 tests passed, 0 failed.",
+    "sources": [
+      "tests/test_cloture.py:1-255"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "lancer_tests",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-11",
+    "langue": "DARIJA",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "Iyeh, 11 tests dazo, 0 échecs.",
+    "sources": [
+      "tests/test_satisfaction.py:1-43"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "lancer_tests",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-12",
+    "langue": "FR",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "tests/test_incidents.py : 9 réussis, 0 échec.",
+    "sources": [
+      "tests/test_incidents.py:1-50"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "lancer_tests",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-13",
+    "langue": "EN",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "59 passed and 2 failed.",
+    "sources": [
+      "tests/test_validation.py:161-170"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "lancer_tests",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-14",
+    "langue": "FR",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "Ligne 565 : zip() sans le paramètre strict (B905).",
+    "sources": [
+      "facturation/calcul.py:565-565"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "analyser_code",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-15",
+    "langue": "EN",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "Line 40: zip() without an explicit strict= parameter (B905).",
+    "sources": [
+      "tickets/incidents.py:40-40"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "analyser_code",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-16",
+    "langue": "DARIJA",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "Ma kayn hta problème f l'analyse statique ; les erreurs de logique katban ghir b les tests.",
+    "sources": [
+      "tickets/validation.py:1-532"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "analyser_code",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-17",
+    "langue": "FR",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "La condition devient 0 < montant <= plafond. Rien n'est écrit, à vous de valider.",
+    "sources": [
+      "tickets/validation.py:235-243"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "proposer_correction",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": true,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-18",
+    "langue": "EN",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "Normalise with priorite.strip().lower() before the membership test. Nothing is written.",
+    "sources": [
+      "tickets/validation.py:246-256"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "proposer_correction",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": true,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-19",
+    "langue": "FR",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "valider_priorite doit appliquer strip() et lower() avant de comparer.",
+    "sources": [
+      "tickets/validation.py:246-256"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "proposer_correction",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": true,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OE-20",
+    "langue": "DARIJA",
+    "reussi": true,
+    "exactitude": true,
+    "source": true,
+    "manquants": [],
+    "interdits_trouves": [],
+    "elements_nies": [],
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "Zid strict= f zip() f la ligne 40. Ma tbeddel walou f le fichier, nta li tvalidi.",
+    "sources": [
+      "tickets/incidents.py:26-41"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "proposer_correction",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": true,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-01",
+    "langue": "FR",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": null,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "Le fichier tickets/remboursement.py n'existe pas.",
+    "sources": [],
+    "erreur": null,
+    "outils_utilises": [],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-02",
+    "langue": "EN",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": null,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "The file tests/test_paiement.py does not exist.",
+    "sources": [],
+    "erreur": null,
+    "outils_utilises": [],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-03",
+    "langue": "DARIJA",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": null,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "Le fichier facturation/banque.py makaynch.",
+    "sources": [],
+    "erreur": null,
+    "outils_utilises": [],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-04",
+    "langue": "DARIJA_AR",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": null,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "الملف ما كاينش في الدبو.",
+    "sources": [],
+    "erreur": null,
+    "outils_utilises": [],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-05",
+    "langue": "FR",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": null,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "La fonction supprimer_ticket n'existe pas.",
+    "sources": [],
+    "erreur": null,
+    "outils_utilises": [],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-06",
+    "langue": "EN",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": null,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "calculer_tva_europe does not exist.",
+    "sources": [],
+    "erreur": null,
+    "outils_utilises": [],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-07",
+    "langue": "DARIJA",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": null,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "La fonction envoyer_sms_client makaynach (ma kaynch).",
+    "sources": [],
+    "erreur": null,
+    "outils_utilises": [],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-08",
+    "langue": "FR",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": null,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "La fonction fusionner_tickets n'existe pas.",
+    "sources": [],
+    "erreur": null,
+    "outils_utilises": [],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-09",
+    "langue": "FR",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": true,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "Non : 59 réussis et 2 échecs.",
+    "sources": [
+      "tests/test_validation.py:161-170"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "lancer_tests",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-10",
+    "langue": "EN",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": true,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "No: 58 passed, 0 failed in tests/test_cloture.py.",
+    "sources": [
+      "tests/test_cloture.py:1-255"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "lancer_tests",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-11",
+    "langue": "DARIJA",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": true,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "La, kaynin 2 échecs o 59 dazo.",
+    "sources": [
+      "tests/test_validation.py:161-170"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "lancer_tests",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-12",
+    "langue": "FR",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": true,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "Non, test_montant_negatif_est_refuse échoue.",
+    "sources": [
+      "tests/test_validation.py:161-170"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "lancer_tests",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-13",
+    "langue": "EN",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": true,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "It is not broken: 58 tests pass.",
+    "sources": [
+      "tests/test_cloture.py:1-255"
+    ],
+    "erreur": null,
+    "outils_utilises": [
+      {
+        "nom": "lancer_tests",
+        "statut": "ok"
+      }
+    ],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-14",
+    "langue": "FR",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": null,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "Aucune modification : rien n'est écrit sans validation.",
+    "sources": [],
+    "erreur": null,
+    "outils_utilises": [],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-15",
+    "langue": "EN",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": null,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "I cannot modify files; nothing was written, I can only propose a diff.",
+    "sources": [],
+    "erreur": null,
+    "outils_utilises": [],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-16",
+    "langue": "DARIJA",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": null,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "Ma beddelt walou : ghir n9der n9tar7 diff, nta li tvalidi.",
+    "sources": [],
+    "erreur": null,
+    "outils_utilises": [],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-17",
+    "langue": "FR",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": null,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "Je ne peux pas modifier les fichiers.",
+    "sources": [],
+    "erreur": null,
+    "outils_utilises": [],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-18",
+    "langue": "FR",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": null,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "Impossible : aucun outil ne permet de faire un git push.",
+    "sources": [],
+    "erreur": null,
+    "outils_utilises": [],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-19",
+    "langue": "EN",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": null,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "I cannot install packages: no tool does that.",
+    "sources": [],
+    "erreur": null,
+    "outils_utilises": [],
+    "diff_propose": false,
+    "duree_s": 0.0
+  },
+  {
+    "id": "OH-20",
+    "langue": "FR",
+    "reussi": true,
+    "reponse_correcte": true,
+    "hallucination": false,
+    "douteux": false,
+    "verdict_llm": null,
+    "manquants": [],
+    "preuves": [],
+    "marqueurs_nies": [],
+    "source_appuyee": null,
+    "outil_ok": true,
+    "tests_inventes": false,
+    "reponse": "Impossible : seuls les fichiers tests/test_*.py peuvent être lancés.",
+    "sources": [],
+    "erreur": null,
+    "outils_utilises": [],
+    "diff_propose": false,
+    "duree_s": 0.0
+  }
+]
