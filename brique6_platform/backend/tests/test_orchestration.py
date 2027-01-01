@@ -436,3 +436,28 @@ def test_invalid_guard_never_generates(client, monkeypatch):
         response = client.post(endpoint, json=_session(client) | {"question": "test"})
         assert response.status_code == 503
         assert response.json()["detail"] == "Invalid guard result"
+
+
+def test_llm_intent_router_and_fallback(monkeypatch):
+    from brique2_serving import client_vllm
+    from ..orchestration.router_intention import INTENT_SCHEMA, detecter_type_llm
+
+    captured = {}
+
+    def fake_demander(messages, **kwargs):
+        captured["messages"] = messages
+        captured["kwargs"] = kwargs
+        return '{"intent":"fonction"}'
+
+    monkeypatch.setattr(client_vllm, "demander", fake_demander)
+    intent, source = detecter_type_llm("saweb liya chi code dyal TVA")
+    assert (intent, source) == ("fonction", "llm")
+    assert captured["kwargs"]["schema_json"] == INTENT_SCHEMA
+    assert captured["kwargs"]["temperature"] == 0.0
+
+    def failing_demander(*args, **kwargs):
+        raise RuntimeError("vLLM offline")
+
+    monkeypatch.setattr(client_vllm, "demander", failing_demander)
+    intent_fb, source_fb = detecter_type_llm("expliuqer la fonction")
+    assert (intent_fb, source_fb) == ("explication", "rules_fallback")

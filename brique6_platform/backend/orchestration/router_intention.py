@@ -1,6 +1,31 @@
+import json
+import os
 import re
 
 from ..config import SETTINGS
+
+VALID_INTENTS = ("fonction", "tests", "explication", "agent_outil")
+
+INTENT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "intent": {"type": "string", "enum": list(VALID_INTENTS)},
+    },
+    "required": ["intent"],
+    "additionalProperties": False,
+}
+
+_INTENT_SYSTEM_PROMPT = (
+    "Tu es le routeur d'intention d'ILIACode. Classe la demande utilisateur "
+    "(FR, EN, Darija ou Arabe, même avec fautes d'orthographe) dans EXACTEMENT une catégorie :\n"
+    "- agent_outil : exécuter/lancer pytest, corriger/patcher un bug dans un fichier, "
+    "chercher/lister/lire un fichier ou un ticket précis du dépôt.\n"
+    "- tests : écrire, générer ou concevoir des tests unitaires / pytest / cas de test.\n"
+    "- fonction : écrire, créer, coder ou implémenter une fonction, classe ou script.\n"
+    "- explication : expliquer du code, résumer, répondre à une question conceptuelle, "
+    "saluer ou discuter.\n"
+    'Réponds uniquement en JSON : {"intent":"..."}'
+)
 
 _AGENT_OUTIL_RE = re.compile(
     r"\b(?:run|lance\w*|ex[ée]cut\w*|pytest|corrig\w*|fix\w*|patch\w*|r[ée]par\w*|"
@@ -48,6 +73,45 @@ def detecter_type(question: str) -> str:
     return "explication"
 
 
+def detecter_type_llm(question: str, *, timeout: float = 4.0) -> tuple[str, str]:
+    """Classifie l'intention via vLLM avec JSON Schema déterministe (repli regex si indisponible)."""
+    text = (question or "").strip()
+    if not text:
+        return "explication", "rules_fallback"
+    try:
+        from brique2_serving.client_vllm import demander
+        import shared.config as shared_config
+
+        url_vllm = os.getenv("URL_COLAB_VLLM") or getattr(
+            shared_config, "URL_COLAB_VLLM", "http://127.0.0.1:8000/v1"
+        )
+        api_key = os.getenv("CLE_ILIACODE") or getattr(
+            shared_config, "CLE_ILIACODE", ""
+        )
+        raw = demander(
+            [
+                {"role": "system", "content": _INTENT_SYSTEM_PROMPT},
+                {"role": "user", "content": text[:1000]},
+            ],
+            type_demande="agent_outil",
+            schema_json=INTENT_SCHEMA,
+            schema_name="iliacode_intent",
+            temperature=0.0,
+            max_tokens=24,
+            timeout=timeout,
+            url_vllm=url_vllm,
+            api_key=api_key,
+            reglages_path=SETTINGS,
+        )
+        parsed = json.loads(raw)
+        intent = parsed.get("intent") if isinstance(parsed, dict) else None
+        if intent in VALID_INTENTS:
+            return intent, "llm"
+    except Exception:
+        pass
+    return detecter_type(text), "rules_fallback"
+
+
 def parameters(intent):
     from brique2_serving.client_vllm import charger_reglages
 
@@ -64,9 +128,15 @@ def resolve_policy(
     requested_top_p: float | None = None,
     requested_max_tokens: int | None = None,
     configured_max_tokens: int | None = None,
+    detected_override: str | None = None,
+    router_source: str = "rules",
 ) -> dict:
     """Resolve intent and sampling parameters in one place without inventing unknown engine facts."""
-    detected_intent = detecter_type(question)
+    detected_intent = (
+        detected_override
+        if detected_override in VALID_INTENTS
+        else detecter_type(question)
+    )
     resolved_intent = requested_intent or detected_intent
     resolved_params = dict(parameters(resolved_intent))
     if requested_temperature is not None:
@@ -100,6 +170,7 @@ def resolve_policy(
             "requested_intent": requested_intent,
             "detected_intent": detected_intent,
             "resolved_intent": resolved_intent,
+            "router_source": "user" if requested_intent else router_source,
             "generation_profile": generation_profile,
             "model_requested": model_name if active_mode == "api_demo" else None,
             "max_tokens_effective": effective_max_tokens,

@@ -14,7 +14,7 @@ from ..rbac import allowed
 from ..storage.audit import clean, log, sanitize_fields
 from ..storage.memory_manager import database, persist, session
 from .orchestrateur import Chat, provider, update_memory
-from .router_intention import resolve_policy
+from .router_intention import detecter_type_llm, resolve_policy
 
 
 def _authorized(ref, role, active):
@@ -121,6 +121,14 @@ def prepare_chat(req, user, tasks, provider_factory=provider, summarize=update_m
 
     route_started = monotonic()
     model_name = _active_model(req, active_mode)
+    detected_override = None
+    router_source = "rules"
+    if (
+        active_mode == "sovereign"
+        and req.type_demande is None
+        and guard["verdict"] == "SAFE"
+    ):
+        detected_override, router_source = detecter_type_llm(q)
     routing = resolve_policy(
         q,
         req.type_demande,
@@ -130,6 +138,8 @@ def prepare_chat(req, user, tasks, provider_factory=provider, summarize=update_m
         requested_top_p=req.top_p,
         requested_max_tokens=req.max_tokens,
         configured_max_tokens=api_max_tokens() if active_mode == "api_demo" else None,
+        detected_override=detected_override,
+        router_source=router_source,
     )
     intent = routing["intent"]
     _observe_stage(metrics, "routing", active_mode, route_started)
