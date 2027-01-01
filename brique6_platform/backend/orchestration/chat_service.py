@@ -70,7 +70,13 @@ def _recent_turns(db, sid: str, limit: int = 4) -> list[dict]:
         if parsed.get("verdict_securite") == "SAFE" and isinstance(
             parsed.get("reponse"), str
         ):
-            turns.append({"question": question, "reponse": parsed["reponse"]})
+            turns.append(
+                {
+                    "question": question,
+                    "reponse": parsed["reponse"],
+                    "sources": parsed.get("sources") or [],
+                }
+            )
     return turns
 
 
@@ -98,7 +104,7 @@ def prepare_chat(req, user, tasks, provider_factory=provider, summarize=update_m
 
     with database() as db:
         row = session(db, user, req.role, req.session_id)
-        if active_mode == "api_demo":
+        if active_mode in {"api_demo", "sovereign"}:
             row["recent_turns"] = _recent_turns(db, req.session_id, limit=4)
 
     prep_started = monotonic()

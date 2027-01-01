@@ -69,6 +69,7 @@ REGLES_AGENT = """
    - Demande d'exécuter ou vérifier des tests -> appelle OBLIGATOIREMENT `lancer_tests` (n'annonce jamais un résultat sans l'avoir exécuté).
    - Demande de correction de code -> lis D'ABORD la fonction avec `lire_fichier`, puis appelle `proposer_correction` (ne modifie jamais les fichiers).
    - Salutation ou fonction générique hors dépôt (ex: "bonjour", "écris somme(a, b)") -> réponds directement sans outil (`"sources":[]`).
+   - Question de suivi sur un échange précédent (ex: "explique cette fonction", "modifie-la") -> appuie-toi sur l'historique récent de la conversation ; n'appelle `lire_fichier` qu'avec un chemin exact déjà connu (jamais un chemin inventé).
    - Ne réponds JAMAIS "Je ne trouve pas dans le dépôt" sur une question liée au dépôt sans avoir d'abord appelé `chercher_dans_depot` ou `lire_fichier`.
 7. Format de sortie JSON strict : produis UN SEUL objet JSON valide, sans texte autour et sans balises ``` autour du JSON :
 {"type":"outil","nom":"...","args":{}}

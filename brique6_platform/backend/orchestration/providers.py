@@ -454,10 +454,30 @@ class SovereignProvider:
         def report(event):
             loop.call_soon_threadsafe(queue.put_nowait, event)
 
+        historique = []
+        for turn in row.get("recent_turns", []):
+            q_prev = (turn.get("question") or "").strip()
+            a_prev = (turn.get("reponse") or "").strip()
+            if not q_prev or not a_prev:
+                continue
+            srcs = [s for s in (turn.get("sources") or []) if isinstance(s, str)]
+            if srcs:
+                a_prev = f"{a_prev}\nSources: {', '.join(srcs[:5])}"
+            historique.append({"role": "user", "content": q_prev})
+            historique.append({"role": "assistant", "content": a_prev})
+
         async def run():
             try:
-                return await blocking(run_agent, query=q, role=req.role, type_demande=intent,
-                                      resume_memoire=row["summary"], canari=get_canari(), on_activity=report)
+                return await blocking(
+                    run_agent,
+                    query=q,
+                    role=req.role,
+                    type_demande=intent,
+                    resume_memoire=row["summary"],
+                    historique=historique,
+                    canari=get_canari(),
+                    on_activity=report,
+                )
             finally:
                 queue.put_nowait(None)
 
