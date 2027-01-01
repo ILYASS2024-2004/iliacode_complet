@@ -18,10 +18,12 @@ _ARABE_RE = re.compile(r"[\u0600-\u06FF]")
 
 
 def _choisir_modele_vllm(type_demande: str, query: str, tour: int) -> str | None:
-    """Comme iliacode_moi : moteur Darija complet (base) pour ReAct/explications/arabe, LoRA iliacode pour fonction/tests."""
-    if tour > 1 or type_demande in {"explication", "agent_outil"} or _ARABE_RE.search(query or ""):
-        return os.getenv("ILIACODE_BASE_MODEL", "moteur_darija_gptq")
-    return None
+    """Utilise moteur_darija_gptq pour la boucle ReAct JSON (evite le biais 92% outil du LoRA SFT)."""
+    if os.getenv("ILIACODE_USE_LORA_IN_AGENT") == "1":
+        if tour > 1 or type_demande in {"explication", "agent_outil"} or _ARABE_RE.search(query or ""):
+            return os.getenv("ILIACODE_BASE_MODEL", "moteur_darija_gptq")
+        return None
+    return os.getenv("ILIACODE_BASE_MODEL", "moteur_darija_gptq")
 
 
 def demander(messages, *, type_demande, schema_json, model=None):
