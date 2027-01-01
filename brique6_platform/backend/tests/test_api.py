@@ -657,6 +657,10 @@ def test_sovereign_adapter_contract_with_local_doubles(client, monkeypatch):
         "role": "dev",
         "type_demande": "tests",
         "resume_memoire": "Previous review.",
+        "historique": [
+            {"role": "user", "content": "Explain the validation."},
+            {"role": "assistant", "content": "Reviewed."},
+        ],
     }
 
 
