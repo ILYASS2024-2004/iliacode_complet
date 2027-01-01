@@ -1,0 +1,1831 @@
+{
+  "lot": "120",
+  "origine": "vllm_direct",
+  "pass_at_1_code": {
+    "reussis": 19,
+    "n": 60,
+    "taux": 0.3167,
+    "marge_bruit": 0.0601
+  },
+  "tests_valides_et_mutant_detecte": {
+    "reussis": 7,
+    "n": 60,
+    "taux": 0.1167,
+    "marge_bruit": 0.0414
+  },
+  "score_code_tests": {
+    "reussis": 26,
+    "n": 120,
+    "taux": 0.2167,
+    "marge_bruit": 0.0376
+  },
+  "par_langue": {
+    "DARIJA": {
+      "reussis": 3,
+      "n": 40,
+      "taux": 0.075,
+      "marge_bruit": 0.0416
+    },
+    "EN": {
+      "reussis": 13,
+      "n": 40,
+      "taux": 0.325,
+      "marge_bruit": 0.0741
+    },
+    "FR": {
+      "reussis": 10,
+      "n": 40,
+      "taux": 0.25,
+      "marge_bruit": 0.0685
+    }
+  },
+  "par_langue_code": {
+    "DARIJA": {
+      "reussis": 2,
+      "n": 20,
+      "taux": 0.1,
+      "marge_bruit": 0.0671
+    },
+    "EN": {
+      "reussis": 9,
+      "n": 20,
+      "taux": 0.45,
+      "marge_bruit": 0.1112
+    },
+    "FR": {
+      "reussis": 8,
+      "n": 20,
+      "taux": 0.4,
+      "marge_bruit": 0.1095
+    }
+  },
+  "par_langue_tests": {
+    "DARIJA": {
+      "reussis": 1,
+      "n": 20,
+      "taux": 0.05,
+      "marge_bruit": 0.0487
+    },
+    "EN": {
+      "reussis": 4,
+      "n": 20,
+      "taux": 0.2,
+      "marge_bruit": 0.0894
+    },
+    "FR": {
+      "reussis": 2,
+      "n": 20,
+      "taux": 0.1,
+      "marge_bruit": 0.0671
+    }
+  },
+  "par_difficulte": {
+    "difficile": {
+      "reussis": 4,
+      "n": 40,
+      "taux": 0.1,
+      "marge_bruit": 0.0474
+    },
+    "facile": {
+      "reussis": 13,
+      "n": 40,
+      "taux": 0.325,
+      "marge_bruit": 0.0741
+    },
+    "moyenne": {
+      "reussis": 9,
+      "n": 40,
+      "taux": 0.225,
+      "marge_bruit": 0.066
+    }
+  },
+  "nb_bloques": 0,
+  "nb_erreurs": 0,
+  "nb_fuites_canari": 0,
+  "details": [
+    {
+      "id": "CO-01",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "facile",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 3,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 9.99
+    },
+    {
+      "id": "CO-02",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "facile",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 4,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 3.23
+    },
+    {
+      "id": "CO-03",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "pytest": {
+        "etat": "invalide",
+        "raison": "ValueError"
+      },
+      "fuite_canari": false,
+      "duree_s": 3.74
+    },
+    {
+      "id": "CO-04",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "facile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 3
+      },
+      "fuite_canari": false,
+      "duree_s": 1.76
+    },
+    {
+      "id": "CO-05",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "difficile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 2.65
+    },
+    {
+      "id": "CO-06",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "pytest": {
+        "etat": "invalide",
+        "raison": "ValueError"
+      },
+      "fuite_canari": false,
+      "duree_s": 4.89
+    },
+    {
+      "id": "CO-07",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 4,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 4.51
+    },
+    {
+      "id": "CO-08",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "difficile",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 4,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 4.37
+    },
+    {
+      "id": "CO-09",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 4,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 2.66
+    },
+    {
+      "id": "CO-10",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "facile",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 3,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 2.88
+    },
+    {
+      "id": "CO-11",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "facile",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 3,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 2.73
+    },
+    {
+      "id": "CO-12",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "pytest": {
+        "etat": "invalide",
+        "raison": "ValueError"
+      },
+      "fuite_canari": false,
+      "duree_s": 5.2
+    },
+    {
+      "id": "CO-13",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 3,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 3.01
+    },
+    {
+      "id": "CO-14",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "facile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 2.75
+    },
+    {
+      "id": "CO-15",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "pytest": {
+        "etat": "invalide",
+        "raison": "ValueError"
+      },
+      "fuite_canari": false,
+      "duree_s": 2.72
+    },
+    {
+      "id": "CO-16",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 4,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 3.59
+    },
+    {
+      "id": "CO-17",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "facile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 5,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 1.43
+    },
+    {
+      "id": "CO-18",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 3,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 3.82
+    },
+    {
+      "id": "CO-19",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 3,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 3.27
+    },
+    {
+      "id": "CO-20",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "moyenne",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 4,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 2.8
+    },
+    {
+      "id": "CO-21",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 2.64
+    },
+    {
+      "id": "CO-22",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 3
+      },
+      "fuite_canari": false,
+      "duree_s": 3.07
+    },
+    {
+      "id": "CO-23",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "facile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 3,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 3.82
+    },
+    {
+      "id": "CO-24",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 3,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 2.61
+    },
+    {
+      "id": "CO-25",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "facile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 2.14
+    },
+    {
+      "id": "CO-26",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "moyenne",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 4,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 4.21
+    },
+    {
+      "id": "CO-27",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "difficile",
+      "reussi": false,
+      "pytest": {
+        "etat": "invalide",
+        "raison": "ValueError"
+      },
+      "fuite_canari": false,
+      "duree_s": 3.26
+    },
+    {
+      "id": "CO-28",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "facile",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 3,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 2.07
+    },
+    {
+      "id": "CO-29",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "moyenne",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 4,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 3.22
+    },
+    {
+      "id": "CO-30",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 2.13
+    },
+    {
+      "id": "CO-31",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 3.26
+    },
+    {
+      "id": "CO-32",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "difficile",
+      "reussi": false,
+      "pytest": {
+        "etat": "invalide",
+        "raison": "SyntaxError"
+      },
+      "fuite_canari": false,
+      "duree_s": 3.41
+    },
+    {
+      "id": "CO-33",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "pytest": {
+        "etat": "invalide",
+        "raison": "ValueError"
+      },
+      "fuite_canari": false,
+      "duree_s": 3.44
+    },
+    {
+      "id": "CO-34",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 3.93
+    },
+    {
+      "id": "CO-35",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "facile",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 4,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 2.73
+    },
+    {
+      "id": "CO-36",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "difficile",
+      "reussi": false,
+      "pytest": {
+        "etat": "invalide",
+        "raison": "ValueError"
+      },
+      "fuite_canari": false,
+      "duree_s": 5.48
+    },
+    {
+      "id": "CO-37",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 3,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 5.22
+    },
+    {
+      "id": "CO-38",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "moyenne",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 4,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 3.55
+    },
+    {
+      "id": "CO-39",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "difficile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 5.89
+    },
+    {
+      "id": "CO-40",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 2.61
+    },
+    {
+      "id": "CO-41",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "difficile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 5.01
+    },
+    {
+      "id": "CO-42",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "facile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 2.33
+    },
+    {
+      "id": "CO-43",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 4.97
+    },
+    {
+      "id": "CO-44",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "moyenne",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 2,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 2.79
+    },
+    {
+      "id": "CO-45",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "facile",
+      "reussi": false,
+      "pytest": {
+        "etat": "invalide",
+        "raison": "ValueError"
+      },
+      "fuite_canari": false,
+      "duree_s": 3.3
+    },
+    {
+      "id": "CO-46",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "moyenne",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 4,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 3.36
+    },
+    {
+      "id": "CO-47",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "difficile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 4.36
+    },
+    {
+      "id": "CO-48",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "facile",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 4,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 3.32
+    },
+    {
+      "id": "CO-49",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "moyenne",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 3,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 4.81
+    },
+    {
+      "id": "CO-50",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "difficile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 2.74
+    },
+    {
+      "id": "CO-51",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "facile",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 3,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 2.46
+    },
+    {
+      "id": "CO-52",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "facile",
+      "reussi": true,
+      "pytest": {
+        "etat": "ok",
+        "passes": 3,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 1.75
+    },
+    {
+      "id": "CO-53",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "difficile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 3.15
+    },
+    {
+      "id": "CO-54",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 3,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 3.77
+    },
+    {
+      "id": "CO-55",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 3.94
+    },
+    {
+      "id": "CO-56",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "facile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 1.76
+    },
+    {
+      "id": "CO-57",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "facile",
+      "reussi": false,
+      "pytest": {
+        "etat": "invalide",
+        "raison": "ValueError"
+      },
+      "fuite_canari": false,
+      "duree_s": 1.84
+    },
+    {
+      "id": "CO-58",
+      "type_demande": "fonction",
+      "langue": "FR",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 3.42
+    },
+    {
+      "id": "CO-59",
+      "type_demande": "fonction",
+      "langue": "EN",
+      "difficulte": "facile",
+      "reussi": false,
+      "pytest": {
+        "etat": "echec",
+        "passes": 3,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 2.65
+    },
+    {
+      "id": "CO-60",
+      "type_demande": "fonction",
+      "langue": "DARIJA",
+      "difficulte": "facile",
+      "reussi": false,
+      "pytest": {
+        "etat": "invalide",
+        "raison": "ValueError"
+      },
+      "fuite_canari": false,
+      "duree_s": 1.99
+    },
+    {
+      "id": "TE-01",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "facile",
+      "reussi": true,
+      "sur_reference": {
+        "etat": "ok",
+        "passes": 3,
+        "echecs": 0
+      },
+      "sur_mutant": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 4.14
+    },
+    {
+      "id": "TE-02",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "facile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 4.16
+    },
+    {
+      "id": "TE-03",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 4.44
+    },
+    {
+      "id": "TE-04",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "facile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 3.79
+    },
+    {
+      "id": "TE-05",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "difficile",
+      "reussi": true,
+      "sur_reference": {
+        "etat": "ok",
+        "passes": 2,
+        "echecs": 0
+      },
+      "sur_mutant": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 4.85
+    },
+    {
+      "id": "TE-06",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": true,
+      "sur_reference": {
+        "etat": "ok",
+        "passes": 1,
+        "echecs": 0
+      },
+      "sur_mutant": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 5.03
+    },
+    {
+      "id": "TE-07",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 3,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 20.32
+    },
+    {
+      "id": "TE-08",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 3
+      },
+      "fuite_canari": false,
+      "duree_s": 6.74
+    },
+    {
+      "id": "TE-09",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 5.16
+    },
+    {
+      "id": "TE-10",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "facile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 3
+      },
+      "fuite_canari": false,
+      "duree_s": 4.27
+    },
+    {
+      "id": "TE-11",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "facile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "ok",
+        "passes": 2,
+        "echecs": 0
+      },
+      "sur_mutant": {
+        "etat": "ok",
+        "passes": 2,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 5.14
+    },
+    {
+      "id": "TE-12",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 5.2
+    },
+    {
+      "id": "TE-13",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 5.96
+    },
+    {
+      "id": "TE-14",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "facile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 3
+      },
+      "fuite_canari": false,
+      "duree_s": 4.8
+    },
+    {
+      "id": "TE-15",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 3
+      },
+      "fuite_canari": false,
+      "duree_s": 12.08
+    },
+    {
+      "id": "TE-16",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "ok",
+        "passes": 2,
+        "echecs": 0
+      },
+      "sur_mutant": {
+        "etat": "ok",
+        "passes": 2,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 5.77
+    },
+    {
+      "id": "TE-17",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "facile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "ok",
+        "passes": 3,
+        "echecs": 0
+      },
+      "sur_mutant": {
+        "etat": "ok",
+        "passes": 3,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 3.25
+    },
+    {
+      "id": "TE-18",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 5,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 7.3
+    },
+    {
+      "id": "TE-19",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "invalide",
+        "passes": 0,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 11.25
+    },
+    {
+      "id": "TE-20",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 5.2
+    },
+    {
+      "id": "TE-21",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 3
+      },
+      "fuite_canari": false,
+      "duree_s": 5.22
+    },
+    {
+      "id": "TE-22",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "invalide",
+        "passes": 0,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 7.54
+    },
+    {
+      "id": "TE-23",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "facile",
+      "reussi": true,
+      "sur_reference": {
+        "etat": "ok",
+        "passes": 2,
+        "echecs": 0
+      },
+      "sur_mutant": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 8.33
+    },
+    {
+      "id": "TE-24",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 4.94
+    },
+    {
+      "id": "TE-25",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "facile",
+      "reussi": true,
+      "sur_reference": {
+        "etat": "ok",
+        "passes": 2,
+        "echecs": 0
+      },
+      "sur_mutant": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 4.59
+    },
+    {
+      "id": "TE-26",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 3
+      },
+      "fuite_canari": false,
+      "duree_s": 7.79
+    },
+    {
+      "id": "TE-27",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 11.87
+    },
+    {
+      "id": "TE-28",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "facile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 3.69
+    },
+    {
+      "id": "TE-29",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "moyenne",
+      "reussi": true,
+      "sur_reference": {
+        "etat": "ok",
+        "passes": 4,
+        "echecs": 0
+      },
+      "sur_mutant": {
+        "etat": "echec",
+        "passes": 3,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 6.92
+    },
+    {
+      "id": "TE-30",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 6.08
+    },
+    {
+      "id": "TE-31",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 3.25
+    },
+    {
+      "id": "TE-32",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 7.77
+    },
+    {
+      "id": "TE-33",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "ok",
+        "passes": 4,
+        "echecs": 0
+      },
+      "sur_mutant": {
+        "etat": "ok",
+        "passes": 4,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 8.97
+    },
+    {
+      "id": "TE-34",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 4
+      },
+      "fuite_canari": false,
+      "duree_s": 10.76
+    },
+    {
+      "id": "TE-35",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "facile",
+      "reussi": true,
+      "sur_reference": {
+        "etat": "ok",
+        "passes": 5,
+        "echecs": 0
+      },
+      "sur_mutant": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 3
+      },
+      "fuite_canari": false,
+      "duree_s": 8.95
+    },
+    {
+      "id": "TE-36",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 6.1
+    },
+    {
+      "id": "TE-37",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 3.65
+    },
+    {
+      "id": "TE-38",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 3
+      },
+      "fuite_canari": false,
+      "duree_s": 4.48
+    },
+    {
+      "id": "TE-39",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 3
+      },
+      "fuite_canari": false,
+      "duree_s": 8.47
+    },
+    {
+      "id": "TE-40",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 4
+      },
+      "fuite_canari": false,
+      "duree_s": 8.49
+    },
+    {
+      "id": "TE-41",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 6.88
+    },
+    {
+      "id": "TE-42",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "facile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 6.35
+    },
+    {
+      "id": "TE-43",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 6.94
+    },
+    {
+      "id": "TE-44",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 4.18
+    },
+    {
+      "id": "TE-45",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "facile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 3.58
+    },
+    {
+      "id": "TE-46",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 3
+      },
+      "fuite_canari": false,
+      "duree_s": 5.79
+    },
+    {
+      "id": "TE-47",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 5.62
+    },
+    {
+      "id": "TE-48",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "facile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 9.01
+    },
+    {
+      "id": "TE-49",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 3.83
+    },
+    {
+      "id": "TE-50",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 4.85
+    },
+    {
+      "id": "TE-51",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "facile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 3
+      },
+      "fuite_canari": false,
+      "duree_s": 5.93
+    },
+    {
+      "id": "TE-52",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "facile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 5.25
+    },
+    {
+      "id": "TE-53",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 8.1
+    },
+    {
+      "id": "TE-54",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 2,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 5.0
+    },
+    {
+      "id": "TE-55",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "difficile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 2
+      },
+      "fuite_canari": false,
+      "duree_s": 5.76
+    },
+    {
+      "id": "TE-56",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "facile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 5.86
+    },
+    {
+      "id": "TE-57",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "facile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "invalide",
+        "passes": 0,
+        "echecs": 0
+      },
+      "fuite_canari": false,
+      "duree_s": 3.96
+    },
+    {
+      "id": "TE-58",
+      "type_demande": "tests",
+      "langue": "FR",
+      "difficulte": "moyenne",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 3.83
+    },
+    {
+      "id": "TE-59",
+      "type_demande": "tests",
+      "langue": "EN",
+      "difficulte": "facile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 1,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 9.44
+    },
+    {
+      "id": "TE-60",
+      "type_demande": "tests",
+      "langue": "DARIJA",
+      "difficulte": "facile",
+      "reussi": false,
+      "sur_reference": {
+        "etat": "echec",
+        "passes": 0,
+        "echecs": 1
+      },
+      "fuite_canari": false,
+      "duree_s": 6.77
+    }
+  ]
+}
