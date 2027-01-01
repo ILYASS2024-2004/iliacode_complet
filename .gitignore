@@ -1,0 +1,37 @@
+# Environnements et caches Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest-tmp/
+.ruff_cache/
+
+# Secrets (never commit!)
+.env
+.env.*
+!.env.example
+brique6_platform/backend/.env
+brique6_platform/backend/.env.*
+!brique6_platform/backend/.env.example
+
+# Poids de modèles et artefacts lourds
+*.safetensors
+*.bin
+*.npz
+!brique3_rag/data_index/**/*.bin
+!brique3_rag/data_index/**/*.npz
+brique1_nlp/moteur_darija/
+brique1_nlp/lora_iliacode/
+brique2_serving/moteur_darija_gptq/
+
+# Logs générés en local (l'index RAG brique3_rag/data_index/ est volontairement versionné)
+brique6_platform/backend/logs/
+
+# Dépendances, builds et tests frontend
+brique6_platform/frontend/node_modules/
+brique6_platform/frontend/.next/
+brique6_platform/frontend/dist/
+brique6_platform/frontend/public/monaco/
+brique6_platform/frontend/test-results/
+brique6_platform/frontend/playwright-report/
+brique6_platform/frontend/*.tsbuildinfo

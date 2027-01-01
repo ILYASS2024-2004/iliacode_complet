@@ -1,0 +1,18 @@
+{
+  "name": "iliacode-b6-api-qa",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "test:mock": "playwright test tests/mock_matrix.spec.ts",
+    "test:upstream": "playwright test tests/upstream_matrix.spec.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3"
+  }
+}
+

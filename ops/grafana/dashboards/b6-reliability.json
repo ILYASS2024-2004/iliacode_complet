@@ -1,0 +1,76 @@
+{
+  "uid": "b6-reliability",
+  "title": "ILIACode B6 · Fiabilité & Résilience",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 2,
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Connexion vLLM à la L4 (0=closed, 1=half_open, 2=open)",
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "targets": [
+        {
+          "expr": "max by (provider) (b6_circuit_state{provider=\"vllm_catalog\"})",
+          "legendFormat": "{{provider}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Transitions circuit breaker (cumulé)",
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "targets": [
+        {
+          "expr": "sum by (provider, to_state) (b6_circuit_transitions_total{provider=\"vllm_catalog\"})",
+          "legendFormat": "{{provider}} → {{to_state}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Timeouts, retries, rejets et annulations (cumulé)",
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 7 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "targets": [
+        {
+          "expr": "sum(b6_provider_timeouts_total) or vector(0)",
+          "legendFormat": "timeouts"
+        },
+        {
+          "expr": "sum(b6_provider_retries_total) or vector(0)",
+          "legendFormat": "retries (probes)"
+        },
+        {
+          "expr": "sum(b6_admission_rejections_total) or vector(0)",
+          "legendFormat": "admission rejections"
+        },
+        {
+          "expr": "sum(b6_chat_cancellations_total) or vector(0)",
+          "legendFormat": "cancellations"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Attente d'admission p95 (secondes)",
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 7 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (le, mode) (rate(b6_admission_wait_seconds_bucket[1m])))",
+          "legendFormat": "p95 · {{mode}}"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "s" } }
+    }
+  ]
+}

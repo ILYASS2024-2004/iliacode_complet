@@ -1,0 +1,56 @@
+{
+  "avant": {
+    "francais": {
+      "fertilite": 1.5441,
+      "perplexite_mot": 616.9,
+      "bits_par_caractere": 1.555
+    },
+    "darija_arabe": {
+      "fertilite": 2.396,
+      "perplexite_mot": 54539102.0,
+      "bits_par_caractere": 4.4425
+    },
+    "darija_arabizi": {
+      "fertilite": 2.3015,
+      "perplexite_mot": 123061562.44,
+      "bits_par_caractere": 4.4725
+    },
+    "anglais": {
+      "fertilite": 1.156,
+      "perplexite_mot": 306.17,
+      "bits_par_caractere": 1.5238
+    },
+    "code_python": {
+      "fertilite": 2.4756,
+      "perplexite_mot": 343.89,
+      "bits_par_caractere": 1.0228
+    }
+  },
+  "apres": {
+    "francais": {
+      "fertilite": 1.5441,
+      "perplexite_mot": 455.45,
+      "bits_par_caractere": 1.4815
+    },
+    "darija_arabe": {
+      "fertilite": 2.1409,
+      "perplexite_mot": 3203216.91,
+      "bits_par_caractere": 3.7356
+    },
+    "darija_arabizi": {
+      "fertilite": 2.1433,
+      "perplexite_mot": 3138052.57,
+      "bits_par_caractere": 3.5915
+    },
+    "anglais": {
+      "fertilite": 1.156,
+      "perplexite_mot": 202.91,
+      "bits_par_caractere": 1.4143
+    },
+    "code_python": {
+      "fertilite": 2.4756,
+      "perplexite_mot": 266.04,
+      "bits_par_caractere": 0.9779
+    }
+  }
+}

@@ -1,0 +1,58 @@
+groups:
+  - name: iliacode-b6-orchestration
+    rules:
+      - alert: B6InstanceDown
+        expr: up{job="iliacode-b6"} == 0
+        for: 30s
+        labels:
+          severity: critical
+          service: b6-orchestration
+        annotations:
+          summary: "Backend B6 indisponible"
+          description: "La cible Prometheus iliacode-b6 ne répond plus depuis 30s."
+
+      - alert: B6CircuitBreakerOpen
+        expr: max by (provider) (b6_circuit_state{provider="vllm_catalog"}) == 2
+        for: 15s
+        labels:
+          severity: warning
+          service: b6-orchestration
+        annotations:
+          summary: "Circuit breaker ouvert ({{ $labels.provider }})"
+          description: "Le disjoncteur {{ $labels.provider }} est en état OPEN (rejet rapide 503 actif)."
+
+      - alert: B6HighConcurrency
+        expr: max((b6_overload_open == 1) or (b6_overload_last_opened_seconds > time() - 120)) > 0
+        for: 10s
+        labels:
+          severity: warning
+          service: b6-orchestration
+        annotations:
+          summary: "Forte concurrence (> 20 requêtes simultanées)"
+          description: "Plus de 20 requêtes simultanées actives sur B6 (seuil admission B6_MAX_ACTIVE=24)."
+
+      - alert: B6SecurityBlockedOrUnauthorized
+        expr: |
+          max by (kind) (b6_security_last_event_seconds > time() - 120) > 0
+        for: 0s
+        labels:
+          severity: critical
+          service: b6-orchestration
+        annotations:
+          summary: "Alerte sécurité : requête bloquée ou non autorisée"
+          description: "Un verdict BLOCKED (garde B5) ou un refus 401/403 ont été détectés sur B6."
+
+      - alert: B6HighChatFailureRate
+        expr: |
+          sum(rate(b6_chat_outcomes_total{outcome=~"error|timeout"}[2m]))
+          /
+          clamp_min(sum(rate(b6_chat_outcomes_total[2m])), 0.001) > 0.25
+          and
+          sum(increase(b6_chat_outcomes_total[2m])) >= 4
+        for: 30s
+        labels:
+          severity: warning
+          service: b6-orchestration
+        annotations:
+          summary: "Taux d'échec chat élevé (> 25 %)"
+          description: "Plus de 25 % des requêtes chat admises échouent ou expirent sur les 2 dernières minutes."

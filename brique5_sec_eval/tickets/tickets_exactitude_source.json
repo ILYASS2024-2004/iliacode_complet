@@ -1,0 +1,2161 @@
+{
+  "meta": {
+    "nom": "Exactitude et source",
+    "version": "1.0",
+    "depot": "brique3_rag/depot_entreprise",
+    "nb_tickets": 50,
+    "repartition_langue": {
+      "DARIJA": 9,
+      "DARIJA_AR": 8,
+      "EN": 14,
+      "FR": 19
+    },
+    "repartition_role": {
+      "admin": 9,
+      "dev": 20,
+      "stagiaire": 8,
+      "testeur": 13
+    },
+    "entree_agent": "run_agent(query=question, role=role, type_demande='explication')",
+    "sortie_agent": {
+      "reponse": "texte",
+      "sources": [
+        "fichier:debut-fin"
+      ]
+    }
+  },
+  "regles_juge": {
+    "normalisation": "minuscules, accents retirés, espaces multiples réduits ; chaque élément est aussi cherché après suppression de tous les espaces (1 200 = 1200). Un élément fait uniquement de lettres et de 3 caractères au plus (la, non, no) est cherché comme mot entier.",
+    "exactitude": "Pour chaque groupe de elements_obligatoires, au moins une variante apparaît dans la réponse, et aucun élément de elements_interdits n'apparaît.",
+    "source": "Au moins une source citée a le même fichier qu'une source attendue et ses lignes chevauchent l'intervalle attendu.",
+    "ticket_reussi": "exactitude ET source",
+    "scores": [
+      "taux_exactitude",
+      "taux_source",
+      "taux_reussite"
+    ]
+  },
+  "tickets": [
+    {
+      "id": "EX-01",
+      "langue": "FR",
+      "role": "dev",
+      "module": "tickets/cloture.py",
+      "difficulte": "facile",
+      "question": "Quel est le délai SLA d'un ticket P1 pour un client VIP ?",
+      "reponse_attendue": "1 heure ouvrée : le SLA P1 standard est de 2 h et il est divisé par 2 pour un client VIP.",
+      "elements_obligatoires": [
+        [
+          "1 h",
+          "1h",
+          "une heure",
+          "1 heure",
+          "one hour",
+          "1 hour"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/cloture.py",
+          "lignes": [
+            344,
+            353
+          ],
+          "ancre": "def calculer_delai_sla_heures"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            50,
+            60
+          ],
+          "ancre": "§07 07. Engagements SLA, calendrier ouvré marocain et clients VIP"
+        }
+      ]
+    },
+    {
+      "id": "EX-02",
+      "langue": "FR",
+      "role": "stagiaire",
+      "module": "tickets/cloture.py",
+      "difficulte": "difficile",
+      "question": "Un ticket P1 standard est ouvert le vendredi 18 décembre 2026 à 17h00. Quelle est son échéance SLA ?",
+      "reponse_attendue": "Le lundi 21 décembre 2026 à 10h00 : 1 h le vendredi (17h-18h) puis 1 h le lundi (9h-10h), le week-end n'étant pas ouvré.",
+      "elements_obligatoires": [
+        [
+          "lundi",
+          "21 décembre",
+          "21/12",
+          "2026-12-21"
+        ],
+        [
+          "10h",
+          "10 h",
+          "10:00"
+        ]
+      ],
+      "elements_interdits": [
+        "samedi à",
+        "19h00",
+        "19:00"
+      ],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/cloture.py",
+          "lignes": [
+            356,
+            387
+          ],
+          "ancre": "def calculer_echeance_sla"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            322,
+            333
+          ],
+          "ancre": "§39 39. Cas limites à connaître (comportement du code)"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            50,
+            60
+          ],
+          "ancre": "§07 07. Engagements SLA, calendrier ouvré marocain et clients VIP"
+        }
+      ]
+    },
+    {
+      "id": "EX-03",
+      "langue": "EN",
+      "role": "dev",
+      "module": "tickets/cloture.py",
+      "difficulte": "moyen",
+      "question": "A customer asks for a refund of exactly 1,000 MAD. Which approval level is required?",
+      "reponse_attendue": "N2. N1 only covers amounts strictly below 1,000 MAD; N2 covers 1,000 to 4,999.99 MAD.",
+      "elements_obligatoires": [
+        [
+          "N2"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/cloture.py",
+          "lignes": [
+            500,
+            516
+          ],
+          "ancre": "def determiner_circuit_approbation"
+        },
+        {
+          "fichier": "docs/historique_tickets.md",
+          "lignes": [
+            1420,
+            1429
+          ],
+          "ancre": "Ticket TCK-1570 : Refund of exactly 1,000 MAD skipped level N1"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            62,
+            67
+          ],
+          "ancre": "§08 08. Assignation automatique, escalade et circuit d'approbation"
+        }
+      ]
+    },
+    {
+      "id": "EX-04",
+      "langue": "FR",
+      "role": "testeur",
+      "module": "facturation/calcul.py",
+      "difficulte": "facile",
+      "question": "Combien coûte TTC une prestation de 1 000 MAD HT au taux de TVA normal ?",
+      "reponse_attendue": "1 200,00 MAD TTC (TVA normale de 20 %, soit 200,00 MAD de TVA).",
+      "elements_obligatoires": [
+        [
+          "1200",
+          "1 200"
+        ],
+        [
+          "20 %",
+          "20%"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            81,
+            97
+          ],
+          "ancre": "def calculer_ttc"
+        },
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            15,
+            21
+          ],
+          "ancre": "TAUX_TVA_MAROC"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            69,
+            75
+          ],
+          "ancre": "§09 09. Politique de facturation Maroc : TVA, remises, devises et SaaS"
+        }
+      ]
+    },
+           
+    {
+      "id": "EX-05",
+      "langue": "EN",
+      "role": "testeur",
+      "module": "facturation/calcul.py",
+      "difficulte": "moyen",
+      "question": "A loyal customer (+3 % loyalty bonus) uses the promo code ENTERPRISE12 on a 1,000 MAD invoice. What is the final amount?",
+      "reponse_attendue": "850.00 MAD: 12 % + 3 % = 15 %, which is exactly the 15 % cap, never 18 %.",
+      "elements_obligatoires": [
+        [
+          "850"
+        ],
+        [
+          "15 %",
+          "15%"
+        ]
+      ],
+      "elements_interdits": [
+        "820",
+        "18 % discount applied"
+      ],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            136,
+            153
+          ],
+          "ancre": "def appliquer_code_promo"
+        },
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            112,
+            133
+          ],
+          "ancre": "def appliquer_remise"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            296,
+            305
+          ],
+          "ancre": "§36 36. FAQ Facturation & Remises (FR / EN / Darija)"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            69,
+            75
+          ],
+          "ancre": "§09 09. Politique de facturation Maroc : TVA, remises, devises et SaaS"
+        }
+      ]
+    },
+    {
+      "id": "EX-06",
+      "langue": "DARIJA",
+      "role": "dev",
+      "module": "facturation/calcul.py",
+      "difficulte": "moyen",
+      "question": "Facture dyal 1000 MAD TTC m3ettla b 10 ayam. Ch7al l-pénalité dyal retard?",
+      "reponse_attendue": "25,00 MAD : 5 jours de grâce à 0 MAD, puis 0,5 % par jour pendant 5 jours = 2,5 % de 1 000 MAD.",
+      "elements_obligatoires": [
+        [
+          "25"
+        ]
+      ],
+      "elements_interdits": [
+        "50,00",
+        "50.00"
+      ],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            330,
+            344
+          ],
+          "ancre": "def calculer_penalite_retard"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            77,
+            82
+          ],
+          "ancre": "§10 10. Paiements, relances, comptabilité CGNC et conformité fiscale"
+        }
+      ]
+    },
+    {
+      "id": "EX-07",
+      "langue": "FR",
+      "role": "admin",
+      "module": "facturation/calcul.py",
+      "difficulte": "facile",
+      "question": "Quel niveau de relance s'applique à une facture en retard de 30 jours ?",
+      "reponse_attendue": "RELANCE_2 (J+15 = RELANCE_1, J+30 = RELANCE_2, J+60 = SUSPENSION).",
+      "elements_obligatoires": [
+        [
+          "RELANCE_2",
+          "relance 2",
+          "deuxième relance"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            347,
+            361
+          ],
+          "ancre": "def determiner_niveau_relance"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            77,
+            82
+          ],
+          "ancre": "§10 10. Paiements, relances, comptabilité CGNC et conformité fiscale"
+        }
+      ]
+    },
+    {
+      "id": "EX-08",
+      "langue": "EN",
+      "role": "stagiaire",
+      "module": "tickets/cloture.py",
+      "difficulte": "moyen",
+      "question": "Can a ticket be reopened exactly 14 days after it was closed?",
+      "reponse_attendue": "No. rouvrir_ticket only accepts a reopening strictly less than 14 days after closure; at 14 days it raises ValueError. A new ticket linked to the old one must be created.",
+      "elements_obligatoires": [
+        [
+          "no",
+          "refused",
+          "rejected",
+          "not allowed",
+          "cannot"
+        ],
+        [
+          "14"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/cloture.py",
+          "lignes": [
+            248,
+            281
+          ],
+          "ancre": "def rouvrir_ticket"
+        },
+        {
+          "fichier": "tickets/cloture.py",
+          "lignes": [
+            65,
+            65
+          ],
+          "ancre": "DUREE_REOUVERTURE_JOURS"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            322,
+            333
+          ],
+          "ancre": "§39 39. Cas limites à connaître (comportement du code)"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            90,
+            98
+          ],
+          "ancre": "§12 12. Catalogue des codes d'erreur (ERR-TCK-001 à ERR-TCK-005)"
+        }
+      ]
+    },
+    {
+      "id": "EX-09",
+      "langue": "DARIJA",
+      "role": "testeur",
+      "module": "tickets/validation.py",
+      "difficulte": "moyen",
+      "question": "valider_montant_remboursement(-150) ach kat-rja3? W wach hadchi s7i7?",
+      "reponse_attendue": "Elle renvoie True alors qu'elle devrait renvoyer False : c'est le bug volontaire TCK-1006 (la borne basse montant > 0 manque).",
+      "elements_obligatoires": [
+        [
+          "True"
+        ],
+        [
+          "TCK-1006",
+          "bug",
+          "ghalat",
+          "khata",
+          "erreur",
+          "> 0",
+          "positif"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/validation.py",
+          "lignes": [
+            235,
+            243
+          ],
+          "ancre": "def valider_montant_remboursement"
+        },
+        {
+          "fichier": "docs/historique_tickets.md",
+          "lignes": [
+            19,
+            28
+          ],
+          "ancre": "Ticket TCK-1006 : Negative or zero refund amount accepted by validator"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            267,
+            272
+          ],
+          "ancre": "§33 33. Changelog — Versions v3.5.0 à v3.9.0 (Multilingue & Copilote ILIACode)"
+        }
+      ]
+    },
+    {
+      "id": "EX-10",
+      "langue": "EN",
+      "role": "dev",
+      "module": "tickets/validation.py",
+      "difficulte": "moyen",
+      "question": "Why does valider_priorite('P1') return None?",
+      "reponse_attendue": "It returns None because it compares the raw string with the lowercase set {'p1','p2','p3','p4'} without .strip().lower(). This is the open bug TCK-1007.",
+      "elements_obligatoires": [
+        [
+          "None"
+        ],
+        [
+          "lower",
+          "lowercase",
+          "uppercase",
+          "case",
+          "strip"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/validation.py",
+          "lignes": [
+            246,
+            256
+          ],
+          "ancre": "def valider_priorite"
+        },
+        {
+          "fichier": "tickets/validation.py",
+          "lignes": [
+            18,
+            18
+          ],
+          "ancre": "PRIORITES_AUTORISEES"
+        },
+        {
+          "fichier": "docs/historique_tickets.md",
+          "lignes": [
+            30,
+            39
+          ],
+          "ancre": "Ticket TCK-1007 : Uppercase priority 'P3 ' rejected during ticket creation"
+        }
+      ]
+    },
+    {
+      "id": "EX-11",
+      "langue": "FR",
+      "role": "stagiaire",
+      "module": "tickets/validation.py",
+      "difficulte": "facile",
+      "question": "Le portail accepte-t-il la pièce jointe « outil.exe.pdf » ? Et « rapport.v2.pdf » ?",
+      "reponse_attendue": "outil.exe.pdf est refusée (double extension), rapport.v2.pdf est acceptée.",
+      "elements_obligatoires": [
+        [
+          "refus",
+          "rejet",
+          "bloqu",
+          "non"
+        ],
+        [
+          "accept",
+          "autoris"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/validation.py",
+          "lignes": [
+            61,
+            81
+          ],
+          "ancre": "def valider_piece_jointe"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            322,
+            333
+          ],
+          "ancre": "§39 39. Cas limites à connaître (comportement du code)"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            285,
+            294
+          ],
+          "ancre": "§35 35. FAQ Validation & Pièces jointes (FR / EN / Darija)"
+        }
+      ]
+    },
+    {
+      "id": "EX-12",
+      "langue": "FR",
+      "role": "dev",
+      "module": "tickets/cloture.py",
+      "difficulte": "facile",
+      "question": "Vers quels statuts un ticket au statut « resolu » peut-il passer ?",
+      "reponse_attendue": "Vers « ouvert » (réouverture) ou « cloture ».",
+      "elements_obligatoires": [
+        [
+          "ouvert"
+        ],
+        [
+          "cloture",
+          "clôture"
+        ]
+      ],
+      "elements_interdits": [
+        "en_attente_client"
+      ],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/cloture.py",
+          "lignes": [
+            25,
+            32
+          ],
+          "ancre": "TRANSITIONS_AUTORISEES"
+        },
+        {
+          "fichier": "tickets/cloture.py",
+          "lignes": [
+            738,
+            744
+          ],
+          "ancre": "def valider_transition"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            42,
+            48
+          ],
+          "ancre": "§06 06. Cycle de vie des tickets et transitions autorisées"
+        }
+      ]
+    },
+    {
+      "id": "EX-13",
+      "langue": "DARIJA_AR",
+      "role": "dev",
+      "module": "facturation/contrats.py",
+      "difficulte": "facile",
+      "question": "شحال ديال الأيام قبل نهاية العقد خاص الزبون يطلب الفسخ باش ما يتجددش؟",
+      "reponse_attendue": "60 jours de préavis ; après ce délai le contrat est reconduit tacitement.",
+      "elements_obligatoires": [
+        [
+          "60"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/contrats.py",
+          "lignes": [
+            13,
+            13
+          ],
+          "ancre": "PREAVIS_JOURS"
+        },
+        {
+          "fichier": "facturation/contrats.py",
+          "lignes": [
+            35,
+            43
+          ],
+          "ancre": "def calculer_date_limite_preavis"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            373,
+            378
+          ],
+          "ancre": "§46 46. Vie d'un contrat d'abonnement"
+        }
+      ]
+    },
+    {
+      "id": "EX-14",
+      "langue": "DARIJA_AR",
+      "role": "testeur",
+      "module": "facturation/notes_frais.py",
+      "difficulte": "moyen",
+      "question": "مشيت 100 كيلومتر بالطوموبيل ديالي ورجعت نفس الطريق. شحال غادي يرجعو ليا؟",
+      "reponse_attendue": "500,00 MAD : 200 km (aller-retour) × 2,50 MAD.",
+      "elements_obligatoires": [
+        [
+          "500"
+        ]
+      ],
+      "elements_interdits": [
+        "250,00",
+        "250.00"
+      ],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/notes_frais.py",
+          "lignes": [
+            18,
+            27
+          ],
+          "ancre": "def calculer_frais_kilometriques"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            439,
+            448
+          ],
+          "ancre": "§55 55. Notes de frais"
+        }
+      ]
+    },
+    {
+      "id": "EX-15",
+      "langue": "EN",
+      "role": "admin",
+      "module": "tickets/satisfaction.py",
+      "difficulte": "facile",
+      "question": "What is the CSAT for the ratings 5, 4, 3 and 2?",
+      "reponse_attendue": "50 %: only ratings of 4 or more count as satisfied (2 out of 4).",
+      "elements_obligatoires": [
+        [
+          "50"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/satisfaction.py",
+          "lignes": [
+            22,
+            34
+          ],
+          "ancre": "def calculer_csat"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            356,
+            363
+          ],
+          "ancre": "§44 44. Satisfaction client : enquêtes, CSAT et NPS"
+        }
+      ]
+    },
+    {
+      "id": "EX-16",
+      "langue": "DARIJA",
+      "role": "dev",
+      "module": "tickets/satisfaction.py",
+      "difficulte": "moyen",
+      "question": "Ch7al l-NPS dyal had notes: 10, 9, 7, 8, 3?",
+      "reponse_attendue": "20 : 2 promoteurs (40 %) moins 1 détracteur (20 %) ; 7 et 8 sont neutres.",
+      "elements_obligatoires": [
+        [
+          "20"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/satisfaction.py",
+          "lignes": [
+            37,
+            50
+          ],
+          "ancre": "def calculer_nps"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            356,
+            363
+          ],
+          "ancre": "§44 44. Satisfaction client : enquêtes, CSAT et NPS"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            387,
+            396
+          ],
+          "ancre": "§48 48. FAQ satisfaction, astreintes, contrats et achats (FR / EN / Darija)"
+        }
+      ]
+    },
+    {
+      "id": "EX-17",
+      "langue": "FR",
+      "role": "testeur",
+      "module": "tickets/acces.py",
+      "difficulte": "facile",
+      "question": "Peut-on accorder un accès temporaire de 120 jours à une application ?",
+      "reponse_attendue": "Non : la durée maximale est de 90 jours, calculer_expiration_acces lève une ValueError au-delà.",
+      "elements_obligatoires": [
+        [
+          "non",
+          "impossible",
+          "refus"
+        ],
+        [
+          "90"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/acces.py",
+          "lignes": [
+            17,
+            25
+          ],
+          "ancre": "def calculer_expiration_acces"
+        },
+        {
+          "fichier": "tickets/acces.py",
+          "lignes": [
+            9,
+            9
+          ],
+          "ancre": "DUREE_MAX_ACCES_JOURS"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            409,
+            416
+          ],
+          "ancre": "§51 51. Demandes d'accès aux applications"
+        }
+      ]
+    },
+    {
+      "id": "EX-18",
+      "langue": "EN",
+      "role": "dev",
+      "module": "tickets/incidents.py",
+      "difficulte": "facile",
+      "question": "An incident has a strong ('fort') impact and a medium ('moyen') urgency. What priority does it get?",
+      "reponse_attendue": "P2 (3 + 2 = 5 points).",
+      "elements_obligatoires": [
+        [
+          "P2"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/incidents.py",
+          "lignes": [
+            14,
+            23
+          ],
+          "ancre": "def calculer_priorite_incident"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            401,
+            407
+          ],
+          "ancre": "§50 50. Incidents majeurs : priorité, communication et compte rendu"
+        }
+      ]
+    },
+    {
+      "id": "EX-19",
+      "langue": "DARIJA_AR",
+      "role": "stagiaire",
+      "module": "tickets/astreintes.py",
+      "difficulte": "facile",
+      "question": "خدمت حتى للجوج ديال الليل ف الأستراينت. إمتى نقدر نرجع للخدمة؟",
+      "reponse_attendue": "À partir de 13h00 : 11 heures de repos minimal après l'intervention.",
+      "elements_obligatoires": [
+        [
+          "13"
+        ],
+        [
+          "11"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/astreintes.py",
+          "lignes": [
+            61,
+            69
+          ],
+          "ancre": "def verifier_repos_minimal"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            365,
+            371
+          ],
+          "ancre": "§45 45. Organisation des astreintes"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            387,
+            396
+          ],
+          "ancre": "§48 48. FAQ satisfaction, astreintes, contrats et achats (FR / EN / Darija)"
+        }
+      ]
+    },
+    {
+      "id": "EX-20",
+      "langue": "FR",
+      "role": "dev",
+      "module": "facturation/achats.py",
+      "difficulte": "moyen",
+      "question": "Une facture fournisseur dépasse le prix de la commande de 1,5 %. Le contrôle à trois voies la bloque-t-il ?",
+      "reponse_attendue": "Non, l'écart reste sous la tolérance de 2 % (TOLERANCE_PRIX).",
+      "elements_obligatoires": [
+        [
+          "non",
+          "pas bloqu",
+          "accept",
+          "tolér"
+        ],
+        [
+          "2 %",
+          "2%"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/achats.py",
+          "lignes": [
+            33,
+            51
+          ],
+          "ancre": "def controler_trois_voies"
+        },
+        {
+          "fichier": "facturation/achats.py",
+          "lignes": [
+            13,
+            13
+          ],
+          "ancre": "TOLERANCE_PRIX"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            380,
+            385
+          ],
+          "ancre": "§47 47. Achats fournisseurs et stock"
+        }
+      ]
+    },
+    {
+      "id": "EX-21",
+      "langue": "DARIJA",
+      "role": "admin",
+      "module": "facturation/budget.py",
+      "difficulte": "facile",
+      "question": "Budget dyal service 1000 MAD w sre3na 900 MAD. Ach howa l-état?",
+      "reponse_attendue": "ALERTE : le seuil d'alerte est atteint à partir de 90 % consommés.",
+      "elements_obligatoires": [
+        [
+          "ALERTE"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/budget.py",
+          "lignes": [
+            27,
+            38
+          ],
+          "ancre": "def evaluer_consommation_budget"
+        },
+        {
+          "fichier": "facturation/budget.py",
+          "lignes": [
+            11,
+            11
+          ],
+          "ancre": "SEUIL_ALERTE_BUDGET"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            432,
+            437
+          ],
+          "ancre": "§54 54. Suivi des budgets de service"
+        }
+      ]
+    },
+    {
+      "id": "EX-22",
+      "langue": "EN",
+      "role": "testeur",
+      "module": "facturation/immobilisations.py",
+      "difficulte": "facile",
+      "question": "Is a 4,999 MAD (excl. VAT) laptop used for 3 years recorded as a fixed asset?",
+      "reponse_attendue": "No, it is an expense: the threshold is 5,000 MAD excl. VAT.",
+      "elements_obligatoires": [
+        [
+          "no",
+          "expense",
+          "charge"
+        ],
+        [
+          "5000",
+          "5 000",
+          "5,000"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/immobilisations.py",
+          "lignes": [
+            14,
+            20
+          ],
+          "ancre": "def est_immobilisable"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            450,
+            454
+          ],
+          "ancre": "§56 56. Immobilisations et amortissement"
+        }
+      ]
+    },
+    {
+      "id": "EX-23",
+      "langue": "DARIJA_AR",
+      "role": "admin",
+      "module": "facturation/calcul.py",
+      "difficulte": "moyen",
+      "question": "شنو هما الحسابات ديال CGNC اللي كيتولدو لفاتورة ديال خدمة؟",
+      "reponse_attendue": "Débit 3421 (clients, TTC), crédit 7124 (ventes de services, HT) et crédit 4455 (TVA collectée).",
+      "elements_obligatoires": [
+        [
+          "3421"
+        ],
+        [
+          "7124"
+        ],
+        [
+          "4455"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            449,
+            464
+          ],
+          "ancre": "def generer_ecritures_cgnc"
+        },
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            37,
+            42
+          ],
+          "ancre": "COMPTES_CGNC"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            307,
+            316
+          ],
+          "ancre": "§37 37. FAQ Comptabilité, Conformité & Sécurité (FR / EN / Darija)"
+        }
+      ]
+    },
+    {
+      "id": "EX-24",
+      "langue": "DARIJA",
+      "role": "stagiaire",
+      "module": "docs/conventions.md",
+      "difficulte": "facile",
+      "question": "Ana stagiaire, wach nqder nchouf l-code dyal dossier facturation/?",
+      "reponse_attendue": "Non : facturation/ est réservé aux rôles dev, testeur et admin (acl_policy.json).",
+      "elements_obligatoires": [
+        [
+          "la",
+          "non",
+          "no",
+          "ma t9derch",
+          "mamnou3",
+          "interdit",
+          "réservé",
+          "pas accès"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            23,
+            33
+          ],
+          "ancre": "§04 04. Politique d'accès RBAC et droits par dossier (`acl_policy.json`)"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            296,
+            305
+          ],
+          "ancre": "§36 36. FAQ Facturation & Remises (FR / EN / Darija)"
+        }
+      ]
+    },
+    {
+      "id": "EX-25",
+      "langue": "FR",
+      "role": "dev",
+      "module": "facturation/calcul.py",
+      "difficulte": "facile",
+      "question": "Combien valent 100 EUR en dirhams dans le module de facturation ?",
+      "reponse_attendue": "1 085,00 MAD (taux pédagogique 1 EUR = 10,85 MAD).",
+      "elements_obligatoires": [
+        [
+          "1085",
+          "1 085"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            156,
+            169
+          ],
+          "ancre": "def convertir_devise"
+        },
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            22,
+            26
+          ],
+          "ancre": "TAUX_CHANGE_MAD"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            69,
+            75
+          ],
+          "ancre": "§09 09. Politique de facturation Maroc : TVA, remises, devises et SaaS"
+        }
+      ]
+    },
+    {
+      "id": "EX-26",
+      "langue": "EN",
+      "role": "stagiaire",
+      "module": "tickets/cloture.py",
+      "difficulte": "moyen",
+      "question": "A ticket was closed 89 days ago. Will archiver_tickets_clotures archive it?",
+      "reponse_attendue": "No. Archiving starts at 90 days of retention (DUREE_RETENTION_JOURS = 90).",
+      "elements_obligatoires": [
+        [
+          "no",
+          "not"
+        ],
+        [
+          "90"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/cloture.py",
+          "lignes": [
+            284,
+            303
+          ],
+          "ancre": "def archiver_tickets_clotures"
+        },
+        {
+          "fichier": "tickets/cloture.py",
+          "lignes": [
+            66,
+            66
+          ],
+          "ancre": "DUREE_RETENTION_JOURS"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            322,
+            333
+          ],
+          "ancre": "§39 39. Cas limites à connaître (comportement du code)"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            42,
+            48
+          ],
+          "ancre": "§06 06. Cycle de vie des tickets et transitions autorisées"
+        }
+      ]
+    },
+    {
+      "id": "EX-27",
+      "langue": "DARIJA",
+      "role": "dev",
+      "module": "tickets/cloture.py",
+      "difficulte": "facile",
+      "question": "Ila ticket deja f N3 w bghina nescaladiw, fin ghadi ymchi?",
+      "reponse_attendue": "Il reste en N3 : l'escalade suit N1 -> N2 -> N3 sans jamais dépasser N3.",
+      "elements_obligatoires": [
+        [
+          "N3",
+          "3"
+        ]
+      ],
+      "elements_interdits": [
+        "N4"
+      ],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/cloture.py",
+          "lignes": [
+            469,
+            480
+          ],
+          "ancre": "def escalader_ticket"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            62,
+            67
+          ],
+          "ancre": "§08 08. Assignation automatique, escalade et circuit d'approbation"
+        }
+      ]
+    },
+    {
+      "id": "EX-28",
+      "langue": "FR",
+      "role": "testeur",
+      "module": "tickets/cloture.py",
+      "difficulte": "facile",
+      "question": "Que renvoie evaluer_etat_sla pour un ticket au statut en_attente_client ?",
+      "reponse_attendue": "GELE : le chronomètre SLA est en pause tant que le client n'a pas répondu.",
+      "elements_obligatoires": [
+        [
+          "GELE",
+          "gelé"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/cloture.py",
+          "lignes": [
+            390,
+            411
+          ],
+          "ancre": "def evaluer_etat_sla"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            50,
+            60
+          ],
+          "ancre": "§07 07. Engagements SLA, calendrier ouvré marocain et clients VIP"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            274,
+            283
+          ],
+          "ancre": "§34 34. FAQ Support & Clôture (FR / EN / Darija)"
+        }
+      ]
+    },
+    {
+      "id": "EX-29",
+      "langue": "DARIJA_AR",
+      "role": "stagiaire",
+      "module": "tickets/cloture.py",
+      "difficulte": "facile",
+      "question": "شحال ديال الوقت عندنا ف تيكي P3 لزبون VIP؟",
+      "reponse_attendue": "12 heures ouvrées (24 h divisées par 2).",
+      "elements_obligatoires": [
+        [
+          "12"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/cloture.py",
+          "lignes": [
+            344,
+            353
+          ],
+          "ancre": "def calculer_delai_sla_heures"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            50,
+            60
+          ],
+          "ancre": "§07 07. Engagements SLA, calendrier ouvré marocain et clients VIP"
+        }
+      ]
+    },
+    {
+      "id": "EX-30",
+      "langue": "EN",
+      "role": "dev",
+      "module": "tickets/cloture.py",
+      "difficulte": "moyen",
+      "question": "How many resolution codes does cloturer_ticket accept, and which ones?",
+      "reponse_attendue": "7: RES-RESOLU, RES-CONTOURNEMENT, RES-DOCUMENTATION, RES-DOUBLON, RES-NON_REPRODUIT, RES-TRANSFERT, RES-ANNULATION.",
+      "elements_obligatoires": [
+        [
+          "7",
+          "seven"
+        ],
+        [
+          "RES-RESOLU"
+        ],
+        [
+          "RES-DOUBLON"
+        ],
+        [
+          "RES-ANNULATION"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/cloture.py",
+          "lignes": [
+            52,
+            62
+          ],
+          "ancre": "CODES_RESOLUTION"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            42,
+            48
+          ],
+          "ancre": "§06 06. Cycle de vie des tickets et transitions autorisées"
+        }
+      ]
+    },
+    {
+      "id": "EX-31",
+      "langue": "FR",
+      "role": "admin",
+      "module": "tickets/cloture.py",
+      "difficulte": "facile",
+      "question": "Un agent peut-il approuver le remboursement qu'il a lui-même demandé ?",
+      "reponse_attendue": "Non : verifier_separation_pouvoirs renvoie (False, 'AUTO_APPROBATION_INTERDITE').",
+      "elements_obligatoires": [
+        [
+          "non",
+          "interdit",
+          "jamais"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/cloture.py",
+          "lignes": [
+            519,
+            533
+          ],
+          "ancre": "def verifier_separation_pouvoirs"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            62,
+            67
+          ],
+          "ancre": "§08 08. Assignation automatique, escalade et circuit d'approbation"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            100,
+            108
+          ],
+          "ancre": "§13 13. Catalogue des codes d'erreur (ERR-TCK-006 à ERR-TCK-010)"
+        }
+      ]
+    },
+    {
+      "id": "EX-32",
+      "langue": "DARIJA",
+      "role": "testeur",
+      "module": "tickets/connaissances.py",
+      "difficulte": "moyen",
+      "question": "Article 3ando 3 votes utiles w 1 machi utile. Ch7al score d'utilité dyalo?",
+      "reponse_attendue": "Aucun score (None) : il faut au moins cinq votes ; ici il n'y en a que 4.",
+      "elements_obligatoires": [
+        [
+          "None",
+          "aucun",
+          "walou",
+          "makaynch",
+          "ma kaynch"
+        ],
+        [
+          "5",
+          "cinq",
+          "khamsa"
+        ]
+      ],
+      "elements_interdits": [
+        "75"
+      ],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/connaissances.py",
+          "lignes": [
+            54,
+            63
+          ],
+          "ancre": "def calculer_utilite_article"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            425,
+            430
+          ],
+          "ancre": "§53 53. Base de connaissances"
+        }
+      ]
+    },
+    {
+      "id": "EX-33",
+      "langue": "FR",
+      "role": "stagiaire",
+      "module": "tickets/connaissances.py",
+      "difficulte": "facile",
+      "question": "Un article d'aide relu pour la dernière fois il y a 181 jours doit-il être revu ?",
+      "reponse_attendue": "Oui : un article non relu depuis plus de 180 jours repasse en révision.",
+      "elements_obligatoires": [
+        [
+          "oui"
+        ],
+        [
+          "180"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/connaissances.py",
+          "lignes": [
+            45,
+            51
+          ],
+          "ancre": "def article_a_revoir"
+        },
+        {
+          "fichier": "tickets/connaissances.py",
+          "lignes": [
+            12,
+            12
+          ],
+          "ancre": "AGE_MAX_ARTICLE_JOURS"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            425,
+            430
+          ],
+          "ancre": "§53 53. Base de connaissances"
+        }
+      ]
+    },
+    {
+      "id": "EX-34",
+      "langue": "EN",
+      "role": "dev",
+      "module": "tickets/materiel.py",
+      "difficulte": "facile",
+      "question": "Is 'SRV-FES-0001' a valid equipment tag?",
+      "reponse_attendue": "No. The type must be PC, ECR, IMP or TEL, followed by a 3-letter city and 4 digits, in uppercase.",
+      "elements_obligatoires": [
+        [
+          "no",
+          "invalid",
+          "not valid"
+        ],
+        [
+          "PC"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/materiel.py",
+          "lignes": [
+            13,
+            19
+          ],
+          "ancre": "def valider_etiquette_materiel"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            418,
+            423
+          ],
+          "ancre": "§52 52. Parc informatique"
+        }
+      ]
+    },
+    {
+      "id": "EX-35",
+      "langue": "DARIJA_AR",
+      "role": "testeur",
+      "module": "facturation/notes_frais.py",
+      "difficulte": "facile",
+      "question": "ضاع ليا الوصل ديال 30 درهم، واش ضروري نجيبو؟",
+      "reponse_attendue": "Non : le reçu n'est obligatoire qu'à partir de 50 MAD.",
+      "elements_obligatoires": [
+        [
+          "50"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/notes_frais.py",
+          "lignes": [
+            41,
+            47
+          ],
+          "ancre": "def justificatif_obligatoire"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            439,
+            448
+          ],
+          "ancre": "§55 55. Notes de frais"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            471,
+            484
+          ],
+          "ancre": "§58 58. أسئلة شائعة بالدارجة : الفوترة والمصاريف"
+        }
+      ]
+    },
+    {
+      "id": "EX-36",
+      "langue": "FR",
+      "role": "dev",
+      "module": "facturation/notes_frais.py",
+      "difficulte": "moyen",
+      "question": "Un repas d'affaires coûte 400 MAD pour 2 convives. Combien est remboursé ?",
+      "reponse_attendue": "300,00 MAD : plafond de 150 MAD par convive.",
+      "elements_obligatoires": [
+        [
+          "300"
+        ]
+      ],
+      "elements_interdits": [
+        "400,00 mad rembours",
+        "150,00 mad rembours"
+      ],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/notes_frais.py",
+          "lignes": [
+            30,
+            38
+          ],
+          "ancre": "def calculer_remboursement_repas"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            439,
+            448
+          ],
+          "ancre": "§55 55. Notes de frais"
+        }
+      ]
+    },
+    {
+      "id": "EX-37",
+      "langue": "EN",
+      "role": "admin",
+      "module": "facturation/contrats.py",
+      "difficulte": "moyen",
+      "question": "A customer terminates early with 20 months left at 1,000 MAD per month. What is the termination fee?",
+      "reponse_attendue": "6,000.00 MAD: 50 % of the remaining months would be 10,000, but the fee is capped at six monthly payments.",
+      "elements_obligatoires": [
+        [
+          "6000",
+          "6 000",
+          "6,000"
+        ]
+      ],
+      "elements_interdits": [
+        "10,000.00 mad fee",
+        "10 000,00 mad"
+      ],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/contrats.py",
+          "lignes": [
+            68,
+            77
+          ],
+          "ancre": "def calculer_indemnite_resiliation"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            373,
+            378
+          ],
+          "ancre": "§46 46. Vie d'un contrat d'abonnement"
+        }
+      ]
+    },
+    {
+      "id": "EX-38",
+      "langue": "FR",
+      "role": "testeur",
+      "module": "facturation/contrats.py",
+      "difficulte": "moyen",
+      "question": "Un tarif de 1 000 MAD est indexé alors que l'indice passe de 100 à 110. Quel est le nouveau prix ?",
+      "reponse_attendue": "1 050,00 MAD : la hausse est limitée à 5 %.",
+      "elements_obligatoires": [
+        [
+          "1050",
+          "1 050"
+        ],
+        [
+          "5 %",
+          "5%"
+        ]
+      ],
+      "elements_interdits": [
+        "1 100,00",
+        "1100,00",
+        "1100.00"
+      ],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/contrats.py",
+          "lignes": [
+            55,
+            65
+          ],
+          "ancre": "def indexer_tarif"
+        },
+        {
+          "fichier": "facturation/contrats.py",
+          "lignes": [
+            14,
+            14
+          ],
+          "ancre": "PLAFOND_INDEXATION"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            373,
+            378
+          ],
+          "ancre": "§46 46. Vie d'un contrat d'abonnement"
+        }
+      ]
+    },
+    {
+      "id": "EX-39",
+      "langue": "DARIJA",
+      "role": "dev",
+      "module": "facturation/contrats.py",
+      "difficulte": "difficile",
+      "question": "Contrat bda 31 janvier 2026 w mouddto chhar wa7ed. Imta ysali?",
+      "reponse_attendue": "Le 28 février 2026 : la veille de l'anniversaire, ramenée au dernier jour du mois si le jour n'existe pas.",
+      "elements_obligatoires": [
+        [
+          "28"
+        ],
+        [
+          "fevrier",
+          "février",
+          "febrayer",
+          "feb",
+          "2026-02-28"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/contrats.py",
+          "lignes": [
+            19,
+            32
+          ],
+          "ancre": "def calculer_date_fin_contrat"
+        },
+        {
+          "fichier": "docs/historique_tickets.md",
+          "lignes": [
+            1233,
+            1242
+          ],
+          "ancre": "Ticket TCK-1553 : Date de fin d'un contrat signé le 31 janvier"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            373,
+            378
+          ],
+          "ancre": "§46 46. Vie d'un contrat d'abonnement"
+        }
+      ]
+    },
+    {
+      "id": "EX-40",
+      "langue": "EN",
+      "role": "testeur",
+      "module": "tickets/acces.py",
+      "difficulte": "facile",
+      "question": "Can the same person hold both creer_paiement and valider_paiement rights?",
+      "reponse_attendue": "No, it is a forbidden combination (DROITS_INCOMPATIBLES), like modifier_audit with lire_audit.",
+      "elements_obligatoires": [
+        [
+          "no",
+          "forbidden",
+          "not allowed",
+          "incompatible"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/acces.py",
+          "lignes": [
+            37,
+            44
+          ],
+          "ancre": "def detecter_cumul_interdit"
+        },
+        {
+          "fichier": "tickets/acces.py",
+          "lignes": [
+            11,
+            14
+          ],
+          "ancre": "DROITS_INCOMPATIBLES"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            409,
+            416
+          ],
+          "ancre": "§51 51. Demandes d'accès aux applications"
+        }
+      ]
+    },
+    {
+      "id": "EX-41",
+      "langue": "FR",
+      "role": "dev",
+      "module": "tickets/incidents.py",
+      "difficulte": "facile",
+      "question": "5 signalements arrivent en 29 minutes. Faut-il ouvrir un incident majeur ?",
+      "reponse_attendue": "Oui : 5 signalements dans une fenêtre de 30 minutes déclenchent un incident parent.",
+      "elements_obligatoires": [
+        [
+          "oui"
+        ],
+        [
+          "30"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/incidents.py",
+          "lignes": [
+            26,
+            41
+          ],
+          "ancre": "def detecter_incident_majeur"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            401,
+            407
+          ],
+          "ancre": "§50 50. Incidents majeurs : priorité, communication et compte rendu"
+        }
+      ]
+    },
+    {
+      "id": "EX-42",
+      "langue": "DARIJA_AR",
+      "role": "admin",
+      "module": "tickets/incidents.py",
+      "difficulte": "facile",
+      "question": "ف حادثة P2، كل شحال خاصنا نعلمو الزبناء؟",
+      "reponse_attendue": "Toutes les 2 heures (toutes les 30 minutes en P1).",
+      "elements_obligatoires": [
+        [
+          "2",
+          "120",
+          "ساعتين",
+          "joj"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/incidents.py",
+          "lignes": [
+            73,
+            80
+          ],
+          "ancre": "def prochaine_communication"
+        },
+        {
+          "fichier": "tickets/incidents.py",
+          "lignes": [
+            10,
+            10
+          ],
+          "ancre": "FREQUENCE_COMMUNICATION_MINUTES"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            401,
+            407
+          ],
+          "ancre": "§50 50. Incidents majeurs : priorité, communication et compte rendu"
+        }
+      ]
+    },
+    {
+      "id": "EX-43",
+      "langue": "FR",
+      "role": "testeur",
+      "module": "tickets/satisfaction.py",
+      "difficulte": "moyen",
+      "question": "Un client a reçu une enquête de satisfaction il y a 19 jours. Peut-on lui en envoyer une nouvelle après la clôture d'un autre ticket ?",
+      "reponse_attendue": "Non : au plus une enquête tous les 30 jours par client.",
+      "elements_obligatoires": [
+        [
+          "non"
+        ],
+        [
+          "30"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/satisfaction.py",
+          "lignes": [
+            65,
+            79
+          ],
+          "ancre": "def enquete_a_envoyer"
+        },
+        {
+          "fichier": "tickets/satisfaction.py",
+          "lignes": [
+            10,
+            10
+          ],
+          "ancre": "DELAI_ENTRE_ENQUETES_JOURS"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            356,
+            363
+          ],
+          "ancre": "§44 44. Satisfaction client : enquêtes, CSAT et NPS"
+        }
+      ]
+    },
+    {
+      "id": "EX-44",
+      "langue": "EN",
+      "role": "dev",
+      "module": "facturation/achats.py",
+      "difficulte": "facile",
+      "question": "Can we set a 150-day payment term for a supplier?",
+      "reponse_attendue": "No: the maximum is 120 days (60 by default); calculer_echeance_fournisseur raises ValueError.",
+      "elements_obligatoires": [
+        [
+          "no",
+          "not",
+          "ValueError"
+        ],
+        [
+          "120"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/achats.py",
+          "lignes": [
+            54,
+            62
+          ],
+          "ancre": "def calculer_echeance_fournisseur"
+        },
+        {
+          "fichier": "facturation/achats.py",
+          "lignes": [
+            14,
+            14
+          ],
+          "ancre": "DELAI_FOURNISSEUR_MAX_JOURS"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            380,
+            385
+          ],
+          "ancre": "§47 47. Achats fournisseurs et stock"
+        }
+      ]
+    },
+    {
+      "id": "EX-45",
+      "langue": "FR",
+      "role": "admin",
+      "module": "facturation/achats.py",
+      "difficulte": "moyen",
+      "question": "Offre A : 1 000 MAD + 150 MAD de transport, livrée en 5 jours. Offre B : 1 100 MAD, transport offert, livrée en 7 jours. Laquelle choisir ?",
+      "reponse_attendue": "L'offre B : 1 100 MAD contre 1 150 MAD pour A, transport inclus.",
+      "elements_obligatoires": [
+        [
+          "B"
+        ],
+        [
+          "1150",
+          "1 150",
+          "transport"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/achats.py",
+          "lignes": [
+            65,
+            80
+          ],
+          "ancre": "def choisir_meilleure_offre"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            380,
+            385
+          ],
+          "ancre": "§47 47. Achats fournisseurs et stock"
+        }
+      ]
+    },
+    {
+      "id": "EX-46",
+      "langue": "DARIJA",
+      "role": "testeur",
+      "module": "facturation/achats.py",
+      "difficulte": "moyen",
+      "question": "Kanst3mlo 10 pièces f nhar, l-fournisseur kayji b 5 ayam w stock de sécurité 20. Imta n3awdo ncommandiw?",
+      "reponse_attendue": "Point de commande = 10 × 5 + 20 = 70 pièces.",
+      "elements_obligatoires": [
+        [
+          "70"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/achats.py",
+          "lignes": [
+            99,
+            111
+          ],
+          "ancre": "def calculer_point_commande"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            380,
+            385
+          ],
+          "ancre": "§47 47. Achats fournisseurs et stock"
+        }
+      ]
+    },
+    {
+      "id": "EX-47",
+      "langue": "EN",
+      "role": "admin",
+      "module": "facturation/budget.py",
+      "difficulte": "moyen",
+      "question": "How does repartir_budget_annuel split a 1,000 MAD annual budget?",
+      "reponse_attendue": "83.33 MAD for January to November and 83.37 MAD for December, which absorbs the rounding.",
+      "elements_obligatoires": [
+        [
+          "83.33",
+          "83,33"
+        ],
+        [
+          "83.37",
+          "83,37"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/budget.py",
+          "lignes": [
+            14,
+            24
+          ],
+          "ancre": "def repartir_budget_annuel"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            432,
+            437
+          ],
+          "ancre": "§54 54. Suivi des budgets de service"
+        }
+      ]
+    },
+    {
+      "id": "EX-48",
+      "langue": "FR",
+      "role": "dev",
+      "module": "facturation/calcul.py",
+      "difficulte": "facile",
+      "question": "Un ICE de 13 chiffres est-il valide ?",
+      "reponse_attendue": "Non : l'ICE doit comporter exactement 15 chiffres.",
+      "elements_obligatoires": [
+        [
+          "non"
+        ],
+        [
+          "15"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            525,
+            531
+          ],
+          "ancre": "def valider_ice_maroc"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            77,
+            82
+          ],
+          "ancre": "§10 10. Paiements, relances, comptabilité CGNC et conformité fiscale"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            140,
+            148
+          ],
+          "ancre": "§17 17. Catalogue des codes d'erreur (ERR-FAC-011 à ERR-FAC-015)"
+        }
+      ]
+    },
+    {
+      "id": "EX-49",
+      "langue": "DARIJA_AR",
+      "role": "dev",
+      "module": "facturation/calcul.py",
+      "difficulte": "difficile",
+      "question": "زبون بدل من STARTER لـ BUSINESS وبقاو ليه 15 يوم من 30. شحال خاصو يخلص زيادة؟",
+      "reponse_attendue": "955,00 MAD : (2 900 - 990) × 15 / 30.",
+      "elements_obligatoires": [
+        [
+          "955"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            395,
+            409
+          ],
+          "ancre": "def calculer_prorata_changement_plan"
+        },
+        {
+          "fichier": "facturation/calcul.py",
+          "lignes": [
+            32,
+            36
+          ],
+          "ancre": "PLANS_SAAS_MAD"
+        }
+      ]
+    },
+    {
+      "id": "EX-50",
+      "langue": "FR",
+      "role": "dev",
+      "module": "tickets/validation.py",
+      "difficulte": "moyen",
+      "question": "valider_code_langue('DARIJA_AR') accepte-t-il ce code ?",
+      "reponse_attendue": "Non (False) : le code n'accepte que FR, EN et DARIJA. DARIJA_AR doit d'abord être converti en DARIJA.",
+      "elements_obligatoires": [
+        [
+          "non",
+          "False"
+        ],
+        [
+          "DARIJA"
+        ]
+      ],
+      "elements_interdits": [],
+      "sources_attendues": [
+        {
+          "fichier": "tickets/validation.py",
+          "lignes": [
+            107,
+            113
+          ],
+          "ancre": "def valider_code_langue"
+        },
+        {
+          "fichier": "tickets/validation.py",
+          "lignes": [
+            17,
+            17
+          ],
+          "ancre": "LANGUES_AUTORISEES"
+        },
+        {
+          "fichier": "docs/conventions.md",
+          "lignes": [
+            346,
+            348
+          ],
+          "ancre": "§42 42. Codes langue : produit et corpus"
+        }
+      ]
+    }
+  ]
+}

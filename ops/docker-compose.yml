@@ -1,0 +1,59 @@
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: brique6_platform/backend/Dockerfile
+    environment:
+      AI_MODE: mock
+      B6_DATA_DIR: /tmp/iliacode-data
+      B6_MAX_ACTIVE: "${B6_MAX_ACTIVE:-24}"
+    ports:
+      - "127.0.0.1:${B6_PORT:-8000}:8000"
+    networks:
+      - b6net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    profiles: ["monitoring"]
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports:
+      - "127.0.0.1:${B6_PROM_PORT:-9090}:9090"
+    networks:
+      - b6net
+    depends_on:
+      - backend
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    profiles: ["monitoring"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD:-iliacode-local}"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SMTP_ENABLED: "${GF_SMTP_ENABLED:-false}"
+      GF_SMTP_HOST: "${GF_SMTP_HOST:-smtp.gmail.com:587}"
+      GF_SMTP_USER: "${GF_SMTP_USER:-}"
+      GF_SMTP_PASSWORD: "${GF_SMTP_PASSWORD:-}"
+      GF_SMTP_FROM_ADDRESS: "${GF_SMTP_FROM_ADDRESS:-ayoubameur.tech@gmail.com}"
+      GF_SMTP_FROM_NAME: "ILIACode Alerts"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "127.0.0.1:${B6_GRAFANA_PORT:-3001}:3000"
+    networks:
+      - b6net
+    depends_on:
+      - prometheus
+
+networks:
+  b6net:
+    driver: bridge
+

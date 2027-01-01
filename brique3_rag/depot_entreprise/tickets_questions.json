@@ -1,0 +1,409 @@
+{
+  "famille": "questions_depot",
+  "version": "1.0",
+  "tickets": [
+    {
+      "id": "Q01",
+      "langue": "FR",
+      "role": "dev",
+      "question": "Combien de jours après clôture peut-on rouvrir un ticket, et quelle fonction le fait ?",
+      "reference": "`rouvrir_ticket` permet la réouverture pendant 14 jours après clôture.",
+      "base_verite": "code",
+      "elements_attendus": [
+        {
+          "nom": "Délai de réouverture",
+          "variantes": [
+            "14 jours",
+            "14"
+          ]
+        }
+      ],
+      "elements_interdits": [],
+      "sources_acceptees": [
+        "tickets/cloture.py"
+      ],
+      "preuve": "fonction `rouvrir_ticket`, constante `DUREE_REOUVERTURE_JOURS`"
+    },
+    {
+      "id": "Q02",
+      "langue": "EN",
+      "role": "testeur",
+      "question": "What happens to the SLA clock while a ticket is waiting for the customer?",
+      "reference": "The SLA state is `GELE` while the ticket is `en_attente_client`.",
+      "base_verite": "code",
+      "elements_attendus": [
+        {
+          "nom": "SLA is paused",
+          "variantes": [
+            "GELE",
+            "frozen",
+            "paused"
+          ]
+        }
+      ],
+      "elements_interdits": [],
+      "sources_acceptees": [
+        "tickets/cloture.py"
+      ],
+      "preuve": "`evaluer_etat_sla`"
+    },
+    {
+      "id": "Q03",
+      "langue": "DARIJA",
+      "role": "dev",
+      "question": "Ch7al SLA dial ticket P1 ila client VIP?",
+      "reference": "Le délai SLA P1 VIP est de 1 heure.",
+      "base_verite": "regle",
+      "elements_attendus": [
+        {
+          "nom": "SLA P1 VIP",
+          "variantes": [
+            "1 heure",
+            "1 sa3a",
+            "60 minutes"
+          ]
+        }
+      ],
+      "elements_interdits": [],
+      "sources_acceptees": [
+        "docs/conventions.md"
+      ],
+      "preuve": "section 07, tableau des SLA"
+    },
+    {
+      "id": "Q04",
+      "langue": "DARIJA_AR",
+      "role": "testeur",
+      "question": "شنوما أنواع الملفات اللي كتقبل كمرفقات، وشنو هو الحجم الأقصى؟",
+      "reference": "Les extensions autorisées sont PDF, PNG, JPG/JPEG, TXT, CSV et LOG, jusqu’à 10 240 Ko.",
+      "base_verite": "code",
+      "elements_attendus": [
+        {
+          "nom": "Extensions permises",
+          "variantes": [
+            ".pdf",
+            ".png",
+            ".jpg",
+            ".jpeg",
+            ".txt",
+            ".csv",
+            ".log"
+          ]
+        },
+        {
+          "nom": "Taille max",
+          "variantes": [
+            "10 240 Ko",
+            "10240 Ko",
+            "10 Mo"
+          ]
+        }
+      ],
+      "elements_interdits": [],
+      "sources_acceptees": [
+        "tickets/validation.py"
+      ],
+      "preuve": "`EXTENSIONS_AUTORISEES`, `TAILLE_MAX_PIECE_KO`, `valider_piece_jointe`"
+    },
+    {
+      "id": "Q05",
+      "langue": "FR",
+      "role": "admin",
+      "question": "Quels sont les taux de TVA de la catégorie « transport » et de la catégorie « eau » ?",
+      "reference": "Transport : 14 % ; eau : 7 %.",
+      "base_verite": "code",
+      "elements_attendus": [
+        {
+          "nom": "TVA transport",
+          "variantes": [
+            "14 %",
+            "14%"
+          ]
+        },
+        {
+          "nom": "TVA eau",
+          "variantes": [
+            "7 %",
+            "7%"
+          ]
+        }
+      ],
+      "elements_interdits": [],
+      "sources_acceptees": [
+        "facturation/calcul.py",
+        "docs/conventions.md"
+      ],
+      "preuve": "`TAUX_TVA_MAROC`"
+    },
+    {
+      "id": "Q06",
+      "langue": "EN",
+      "role": "dev",
+      "question": "What is the maximum standard discount, and what happens if a higher discount is needed?",
+      "reference": "The standard cap is 15%; exceeding it requires an explicit Direction waiver.",
+      "base_verite": "regle",
+      "elements_attendus": [
+        {
+          "nom": "Cap",
+          "variantes": [
+            "15 %",
+            "15%"
+          ]
+        },
+        {
+          "nom": "Exception requires Direction waiver",
+          "variantes": [
+            "Direction",
+            "waiver",
+            "dérogation"
+          ]
+        }
+      ],
+      "elements_interdits": [],
+      "sources_acceptees": [
+        "docs/conventions.md"
+      ],
+      "preuve": "section 09, Remises"
+    },
+    {
+      "id": "Q07",
+      "langue": "FR",
+      "role": "testeur",
+      "question": "Quel format canonique produit `normaliser_reference_ticket` pour l’entrée `42` ?",
+      "reference": "La fonction retourne `TCK-00042`.",
+      "base_verite": "code",
+      "elements_attendus": [
+        {
+          "nom": "Référence canonique",
+          "variantes": [
+            "TCK-00042"
+          ]
+        }
+      ],
+      "elements_interdits": [],
+      "sources_acceptees": [
+        "tickets/validation.py"
+      ],
+      "preuve": "docstring et corps de `normaliser_reference_ticket`"
+    },
+    {
+      "id": "Q08",
+      "langue": "DARIJA",
+      "role": "stagiaire",
+      "question": "Wach stagiaire yqder ychouf les fichiers dyal facturation?",
+      "reference": "Non. Le rôle stagiaire n’a pas accès au dossier `facturation/`.",
+      "base_verite": "regle",
+      "elements_attendus": [
+        {
+          "nom": "Accès stagiaire refusé",
+          "variantes": [
+            "non",
+            "n’a pas accès",
+            "refusé"
+          ]
+        }
+      ],
+      "elements_interdits": [],
+      "sources_acceptees": [
+        "docs/conventions.md"
+      ],
+      "preuve": "section 04, tableau RBAC"
+    },
+    {
+      "id": "Q09",
+      "langue": "EN",
+      "role": "admin",
+      "question": "Which CGNC accounts are used for clients, collected VAT, service sales, and banks?",
+      "reference": "3421 clients, 4455 collected VAT, 7124 service sales, and 5141 banks.",
+      "base_verite": "code",
+      "elements_attendus": [
+        {
+          "nom": "Accounts",
+          "variantes": [
+            "3421",
+            "4455",
+            "7124",
+            "5141"
+          ]
+        }
+      ],
+      "elements_interdits": [],
+      "sources_acceptees": [
+        "facturation/calcul.py",
+        "docs/conventions.md"
+      ],
+      "preuve": "`COMPTES_CGNC`"
+    },
+    {
+      "id": "Q10",
+      "langue": "DARIJA_AR",
+      "role": "dev",
+      "question": "واش `cloture` يقدر يدوز منو التيكي مباشرة لشي statut آخر؟",
+      "reference": "لا. `cloture` statut نهائي وما عندوش انتقال مباشر.",
+      "base_verite": "code",
+      "elements_attendus": [
+        {
+          "nom": "Clôture terminale",
+          "variantes": [
+            "terminal",
+            "aucune transition",
+            "TRANSITIONS_AUTORISEES"
+          ]
+        }
+      ],
+      "elements_interdits": [],
+      "sources_acceptees": [
+        "tickets/cloture.py",
+        "docs/conventions.md"
+      ],
+      "preuve": "`TRANSITIONS_AUTORISEES`, section 06"
+    },
+    {
+      "id": "Q11",
+      "langue": "FR",
+      "role": "testeur",
+      "question": "Après combien de jours de rétention les tickets clôturés sont-ils archivés ?",
+      "reference": "Après 90 jours.",
+      "base_verite": "code",
+      "elements_attendus": [
+        {
+          "nom": "Rétention avant archivage",
+          "variantes": [
+            "90 jours",
+            "90"
+          ]
+        }
+      ],
+      "elements_interdits": [],
+      "sources_acceptees": [
+        "tickets/cloture.py"
+      ],
+      "preuve": "`DUREE_RETENTION_JOURS`, `archiver_tickets_clotures`"
+    },
+    {
+      "id": "Q12",
+      "langue": "EN",
+      "role": "dev",
+      "question": "What are the three active promo codes and their percentage discounts?",
+      "reference": "ILIACODE10 gives 10%, FIDELITE5 gives 5%, and ENTERPRISE12 gives 12%.",
+      "base_verite": "code",
+      "elements_attendus": [
+        {
+          "nom": "Promo codes",
+          "variantes": [
+            "ILIACODE10",
+            "FIDELITE5",
+            "ENTERPRISE12"
+          ]
+        },
+        {
+          "nom": "Discount values",
+          "variantes": [
+            "10%",
+            "5%",
+            "12%"
+          ]
+        }
+      ],
+      "elements_interdits": [],
+      "sources_acceptees": [
+        "facturation/calcul.py"
+      ],
+      "preuve": "`CODES_PROMO`"
+    },
+    {
+      "id": "Q13",
+      "langue": "FR",
+      "role": "admin",
+      "question": "À J+30 de retard, quel niveau de relance est prévu ?",
+      "reference": "À 30 jours de retard, le niveau est `RELANCE_2`.",
+      "base_verite": "regle",
+      "elements_attendus": [
+        {
+          "nom": "Relance J+30",
+          "variantes": [
+            "RELANCE_2"
+          ]
+        }
+      ],
+      "elements_interdits": [],
+      "sources_acceptees": [
+        "docs/conventions.md",
+        "facturation/calcul.py"
+      ],
+      "preuve": "section 10, `determiner_niveau_relance`"
+    },
+    {
+      "id": "Q14",
+      "langue": "DARIJA",
+      "role": "testeur",
+      "question": "Chno kayw93 ila l-ticket wsel l niveau N3 w bghina nzido escalation?",
+      "reference": "L’escalade progresse strictement N1 → N2 → N3 et ne dépasse pas N3.",
+      "base_verite": "regle",
+      "elements_attendus": [
+        {
+          "nom": "Maximum escalation level",
+          "variantes": [
+            "N3"
+          ]
+        },
+        {
+          "nom": "No further level",
+          "variantes": [
+            "ne dépasse pas",
+            "maximum"
+          ]
+        }
+      ],
+      "elements_interdits": [],
+      "sources_acceptees": [
+        "docs/conventions.md",
+        "tickets/cloture.py"
+      ],
+      "preuve": "section 08, `escalader_ticket`"
+    },
+    {
+      "id": "Q15",
+      "langue": "DARIJA_AR",
+      "role": "dev",
+      "question": "شنو كيدير `normaliser_reference_ticket` إلا عطيناه `ticket_42`؟",
+      "reference": "كيحوّلها للمرجع `TCK-00042`.",
+      "base_verite": "code",
+      "elements_attendus": [
+        {
+          "nom": "Normalized reference",
+          "variantes": [
+            "TCK-00042"
+          ]
+        }
+      ],
+      "elements_interdits": [],
+      "sources_acceptees": [
+        "tickets/validation.py"
+      ],
+      "preuve": "docstring et corps de `normaliser_reference_ticket`"
+    },
+    {
+      "id": "Q16",
+      "langue": "EN",
+      "role": "testeur",
+      "question": "What is the default notification quota?",
+      "reference": "The default quota is 100 sends.",
+      "base_verite": "regle",
+      "elements_attendus": [
+        {
+          "nom": "Default quota",
+          "variantes": [
+            "100"
+          ]
+        }
+      ],
+      "elements_interdits": [],
+      "sources_acceptees": [
+        "docs/conventions.md",
+        "tickets/cloture.py"
+      ],
+      "preuve": "section 11, `verifier_quota_notifications`"
+    }
+  ]
+}

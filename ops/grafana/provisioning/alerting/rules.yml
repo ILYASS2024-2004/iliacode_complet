@@ -1,0 +1,239 @@
+apiVersion: 1
+groups:
+- orgId: 1
+  name: iliacode-b6-alerts
+  folder: ILIACode B6
+  interval: 10s
+  rules:
+  - uid: b6-provider-open
+    title: Catalogue vLLM inaccessible (L4)
+    condition: C
+    for: 0s
+    noDataState: OK
+    execErrState: Error
+    labels:
+      severity: warning
+      service: b6-orchestration
+    annotations:
+      summary: Catalogue vLLM inaccessible (L4)
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 120
+        to: 0
+      datasourceUid: Prometheus
+      model:
+        expr: max by (provider) (b6_circuit_state{provider="vllm_catalog"})
+        refId: A
+        instant: true
+        range: false
+    - refId: B
+      relativeTimeRange:
+        from: 120
+        to: 0
+      datasourceUid: __expr__
+      model:
+        type: reduce
+        expression: A
+        reducer: last
+        refId: B
+    - refId: C
+      relativeTimeRange:
+        from: 120
+        to: 0
+      datasourceUid: __expr__
+      model:
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 1
+        refId: C
+  - uid: b6-high-concurrency
+    title: 'Circuit admission ouvert : plus de 20 chats'
+    condition: C
+    for: 0s
+    noDataState: OK
+    execErrState: Error
+    labels:
+      severity: warning
+      service: b6-orchestration
+    annotations:
+      summary: 'Circuit admission ouvert : plus de 20 chats'
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 120
+        to: 0
+      datasourceUid: Prometheus
+      model:
+        expr: max((b6_overload_open == 1) or (b6_overload_last_opened_seconds > time()-120))
+        refId: A
+        instant: true
+        range: false
+    - refId: B
+      relativeTimeRange:
+        from: 120
+        to: 0
+      datasourceUid: __expr__
+      model:
+        type: reduce
+        expression: A
+        reducer: last
+        refId: B
+    - refId: C
+      relativeTimeRange:
+        from: 120
+        to: 0
+      datasourceUid: __expr__
+      model:
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0
+        refId: C
+  - uid: b6-security-alert
+    title: Requête bloquée ou accès refusé
+    condition: C
+    for: 0s
+    noDataState: OK
+    execErrState: Error
+    labels:
+      severity: critical
+      service: b6-orchestration
+    annotations:
+      summary: Requête bloquée ou accès refusé
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 120
+        to: 0
+      datasourceUid: Prometheus
+      model:
+        expr: max by (kind) (b6_security_last_event_seconds > time()-120)
+        refId: A
+        instant: true
+        range: false
+    - refId: B
+      relativeTimeRange:
+        from: 120
+        to: 0
+      datasourceUid: __expr__
+      model:
+        type: reduce
+        expression: A
+        reducer: last
+        refId: B
+    - refId: C
+      relativeTimeRange:
+        from: 120
+        to: 0
+      datasourceUid: __expr__
+      model:
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0
+        refId: C
+  - uid: b6-instance-down
+    title: Instance B6 indisponible
+    condition: C
+    for: 30s
+    noDataState: OK
+    execErrState: Error
+    labels:
+      severity: critical
+      service: b6-orchestration
+    annotations:
+      summary: Instance B6 indisponible
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 120
+        to: 0
+      datasourceUid: Prometheus
+      model:
+        expr: 1 - up{job="iliacode-b6",runtime=~"docker-mock|local-sovereign"}
+        refId: A
+        instant: true
+        range: false
+    - refId: B
+      relativeTimeRange:
+        from: 120
+        to: 0
+      datasourceUid: __expr__
+      model:
+        type: reduce
+        expression: A
+        reducer: last
+        refId: B
+    - refId: C
+      relativeTimeRange:
+        from: 120
+        to: 0
+      datasourceUid: __expr__
+      model:
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0
+        refId: C
+  - uid: b6-chat-failures
+    title: Échecs applicatifs supérieurs à 25 %
+    condition: C
+    for: 30s
+    noDataState: OK
+    execErrState: Error
+    labels:
+      severity: warning
+      service: b6-orchestration
+    annotations:
+      summary: Échecs applicatifs supérieurs à 25 %
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 120
+        to: 0
+      datasourceUid: Prometheus
+      model:
+        expr: (sum(increase(b6_chat_outcomes_total{outcome=~"error|timeout"}[2m]))
+          / clamp_min(sum(increase(b6_chat_outcomes_total[2m])),1)) and (sum(increase(b6_chat_outcomes_total[2m]))
+          >= 4)
+        refId: A
+        instant: true
+        range: false
+    - refId: B
+      relativeTimeRange:
+        from: 120
+        to: 0
+      datasourceUid: __expr__
+      model:
+        type: reduce
+        expression: A
+        reducer: last
+        refId: B
+    - refId: C
+      relativeTimeRange:
+        from: 120
+        to: 0
+      datasourceUid: __expr__
+      model:
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+        refId: C

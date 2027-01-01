@@ -1,0 +1,11 @@
+apiVersion: 1
+providers:
+  - name: ILIACode B6
+    orgId: 1
+    folder: ILIACode B6
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards
+

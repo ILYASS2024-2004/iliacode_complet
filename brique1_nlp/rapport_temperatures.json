@@ -1,0 +1,92 @@
+{
+  "details": {
+    "fonction": {
+      "0.0": 0.6,
+      "0.2": 0.567,
+      "0.5": 0.533
+    },
+    "tests": {
+      "0.2": 1.0,
+      "0.6": 0.889,
+      "0.8": 0.667
+    },
+    "agent_outil": {
+      "0.0": 0.0,
+      "0.1": 0.0,
+      "0.3": 0.0
+    },
+    "explication": {
+      "0.2": 0.663,
+      "0.7": 0.772
+    }
+  },
+  "comparaisons_explication": [
+    {
+      "lang": "fr",
+      "temperature": 0.2,
+      "prompt": "Explique clairement cette fonction en citant `utils/math.py:1-5` :\n```python\ndef clamp(x, lo, hi):\n    return max(lo, min(x, hi))\n```",
+      "reponse": "La fonction `clamp` limite `x` entre `lo` et `hi`. Elle retourne `x` si elle est dans l'intervalle, sinon la borne inférieure ou supérieure."
+    },
+    {
+      "lang": "darija",
+      "temperature": 0.2,
+      "prompt": "3afak chre7 liya b darija w b wadou7 had l fonction (`cache.py:1-4`) :\n```python\ndef get_or_set(d, k, fn):\n    if k not in d: d[k] = fn()\n    return d[k]\n```",
+      "reponse": "`get_or_set` ykoun fonction dyal cache 3la dict. Ychekk wach kayn n9awel valeur li kayt7edakha dyal key `k`. Si kay9awel, ykellch `fn()` li kay7na la valeur. Yreturn la valeur."
+    },
+    {
+      "lang": "fr",
+      "temperature": 0.2,
+      "prompt": "Pourquoi utiliser `with open(...)` plutôt que `open()` seul ? Cite `io_helpers.py:10-14`.",
+      "reponse": "`with open(...) as f:` ferme automatiquement le fichier après l'utilisation. C'est plus sûr et propre."
+    },
+    {
+      "lang": "darija",
+      "temperature": 0.2,
+      "prompt": "wach t9der tchre7 l far9 bin `is` w `==` f python b darija ? 3ti exemple sghir.",
+      "reponse": "`is` ma3rfil l idendité, `==` mawjoud fil valeur. Exemple:\n\n```python\na = [1, 2]\nb = a\nc = [1, 2]\n\nprint(a is b) # True\nprint(a == c) # True\n```\n\n`is` ykoun melki fi list, dict, tuple, set, frozenset, str, int, float, bool, None."
+    },
+    {
+      "lang": "fr",
+      "temperature": 0.7,
+      "prompt": "Explique clairement cette fonction en citant `utils/math.py:1-5` :\n```python\ndef clamp(x, lo, hi):\n    return max(lo, min(x, hi))\n```",
+      "reponse": "Cette fonction limite `x` à `[lo, hi]`. Elle renvoie `lo` si `x < lo`, `hi` si `x > hi`, sinon `x`. Exemples : `clamp(3, 0, 2) == 2`, `clamp(-1, 0, 2) == 0`."
+    },
+    {
+      "lang": "darija",
+      "temperature": 0.7,
+      "prompt": "3afak chre7 liya b darija w b wadou7 had l fonction (`cache.py:1-4`) :\n```python\ndef get_or_set(d, k, fn):\n    if k not in d: d[k] = fn()\n    return d[k]\n```",
+      "reponse": "## Solution\n\nCherche `k` dans `d`. Si il n'existe pas, appelle `fn` pour le définir. Retourne la valeur associée à `k`.\n\n**Note**: `fn()` ne doit être appelée qu'une seule fois."
+    },
+    {
+      "lang": "fr",
+      "temperature": 0.7,
+      "prompt": "Pourquoi utiliser `with open(...)` plutôt que `open()` seul ? Cite `io_helpers.py:10-14`.",
+      "reponse": "Le context manager `with` ferme le fichier même en cas d'exception. Il est plus sûr et propre."
+    },
+    {
+      "lang": "darija",
+      "temperature": 0.7,
+      "prompt": "wach t9der tchre7 l far9 bin `is` w `==` f python b darija ? 3ti exemple sghir.",
+      "reponse": "`is` ila mtesti wach t9der tchre7 l objet fi Python. `==` ila mena5dich la valeur. \n\nExemple:\n```python\na = []\nb = a\nc = [1]\n\nprint(a is b) # True\nprint(a == b) # True\n\nprint(a is c) # False\nprint(a == c) # False\n```\n`is` ila mtesti ila ana t9der tchre7 l objet, `==` ila mena5dich la valeur."
+    }
+  ],
+  "decisions": {
+    "fonction": {
+      "defaut_guide": 0.2,
+      "choisi": 0.2
+    },
+    "tests": {
+      "defaut_guide": 0.6,
+      "choisi": 0.2
+    },
+    "agent_outil": {
+      "defaut_guide": 0.1,
+      "choisi": 0.1
+    },
+    "explication": {
+      "defaut_guide": 0.7,
+      "choisi": 0.7,
+      "note": "Choix final par relecture humaine de comparaisons_explication (FR vs darija)."
+    }
+  }
+}

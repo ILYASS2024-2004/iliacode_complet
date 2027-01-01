@@ -1,0 +1,26 @@
+{
+  "files_processed": 34,
+  "chunks_generated": 711,
+  "configuration": {
+    "max_tokens": 450,
+    "overlap_tokens": 50,
+    "tokenizer": "Qwen/Qwen3-Embedding-0.6B",
+    "tokenizer_loaded": true,
+    "tokenizer_load_error": null
+  },
+  "token_distribution": {
+    "min": 10,
+    "average": 171.91,
+    "median": 166,
+    "max": 448
+  },
+  "chunks_over_limit": 0,
+  "documents_with_errors": [
+    {
+      "source": "conftest.py",
+      "errors": [
+        "Permissions ACL indéterminées"
+      ]
+    }
+  ]
+}

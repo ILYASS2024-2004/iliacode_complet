@@ -1,0 +1,12 @@
+**
+!shared/*.py
+!brique1_nlp/*.py
+!brique1_nlp/reglages.json
+!brique2_serving/*.py
+!brique3_rag/*.py
+!brique4_agent/*.py
+!brique5_sec_eval/*.py
+!brique6_platform/__init__.py
+!brique6_platform/backend/*.py
+!brique6_platform/backend/requirements.txt
+!brique6_platform/backend/Dockerfile

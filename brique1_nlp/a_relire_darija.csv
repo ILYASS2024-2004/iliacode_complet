@@ -1,0 +1,116 @@
+﻿id,code,reponse,correct ? (oui/non),version corrigée
+darija_01,"def prix_total(articles):
+    return sum(a['prix'] * a['quantite'] for a in articles)
+","Had la fonction `prix_total` katdouz 3la ga3 les articles w katdreb taman dyal kol wa7ed f l quantite dyalo. Mn be3d katjme3 kolchi w katred lik total. Ila kant liste khawya, katred 0.",,
+darija_02,"def plus_cher(produits):
+    return max(produits, key=lambda p: p['prix'])
+","`plus_cher` katqelleb f liste 3la l produit li 3ndo akbar taman. Katred lik l produit kamel, machi ghir taman. Walakin ila kant liste khawya ghadi tl3 lik erreur.",,
+darija_03,"def noms_actifs(users):
+    return [u['nom'] for u in users if u['actif']]
+","F had le code, `noms_actifs` katchouf les utilisateurs wa7ed b wa7ed. Li kayn actif, katakhod smito w kat7etha f liste jdida. Lli machi actif katkhellih.",,
+darija_04,"def est_vide(texte):
+    return not texte.strip()
+","Had la fonction `est_vide` kat7yed les espaces mn lowel w mn lekher, mn be3d katchouf wach bqa chi 7aja. Ila ma bqa walou, katred True. Ya3ni hta texte li fih ghir les espaces kayt7seb khawi.",,
+darija_05,"def apres_remise(prix, pct):
+    return prix - prix * pct / 100
+","`apres_remise` kat7seb taman mor la remise. Lowel katjib ch7al kat9es, mn be3d kat7ydo mn taman lasli. Matalan ila kan taman 200 w remise 10, katred 180.",,
+darija_06,"def premier_pair(nombres):
+    for n in nombres:
+        if n % 2 == 0:
+            return n
+    return None
+","F had le code, `premier_pair` katdouz 3la les nombres b tartib. Ghir kat lqa wa7ed pair, katrj3o f dak l we9t w kat7bes. Ila ma lqat hta wa7ed, katred None. Daba chouf: ila kan l awel 3adad pair, kayrje3 dghya.",,
+darija_07,"def ajouter_tag(ticket, tag):
+    if tag not in ticket['tags']:
+        ticket['tags'].append(tag)
+    return ticket
+","Had la fonction `ajouter_tag` katzid tag l ticket, walakin ghir ila ma kanch deja. Haka ma kaytkerrerch nafs tag jouj merrat. 7ed balek: kat bedel ticket lasli, machi copie. Daba ila kan tag deja kayn, walou ma kaytbedel.",,
+darija_08,"def compter_ouverts(tickets):
+    return sum(1 for t in tickets if t['statut'] == 'ouvert')
+","`compter_ouverts` kat7seb ch7al mn ticket mazal ouvert. Kol merra katlqa statut kaytsawa m3a ouvert, katzid wa7ed. Tickets li tseddou ma kayt7esbouch. Ila kan liste khawya, katrje3 walou, ya3ni 0.",,
+darija_09,"def tronquer(texte, n):
+    if len(texte) <= n:
+        return texte
+    return texte[:n] + '...'
+","F had le code, `tronquer` katchouf wach texte twil kter mn n. Ila kan qsir, katrj3o kif ma howa. Ila kan twil, katqet3o f n w katzid tlata dyal les points.",,
+darija_10,"def inverser_dict(d):
+    return {v: k for k, v in d.items()}
+","Had la fonction `inverser_dict` kat9leb dictionnaire: les valeurs kaywliw clés, w les clés kaywliw valeurs. Ila kanou jouj clés 3andhom nafs valeur, ghadi tb9a ghir wa7da, hiya lekhra. Chno khassk t3ref: les valeurs dyal lowel khass ykounou hashable.",,
+darija_11,"def derniers(items, k):
+    return items[-k:] if k > 0 else []
+","`derniers` katred lik akher k dyal les éléments f liste. Ila kan k 0 wla salib, katred liste khawya. W ila kan k kber mn liste, katrj3ha kamla.",,
+darija_12,"def temps_total(taches):
+    return sum(t.get('duree', 0) for t in taches)
+","F had le code, `temps_total` katjme3 l we9t dyal ga3 les tâches. Ila chi tâche ma 3andhach duree, kat7sebha 0 bla ma tl3 erreur. F lekher katred majmou3.",,
+darija_13,"def est_croissante(v):
+    return all(a <= b for a, b in zip(v, v[1:]))
+","Had la fonction `est_croissante` katchouf wach les valeurs tal3in. Katqaren kol wa7ed m3a li morah, w khass lowel ykoun s8er wla b7al tani. Ila kayna ghir blassa wa7da habta, katred False.",,
+darija_14,"def generer_code(prefixe, num):
+    return f'{prefixe}-{num:04d}'
+","`generer_code` katsayeb code mn préfixe w numéro. Numéro kayt kteb b 4 dyal ar9am, w ila kan s8er katzid lih les zéros mn lowel. Matalan 7 kaywli 0007.",,
+darija_15,"def filtrer_priorite(tickets, p):
+    return [t for t in tickets if t['priorite'] == p]
+","F had le code, `filtrer_priorite` katkhtar ghir les tickets li priorite dyalhom hiya p. Katred liste jdida, w liste lasliya ma kat tbedelch. Ila ma kayn hta wa7ed, katred liste khawya.",,
+darija_16,"def part_en_pct(part, total):
+    if total == 0:
+        return 0
+    return round(100 * part / total, 1)
+","Had la fonction `part_en_pct` kat7seb ch7al katmettel part mn total b pourcentage. Qbel ma t9essem, katchouf wach total howa 0 bach ma tw9e3ch erreur. Natija katkoun b ra9m wa7ed mor la virgule.",,
+darija_17,"def concatener_noms(prenom, nom):
+    return f'{prenom.strip().title()} {nom.strip().upper()}'
+","`concatener_noms` katwejjed smiya kamla b chkel mre9el. Kat7yed les espaces zaydin, prénom kaybda b 7arf kbir, w nom kayt kteb kamel b lkbir. Daba chno katrje3 hiya smiya w nom mjmou3in b espace wa7ed.",,
+darija_18,"def trouver_user(users, ident):
+    for u in users:
+        if u['id'] == ident:
+            return u
+    return None
+","F had le code, `trouver_user` katqelleb 3la utilisateur b l id dyalo. Ghir katlqah, katrj3o kamel. Ila wsslat lekher bla ma tlqa walou, katred None, donc khassek tcheckiha qbel ma tkhdem biha.",,
+darija_19,"def vider_nuls(valeurs):
+    return [v for v in valeurs if v is not None]
+","Had la fonction `vider_nuls` kat7yed ghir les None mn liste. Walakin 0 w chaîne khawya kayb9aw, 7it machi None. Tartib kayb9a kif ma kan. Ila kan liste kamla None, katrje3 liste khawya, ya3ni walou.",,
+darija_20,"def nb_jours_restants(limite, aujourdhui):
+    return max((limite - aujourdhui).days, 0)
+","`nb_jours_restants` kat7seb ch7al mn nhar bqa 7tta l date limite. Ila fat l we9t, ma katredch nombre salib, katred 0. Khass les deux ykounou des dates. Daba ila kan limite hiya lyoum, ghadi tred 0.",,
+darija_21,"def alterner(a, b):
+    return [x for paire in zip(a, b) for x in paire]
+","F had le code, `alterner` katkhellet jouj listes: wa7ed mn lowla, wa7ed mn tanya, w haka. Ila wa7da twel mn lokhra, dakchi li zayd kaydi3, 7it zip kat7bes m3a l qsira. Ila kan wa7ed mn les listes khawi, ma ghadi ykoun walou.",,
+darija_22,"def masquer_carte(numero):
+    return '*' * (len(numero) - 4) + numero[-4:]
+","Had la fonction `masquer_carte` katkhebbi numéro dyal carte. Ga3 les chiffres kaywliw étoiles, ghir 4 lekhrin li kayb9aw bayniin. Hadi mezyana bach ma tbanch carte f les logs. Daba toul dyal numéro kayb9a kif ma kan, ila kan fih 4 wla kter.",,
+darija_23,"def cle_existe(config, cle):
+    return cle in config and config[cle] != ''
+","`cle_existe` katchouf wach clé kayna f config w 3andha valeur machi khawya. Khass les deux bach tred True. Ila clé ma kaynach, and kat7bes tema bla erreur.",,
+darija_24,"def grouper_statut(tickets):
+    res = {}
+    for t in tickets:
+        res.setdefault(t['statut'], []).append(t)
+    return res
+","F had le code, `grouper_statut` katferreq les tickets 3la 7sab statut. Kol statut kayweli clé, w ta7tha liste dyal les tickets dyalo. setdefault katsayeb liste khawya f lowel merra.",,
+darija_25,"def convertir_minutes(total):
+    h, m = divmod(total, 60)
+    return f'{h}h{m:02d}'
+","Had la fonction `convertir_minutes` kat7ewel les minutes l sa3at w d9ayeq. divmod kat3tik jouj 7wayj f merra: ch7al mn sa3a w ch7al bqa. Matalan 125 kaywli 2h05. Daba d9ayeq dyal natija dima b jouj ar9am, wach fhemti?",,
+darija_26,"def score_moyen(notes):
+    valides = [n for n in notes if 0 <= n <= 20]
+    return sum(valides) / len(valides) if valides else None
+","`score_moyen` kat7seb moyenne ghir 3la les notes li bin 0 w 20. Li kharjin 3la had l intervalle katkhellihom. Ila ma bqat hta note s7i7a, katred None. Daba ila kan liste khawya, katrje3 None, machi 0.",,
+darija_27,"def relancer(action, essais):
+    for i in range(essais):
+        try:
+            return action()
+        except TimeoutError:
+            pass
+    return None
+","F had le code, `relancer` kat7awel tdir action bezzaf dyal merrat, 7tta l 3adad dyal essais. Ila nj7at, katred natija dghya. Ila w9e3 TimeoutError, kat3awed. Ila fchlo ga3, katred None.",,
+darija_28,"def diff_listes(a, b):
+    exclus = set(b)
+    return [x for x in a if x not in exclus]
+",Had la fonction `diff_listes` katred les éléments li kaynin f a w ma kayninch f b. Katdir set mn b bach l qelban ykoun serbi3. Tartib dyal a kayb9a.,,
+darija_29,"def valider_port(port):
+    if not 1 <= port <= 65535:
+        raise ValueError('port invalide')
+    return port
+","`valider_port` katt2kked beli numéro dyal port s7i7, ya3ni bin 1 w 65535. Ila kan kharej, katle7 ValueError. Ila kan mezyan, katrj3o bla tabdil.",,
+darija_30,"def resume_commande(cmd):
+    return f""{cmd['client']} : {len(cmd['lignes'])} article(s)""
+","F had le code, `resume_commande` katsayeb jomla sghira 3la commande. Kat7et smiyat client, w morah ch7al mn ligne kayna. Ma kat7sebch quantite, ghir 3adad dyal les lignes.",,

@@ -1,0 +1,11 @@
+pytest>=8
+tokenizers==0.22.2
+ruff
+torch
+transformers
+peft
+accelerate
+datasets
+safetensors
+huggingface_hub
+requests

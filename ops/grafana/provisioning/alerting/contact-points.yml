@@ -1,0 +1,12 @@
+apiVersion: 1
+contactPoints:
+  - orgId: 1
+    name: ayoub-email
+    receivers:
+      - uid: ayoub-email-receiver
+        type: email
+        settings:
+          addresses: ayoubameur.tech@gmail.com
+          singleEmail: true
+        disableResolveMessage: false
+

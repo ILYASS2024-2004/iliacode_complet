@@ -1,0 +1,6 @@
+# Préserve les octets exacts (sans conversion CRLF/LF) pour garantir que les SHA-256
+# de l'index RAG pré-construit (acl_policy.json, chunks.jsonl, hybrid_index) restent
+# identiques entre Windows et Linux (Google Colab).
+brique3_rag/acl_policy.json -text
+brique3_rag/data_index/** binary
+brique3_rag/depot_entreprise/** -text

@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.venv/
+venv/
+.env
+*.tmp
+
+# L'index pré-construit (data_index/chunks.jsonl + hybrid_index/) est volontairement versionné.

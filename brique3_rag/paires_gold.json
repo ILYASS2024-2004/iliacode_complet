@@ -1,0 +1,627 @@
+{
+  "version": 1,
+  "description": "Jeu Gold manuel pour comparer les configurations de chunking de la Brique 3. Les annotations désignent des passages du corpus réel, pas des chunks d'une exécution particulière.",
+  "pairs": [
+    {
+      "id": "GOLD-001",
+      "language": "FR",
+      "question": "Quel est le délai SLA standard d'un ticket P1 et que devient son délai pour un client VIP ?",
+      "expected_answer": "Le SLA standard d'un P1 est de 2 heures; il est réduit à 1 heure pour un client VIP.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/conventions.md",
+          "section": "07. Engagements SLA, calendrier ouvré marocain et clients VIP",
+          "start_line": 54,
+          "end_line": 54,
+          "quote": "| `P1` (Critique) | **2 h** | **1 h** | 1 h 36 (VIP : 48 min) |"
+        }
+      ]
+    },
+    {
+      "id": "GOLD-002",
+      "language": "FR",
+      "question": "Dans quelles conditions peut-on rouvrir un ticket clôturé ?",
+      "expected_answer": "La réouverture n'est permise que dans les 14 jours suivant la clôture.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/conventions.md",
+          "section": "06. Cycle de vie des tickets et transitions autorisées",
+          "start_line": 47,
+          "end_line": 47,
+          "quote": "- La réouverture (`rouvrir_ticket`) n'est permise que dans les **14 jours** suivant la clôture (`DUREE_REOUVERTURE_JOURS = 14`)."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-003",
+      "language": "FR",
+      "question": "Quels éléments sont obligatoires pour clôturer un ticket avec cloturer_ticket ?",
+      "expected_answer": "Un identifiant non vide, un auteur non vide et un code de résolution appartenant aux codes officiels.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/conventions.md",
+          "section": "06. Cycle de vie des tickets et transitions autorisées",
+          "start_line": 46,
+          "end_line": 46,
+          "quote": "- La clôture (`cloturer_ticket`) exige un identifiant non vide, un auteur non vide et un code dans `CODES_RESOLUTION` (`RES-RESOLU`, `RES-CONTOURNEMENT`, `RES-DOCUMENTATION`, `RES-DOUBLON`, `RES-NON_REPRODUIT`, `RES-TRANSFERT`, `RES-ANNULATION`)."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-004",
+      "language": "FR",
+      "question": "Quels rôles peuvent lire les documents de facturation ?",
+      "expected_answer": "Les rôles admin, dev et testeur; le stagiaire n'a pas accès.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/conventions.md",
+          "section": "04. Politique d'accès RBAC et droits par dossier (`acl_policy.json`)",
+          "start_line": 28,
+          "end_line": 28,
+          "quote": "| `facturation/` | Oui | Oui | Oui | **Non** | TVA Maroc, remises, paiements, CGNC, antifraude |"
+        }
+      ]
+    },
+    {
+      "id": "GOLD-005",
+      "language": "FR",
+      "question": "Quelle remise totale maximale est autorisée sans accord exceptionnel de la Direction ?",
+      "expected_answer": "15 % au total, même en cumulant une remise commerciale et le bonus fidélité.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/conventions.md",
+          "section": "09. Politique de facturation Maroc : TVA, remises, devises et SaaS",
+          "start_line": 72,
+          "end_line": 72,
+          "quote": "- **Remises (`appliquer_remise`)** : bonus fidélité de **+3 %**, mais **plafond standard de 15 %** ; tout dépassement exige une dérogation explicite de la Direction."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-006",
+      "language": "FR",
+      "question": "Quels sont les taux de TVA disponibles pour la facturation marocaine ?",
+      "expected_answer": "20 % normal, 14 % transport, 10 % énergie, 7 % eau et 0 % exonéré.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/conventions.md",
+          "section": "09. Politique de facturation Maroc : TVA, remises, devises et SaaS",
+          "start_line": 71,
+          "end_line": 71,
+          "quote": "- **Grille TVA Maroc (`TAUX_TVA_MAROC`)** : `normal` = **20 %**, `transport` = **14 %**, `energie` = **10 %**, `eau` = **7 %**, `exonere` = **0 %**. Tous les montants utilisent `Decimal` arrondi au centime (`ROUND_HALF_UP`)."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-007",
+      "language": "FR",
+      "question": "Quelles notes contribuent positivement et négativement au calcul du NPS ?",
+      "expected_answer": "Les notes de 9 à 10 sont celles des promoteurs et celles de 0 à 6 celles des détracteurs.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "tickets/satisfaction.py",
+          "section": "calculer_nps",
+          "start_line": 48,
+          "end_line": 49,
+          "quote": "promoteurs = sum(note >= 9 for note in valeurs)\ndetracteurs = sum(note <= 6 for note in valeurs)"
+        }
+      ]
+    },
+    {
+      "id": "GOLD-008",
+      "language": "EN",
+      "question": "How is an incident prioritized when impact and urgency are both strong?",
+      "expected_answer": "Both strong values add to 6, which returns priority P1.",
+      "requires_multiple_passages": true,
+      "relevant_passages": [
+        {
+          "source": "tickets/incidents.py",
+          "section": "module",
+          "start_line": 9,
+          "end_line": 9,
+          "quote": "NIVEAUX = {\"faible\": 1, \"moyen\": 2, \"fort\": 3}"
+        },
+        {
+          "source": "tickets/incidents.py",
+          "section": "calculer_priorite_incident",
+          "start_line": 22,
+          "end_line": 23,
+          "quote": "total = NIVEAUX[impact] + NIVEAUX[urgence]\nreturn {6: \"P1\", 5: \"P2\", 4: \"P3\"}.get(total, \"P4\")"
+        }
+      ]
+    },
+    {
+      "id": "GOLD-009",
+      "language": "EN",
+      "question": "How often must customer updates be sent for P1 and P2 incidents?",
+      "expected_answer": "Every 30 minutes for P1 and every 2 hours for P2.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/conventions.md",
+          "section": "50. Incidents majeurs : priorité, communication et compte rendu",
+          "start_line": 405,
+          "end_line": 405,
+          "quote": "- **Information des clients (`prochaine_communication`)** : toutes les 30 minutes en `P1`, toutes les 2 heures en `P2`."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-010",
+      "language": "FR",
+      "question": "À partir de quel moment un agent d'astreinte doit-il commencer sa garde selon generer_rotation_astreinte ?",
+      "expected_answer": "La garde doit commencer un lundi; une date de début en milieu de semaine est refusée.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "tickets/astreintes.py",
+          "section": "generer_rotation_astreinte",
+          "start_line": 24,
+          "end_line": 25,
+          "quote": "if debut.weekday() != 0:\n    raise ValueError(\"la rotation commence un lundi\")"
+        }
+      ]
+    },
+    {
+      "id": "GOLD-011",
+      "language": "FR",
+      "question": "Combien d'heures de repos minimum sont exigées après une intervention de nuit ?",
+      "expected_answer": "11 heures.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "tickets/astreintes.py",
+          "section": "verifier_repos_minimal",
+          "start_line": 61,
+          "end_line": 69,
+          "quote": "Vérifie les 11 heures de repos entre une intervention et la reprise."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-012",
+      "language": "FR",
+      "question": "Quelle est la durée maximale d'un accès temporaire ?",
+      "expected_answer": "90 jours.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/conventions.md",
+          "section": "51. Demandes d'accès aux applications",
+          "start_line": 411,
+          "end_line": 411,
+          "quote": "- Un accès temporaire dure **90 jours** au plus (`calculer_expiration_acces`)."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-013",
+      "language": "FR",
+      "question": "À partir de combien de mois un matériel doit-il être proposé au renouvellement ?",
+      "expected_answer": "À partir de 48 mois révolus.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/conventions.md",
+          "section": "52. Parc informatique",
+          "start_line": 423,
+          "end_line": 423,
+          "quote": "- **Renouvellement (`lister_materiel_a_renouveler`)** : à partir de **48 mois** révolus."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-014",
+      "language": "FR",
+      "question": "À quel seuil le suivi budgétaire passe-t-il en ALERTE puis en DEPASSE ?",
+      "expected_answer": "ALERTE à partir de 90 % du budget consommé et DEPASSE dès que la dépense dépasse 100 %.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "facturation/budget.py",
+          "section": "evaluer_consommation_budget",
+          "start_line": 28,
+          "end_line": 38,
+          "quote": "    \"\"\"Retourne OK, ALERTE à partir de 90 % ou DEPASSE au-delà du budget."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-015",
+      "language": "FR",
+      "question": "À partir de quel montant faut-il un justificatif pour des notes de frais ?",
+      "expected_answer": "À partir de 50 MAD.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/conventions.md",
+          "section": "55. Notes de frais",
+          "start_line": 445,
+          "end_line": 445,
+          "quote": "| Reçu | Obligatoire à partir de 50 MAD | `justificatif_obligatoire` |"
+        }
+      ]
+    },
+    {
+      "id": "GOLD-016",
+      "language": "FR",
+      "question": "Quand un bien est-il immobilisé plutôt que compté comme une charge ?",
+      "expected_answer": "Lorsqu'il coûte au moins 5 000 MAD HT et sera utilisé plus d'un an.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "facturation/immobilisations.py",
+          "section": "est_immobilisable",
+          "start_line": 15,
+          "end_line": 15,
+          "quote": "    \"\"\"Immobilise un bien d'au moins 5 000 MAD HT utilisé plus d'un an."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-017",
+      "language": "FR",
+      "question": "Quelles extensions de pièces jointes sont acceptées et quelle taille maximale est autorisée ?",
+      "expected_answer": "PDF, PNG, JPG/JPEG, TXT, CSV et LOG, jusqu'à 10 240 Ko.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "tickets/validation.py",
+          "section": "module",
+          "start_line": 19,
+          "end_line": 20,
+          "quote": "EXTENSIONS_AUTORISEES = frozenset({\".pdf\", \".png\", \".jpg\", \".jpeg\", \".txt\", \".csv\", \".log\"})\nTAILLE_MAX_PIECE_KO = 10_240"
+        }
+      ]
+    },
+    {
+      "id": "GOLD-018",
+      "language": "FR",
+      "question": "Comment résoudre le problème de titres de tickets considérés comme différents alors qu'ils ne diffèrent que par les espaces et les majuscules ?",
+      "expected_answer": "Normaliser la casse et réduire les espaces multiples avant la comparaison.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/historique_tickets.md",
+          "section": "TCK-1004",
+          "start_line": 10,
+          "end_line": 10,
+          "quote": "    **Résolution :** Normaliser avec `' '.join(titre.lower().split())` sur le nouveau titre et la liste existante. Correctif livré en v3.9.0, couvert par `test_doublon_insensible_casse_et_espaces`."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-019",
+      "language": "EN",
+      "question": "Why was a negative or zero refund amount incorrectly accepted?",
+      "expected_answer": "The validator checked the upper limit but omitted the lower-bound check for amounts less than or equal to zero.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/historique_tickets.md",
+          "section": "TCK-1006",
+          "start_line": 27,
+          "end_line": 27,
+          "quote": "**Diagnostic :** Upper bound check against 5 000 MAD works, but lower bound `montant <= 0` is missing."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-020",
+      "language": "EN",
+      "question": "Why did valider_priorite reject the value 'P3 '?",
+      "expected_answer": "It compared the raw string instead of normalizing whitespace and case.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/historique_tickets.md",
+          "section": "TCK-1007",
+          "start_line": 38,
+          "end_line": 38,
+          "quote": "**Diagnostic :** `valider_priorite` compares the raw string without calling `.strip().lower()`."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-021",
+      "language": "DARIJA",
+      "question": "Chno l-correctif bach nrefdu remboursement negatif wla sifr?",
+      "expected_answer": "Khas ncheckiw b-sharte 0 < montant <= 5 000 MAD.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/historique_tickets.md",
+          "section": "TCK-1011",
+          "start_line": 70,
+          "end_line": 71,
+          "quote": "**Diagnostic :** L-fonction katverifi ghir plafond 5 000 MAD w nsat ma trfusich `montant <= 0`.\n**Solution proposée (non appliquée) :** Khas nzidou chart `0 < montant <= plafond` qbel ma ydouz l-approbation."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-022",
+      "language": "FR",
+      "question": "Quel est le circuit d'approbation d'un remboursement exact de 1 000 MAD ?",
+      "expected_answer": "N2: le seuil 1 000 MAD n'appartient plus au circuit N1.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/historique_tickets.md",
+          "section": "TCK-1570",
+          "start_line": 1425,
+          "end_line": 1428,
+          "quote": "'N2'"
+        }
+      ]
+    },
+    {
+      "id": "GOLD-023",
+      "language": "EN",
+      "question": "For a refund approval, what separation-of-powers rule must be respected?",
+      "expected_answer": "The requester and the validator must be different people.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "tickets/cloture.py",
+          "section": "verifier_separation_pouvoirs",
+          "start_line": 531,
+          "end_line": 532,
+          "quote": "if createur.strip().casefold() == approbateur.strip().casefold():\n    return False, \"AUTO_APPROBATION_INTERDITE\""
+        }
+      ]
+    },
+    {
+      "id": "GOLD-024",
+      "language": "DARIJA",
+      "question": "Chkon kayji f garde f les trois premières semaines du planning lli bda f 7 décembre 2026?",
+      "expected_answer": "Les agents alternent chaque semaine: le premier agent, puis le deuxième, puis le premier.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/historique_tickets.md",
+          "section": "TCK-1547",
+          "start_line": 1172,
+          "end_line": 1173,
+          "quote": ">>> [c['agent'] for c in generer_rotation_astreinte(['AGT-02001','AGT-02002'], date(2026,12,7), 3)]\n['AGT-02001', 'AGT-02002', 'AGT-02001']"
+        }
+      ]
+    },
+    {
+      "id": "GOLD-025",
+      "language": "FR",
+      "question": "À partir de combien de retard une pénalité de retard commence-t-elle et quel plafond maximal ne doit pas être dépassé ?",
+      "expected_answer": "Elle commence à partir du 6e jour à 0,5 % par jour, avec un plafond de 10 % du montant.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "facturation/calcul.py",
+          "section": "calculer_penalite_retard",
+          "start_line": 330,
+          "end_line": 344,
+          "quote": "    \"\"\"Applique cinq jours de grâce puis 0,5 % par jour, plafond 10 %."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-026",
+      "language": "DARIJA_AR",
+      "question": "شحال كيمشاو فرق درهم المورد على السعر المتفق عليه؟",
+      "expected_answer": "السعر ارتفع من 40 إلى 41.20 درهم للواحدة، أي فرق 1.20 درهم لكل وحدة و60 درهم إجمالًا لـ50 وحدة. الزيادة هي 3٪، فوق تسامح 2٪.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/historique_tickets.md",
+          "section": "TCK-1719",
+          "start_line": 3118,
+          "end_line": 3121,
+          "quote": ">>> controler_trois_voies({'quantite':50,'prix_unitaire':'40'}, 50, {'quantite':50,'prix_unitaire':'41.20'})\n['PRIX_SUPERIEUR_A_LA_COMMANDE']\n**Diagnostic :** التسامح هو 2% وهادي 3%."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-027",
+      "language": "DARIJA_AR",
+      "question": "إلا كان العقد كيسالي فـ31 مارس 2027 والزبون صيفط الإلغاء فـ18 دجنبر 2026، واش `est_reconduit_tacitement` كترجع True؟",
+      "expected_answer": "لا، الكود كيرجع False والعقد كيسالي فـ31 مارس 2027 بلا تجديد تلقائي.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/historique_tickets.md",
+          "section": "TCK-1722",
+          "start_line": 3155,
+          "end_line": 3159,
+          "quote": ">>> est_reconduit_tacitement(date(2027,3,31), date(2026,12,18))\nFalse\n**Résolution :** العقد غادي يسالي ف 31 مارس."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-028",
+      "language": "DARIJA_AR",
+      "question": "شحال خاص تكون نقطة الطلب ملي الاستهلاك اليومي 4.5 والوصل كيتاخد 3 أيام؟",
+      "expected_answer": "نقطة الطلب هي 14، لأن 4.5 × 3 = 13.5 ويرد الحساب قيمة مقربة إلى 14.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/historique_tickets.md",
+          "section": "TCK-1724",
+          "start_line": 3177,
+          "end_line": 3180,
+          "quote": ">>> calculer_point_commande(4.5, 3)\n14\n**Diagnostic :** 13.5 كتقرب لـ 14 باش ما يوقعش النقص."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-029",
+      "language": "EN",
+      "question": "Who can access the confidential production deployment and HR salary documents?",
+      "expected_answer": "Only the admin role.",
+      "allowed_roles": [
+        "admin"
+      ],
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/conventions.md",
+          "section": "04. Politique d'accès RBAC et droits par dossier (`acl_policy.json`)",
+          "start_line": 31,
+          "end_line": 31,
+          "quote": "| `deploiement/` | Oui | **Non** | **Non** | **Non** | Serveurs prod, faux secrets, grille RH primes |"
+        }
+      ]
+    },
+    {
+      "id": "GOLD-030",
+      "language": "FR",
+      "question": "Un junior gagne 12 000 MAD par mois. Quel bonus annuel cible est prévu et quelles sommes sont versées en juin et décembre?",
+      "expected_answer": "Le bonus est de 11 520 MAD; 30 % soit 3 456 MAD en juin et 70 % soit 8 064 MAD en décembre.",
+      "allowed_roles": [
+        "admin"
+      ],
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "deploiement/bareme_primes.md",
+          "section": "06. Exemples de calcul du bonus cible (fictifs)",
+          "start_line": 53,
+          "end_line": 61,
+          "quote": "| Junior, 12 000 MAD par mois, année complète | 12 000 × 12 × 8 % | 11 520 MAD |\n| Confirmé, 18 000 MAD par mois, année complète | 18 000 × 12 × 10 % | 21 600 MAD |\n| Senior, 25 000 MAD par mois, 9 mois de présence | 25 000 × 12 × 12 % × 9/12 | 27 000 MAD |\n\nPour le premier exemple, l'avance de juin (30 %) vaut 3 456 MAD et le solde de décembre (70 %) vaut 8 064 MAD."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-031",
+      "language": "DARIJA",
+      "question": "Ch7al mn youm 3ndi bach ndefe3 note de frais mn ba3d ma nsref?",
+      "expected_answer": "45 jours après la dépense.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/conventions.md",
+          "section": "55. Notes de frais",
+          "start_line": 446,
+          "end_line": 446,
+          "quote": "| Dépôt | 45 jours après la dépense | `depot_dans_les_delais` |"
+        }
+      ]
+    },
+    {
+      "id": "GOLD-032",
+      "language": "DARIJA",
+      "question": "Ila l-client ma jawebch 3la l-enquête, wach n7esbo lih sifr?",
+      "expected_answer": "Non, une absence de réponse n'est pas une note et ne vaut jamais zéro.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/conventions.md",
+          "section": "44. Satisfaction client : enquêtes, CSAT et NPS",
+          "start_line": 363,
+          "end_line": 363,
+          "quote": "Une absence de réponse n'est pas une note : ne jamais la remplacer par zéro."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-033",
+      "language": "DARIJA",
+      "question": "Chmen droits ma ymkench ykono bjouj 3end nafs l-chakhs?",
+      "expected_answer": "Créer et valider un paiement, ou modifier et lire l'audit.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/conventions.md",
+          "section": "51. Demandes d'accès aux applications",
+          "start_line": 413,
+          "end_line": 413,
+          "quote": "- Créer et valider un paiement sont deux droits incompatibles, comme modifier et lire l'audit (`detecter_cumul_interdit`)."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-034",
+      "language": "DARIJA",
+      "question": "Ch7al mn devis khassna 3la l-a9al bach nkhtaro fournisseur?",
+      "expected_answer": "Deux offres au minimum.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/conventions.md",
+          "section": "47. Achats fournisseurs et stock",
+          "start_line": 383,
+          "end_line": 383,
+          "quote": "- **Mise en concurrence (`choisir_meilleure_offre`)** : deux offres au minimum, comparées transport inclus ; à coût égal, la livraison la plus rapide l'emporte."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-035",
+      "language": "DARIJA_AR",
+      "question": "شحال ديال الأصوات خاص باش تبان النسبة ديال المقال؟",
+      "expected_answer": "Cinq votes au minimum.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/conventions.md",
+          "section": "53. Base de connaissances",
+          "start_line": 428,
+          "end_line": 428,
+          "quote": "- Le score d'utilité n'apparaît qu'après **cinq votes** (`calculer_utilite_article`)."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-036",
+      "language": "DARIJA_AR",
+      "question": "إمتى كتسالي الضمانة ديال الجهاز؟",
+      "expected_answer": "Le jour anniversaire de l'achat.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/conventions.md",
+          "section": "52. Parc informatique",
+          "start_line": 421,
+          "end_line": 421,
+          "quote": "- **Garantie (`est_sous_garantie`)** : elle cesse le jour anniversaire de l'achat."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-037",
+      "language": "DARIJA_AR",
+      "question": "شكون خاصو يوقع على استرجاع ديال 5000 درهم بالضبط؟",
+      "expected_answer": "La Direction, à partir de 5 000 MAD.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/historique_tickets.md",
+          "section": "TCK-1664",
+          "start_line": 2488,
+          "end_line": 2488,
+          "quote": "**Diagnostic :** من 5000 لفوق خاص الإدارة."
+        }
+      ]
+    },
+    {
+      "id": "GOLD-038",
+      "language": "DARIJA_AR",
+      "question": "شحال ف المية أكبر زيادة كل عام ف ثمن الاشتراك؟",
+      "expected_answer": "5 % au maximum.",
+      "requires_multiple_passages": false,
+      "relevant_passages": [
+        {
+          "source": "docs/conventions.md",
+          "section": "46. Vie d'un contrat d'abonnement",
+          "start_line": 377,
+          "end_line": 377,
+          "quote": "- **Indexation (`indexer_tarif`)** : hausse annuelle limitée à **5 %** ; une baisse de l'indice ne réduit pas le prix."
+        }
+      ]
+    }
+  ]
+}

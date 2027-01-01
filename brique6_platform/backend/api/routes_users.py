@@ -1,0 +1,60 @@
+import re
+import sqlite3
+from typing import Annotated
+from uuid import uuid4
+
+from fastapi import APIRouter, Depends, HTTPException, Request
+from pydantic import BaseModel, StringConstraints
+
+from ..storage.memory_manager import database
+from .routes_memory import owner, resolve_request_role
+
+router = APIRouter(prefix="/api")
+
+EMAIL = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
+
+
+def admin(role: str, request: Request, user=Depends(owner)):
+    # Le role admin doit venir du compte authentifié, pas du paramètre du client.
+    if resolve_request_role(request, role) != "admin":
+        raise HTTPException(403, "Only an admin can manage users")
+
+
+class NewUser(BaseModel):
+    name: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)
+    ]
+    email: Annotated[
+        str, StringConstraints(strip_whitespace=True, to_lower=True, max_length=254)
+    ]
+
+
+@router.get("/users", dependencies=[Depends(admin)])
+def users():
+    with database() as db:
+        return [
+            dict(r)
+            for r in db.execute(
+                "SELECT id,name,email,role,created FROM users ORDER BY rowid DESC"
+            )
+        ]
+
+
+@router.post("/users", status_code=201, dependencies=[Depends(admin)])
+def add(body: NewUser):
+    if not EMAIL.fullmatch(body.email):
+        raise HTTPException(422, "Enter a valid email address")
+    uid = uuid4().hex
+    try:
+        with database() as db:
+            db.execute(
+                "INSERT INTO users(id,name,email,role) VALUES(?,?,?,'dev')",
+                (uid, body.name, body.email),
+            )
+            return dict(
+                db.execute(
+                    "SELECT id,name,email,role,created FROM users WHERE id=?", (uid,)
+                ).fetchone()
+            )
+    except sqlite3.IntegrityError:
+        raise HTTPException(409, "A user with this email already exists") from None

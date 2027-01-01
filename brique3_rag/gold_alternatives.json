@@ -1,0 +1,213 @@
+{
+  "description": "Autres passages qui suffisent, chacun seul, à répondre. paires_gold.json reste inchangé.",
+  "alternatives": {
+    "GOLD-002": [
+      {
+        "source": "tickets/cloture.py",
+        "start_line": 252,
+        "end_line": 252,
+        "quote": "\"\"\"Rouvre un ticket clôturé depuis moins de quatorze jours."
+      }
+    ],
+    "GOLD-005": [
+      {
+        "source": "facturation/calcul.py",
+        "start_line": 119,
+        "end_line": 119,
+        "quote": "\"\"\"Cumule remise et fidélité sous le plafond standard de 15 %."
+      }
+    ],
+    "GOLD-006": [
+      {
+        "source": "facturation/calcul.py",
+        "start_line": 15,
+        "end_line": 21,
+        "quote": "TAUX_TVA_MAROC = {\n\"normal\": Decimal(\"0.20\"),\n\"transport\": Decimal(\"0.14\"),\n\"energie\": Decimal(\"0.10\"),\n\"eau\": Decimal(\"0.07\"),\n\"exonere\": Decimal(\"0.00\"),\n}"
+      }
+    ],
+    "GOLD-007": [
+      {
+        "source": "docs/conventions.md",
+        "start_line": 359,
+        "end_line": 359,
+        "quote": "- **NPS (`calculer_nps`)** : échelle de 0 à 10 ; promoteurs à 9 et 10, détracteurs de 0 à 6, neutres à 7 et 8."
+      }
+    ],
+    "GOLD-008": [
+      {
+        "source": "docs/conventions.md",
+        "start_line": 403,
+        "end_line": 403,
+        "quote": "- **Priorité (`calculer_priorite_incident`)** : impact et urgence valent 1 à 3 points. Total 6 = `P1`, 5 = `P2`, 4 = `P3`, moins = `P4`."
+      }
+    ],
+    "GOLD-009": [
+      {
+        "source": "tickets/incidents.py",
+        "start_line": 10,
+        "end_line": 10,
+        "quote": "FREQUENCE_COMMUNICATION_MINUTES = {\"P1\": 30, \"P2\": 120}"
+      }
+    ],
+    "GOLD-011": [
+      {
+        "source": "docs/conventions.md",
+        "start_line": 368,
+        "end_line": 368,
+        "quote": "- Après une intervention de nuit, l'agent a droit à **11 heures de repos** avant de reprendre (`verifier_repos_minimal`)."
+      }
+    ],
+    "GOLD-012": [
+      {
+        "source": "tickets/acces.py",
+        "start_line": 18,
+        "end_line": 18,
+        "quote": "\"\"\"Retourne la date de fin d'un accès temporaire, 90 jours au plus."
+      }
+    ],
+    "GOLD-013": [
+      {
+        "source": "tickets/materiel.py",
+        "start_line": 63,
+        "end_line": 63,
+        "quote": "\"\"\"Liste les matériels d'au moins 48 mois, du plus ancien au plus récent."
+      }
+    ],
+    "GOLD-014": [
+      {
+        "source": "docs/conventions.md",
+        "start_line": 435,
+        "end_line": 435,
+        "quote": "- État `ALERTE` à partir de **90 %** consommés, `DEPASSE` au-delà de 100 % (`evaluer_consommation_budget`)."
+      }
+    ],
+    "GOLD-015": [
+      {
+        "source": "facturation/notes_frais.py",
+        "start_line": 42,
+        "end_line": 42,
+        "quote": "\"\"\"Exige un reçu à partir de 50 MAD."
+      }
+    ],
+    "GOLD-016": [
+      {
+        "source": "docs/conventions.md",
+        "start_line": 452,
+        "end_line": 452,
+        "quote": "- Un bien d'au moins **5 000 MAD HT** utilisé plus d'un an est immobilisé ; sinon, c'est une charge (`est_immobilisable`)."
+      }
+    ],
+    "GOLD-018": [
+      {
+        "source": "tickets/validation.py",
+        "start_line": 286,
+        "end_line": 286,
+        "quote": "return _texte_normalise(titre_nouveau).casefold() in existants"
+      }
+    ],
+    "GOLD-019": [
+      {
+        "source": "tickets/validation.py",
+        "start_line": 243,
+        "end_line": 243,
+        "quote": "return montant <= plafond"
+      }
+    ],
+    "GOLD-020": [
+      {
+        "source": "tickets/validation.py",
+        "start_line": 254,
+        "end_line": 254,
+        "quote": "if priorite in PRIORITES_AUTORISEES:"
+      }
+    ],
+    "GOLD-021": [
+      {
+        "source": "docs/conventions.md",
+        "start_line": 97,
+        "end_line": 97,
+        "quote": "| `ERR-TCK-004` | `tickets/validation.py` (`valider_montant_remboursement`) | Montant de remboursement nul, négatif ou supérieur au plafond 5 000 MAD. | Exiger strictement 0 < montant <= plafond avant de lancer le circuit d'approbation. |"
+      }
+    ],
+    "GOLD-022": [
+      {
+        "source": "tickets/cloture.py",
+        "start_line": 501,
+        "end_line": 501,
+        "quote": "\"\"\"Retourne N1 sous 1000 MAD, N2 sous 5000, DIRECTION sinon."
+      }
+    ],
+    "GOLD-023": [
+      {
+        "source": "docs/conventions.md",
+        "start_line": 67,
+        "end_line": 67,
+        "quote": "- **Séparation des pouvoirs (`verifier_separation_pouvoirs`)** : le demandeur ne peut jamais approuver sa propre demande."
+      }
+    ],
+    "GOLD-025": [
+      {
+        "source": "docs/conventions.md",
+        "start_line": 80,
+        "end_line": 80,
+        "quote": "- **Pénalités de retard (`calculer_penalite_retard`)** : **0 MAD** pendant les 5 jours de grâce, puis **0,5 % par jour** à compter du 6e jour, **plafonné à 10 %** du TTC."
+      }
+    ],
+    "GOLD-031": [
+      {
+        "source": "facturation/notes_frais.py",
+        "start_line": 51,
+        "end_line": 51,
+        "quote": "\"\"\"Accepte une dépense déposée dans les 45 jours."
+      }
+    ],
+    "GOLD-033": [
+      {
+        "source": "tickets/acces.py",
+        "start_line": 12,
+        "end_line": 13,
+        "quote": "frozenset({\"creer_paiement\", \"valider_paiement\"}),\nfrozenset({\"modifier_audit\", \"lire_audit\"}),"
+      }
+    ],
+    "GOLD-034": [
+      {
+        "source": "facturation/achats.py",
+        "start_line": 73,
+        "end_line": 73,
+        "quote": "raise ValueError(\"deux offres au minimum\")"
+      }
+    ],
+    "GOLD-035": [
+      {
+        "source": "tickets/connaissances.py",
+        "start_line": 55,
+        "end_line": 55,
+        "quote": "\"\"\"Retourne le pourcentage de votes utiles ; None avant cinq votes."
+      }
+    ],
+    "GOLD-036": [
+      {
+        "source": "docs/historique_tickets.md",
+        "start_line": 1740,
+        "end_line": 1740,
+        "quote": "**Diagnostic :** Coverage stops on the anniversary itself, so it ended that morning."
+      }
+    ],
+    "GOLD-037": [
+      {
+        "source": "tickets/cloture.py",
+        "start_line": 501,
+        "end_line": 501,
+        "quote": "\"\"\"Retourne N1 sous 1000 MAD, N2 sous 5000, DIRECTION sinon."
+      }
+    ],
+    "GOLD-038": [
+      {
+        "source": "facturation/contrats.py",
+        "start_line": 56,
+        "end_line": 56,
+        "quote": "\"\"\"Révise un prix selon un indice, hausse limitée à 5 %, sans baisse."
+      }
+    ]
+  }
+}

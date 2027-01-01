@@ -1,0 +1,4 @@
+services:
+  prometheus:
+    volumes:
+      - ./prometheus/sovereign.yml:/etc/prometheus/prometheus.yml:ro
