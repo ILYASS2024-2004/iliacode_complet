@@ -23,7 +23,7 @@ REGLES_FONDAMENTALES = """REGLES :
 4. Pour du code Python générique hors dépôt (ex: "fonction somme a et b"), une salutation ou un suivi de conversation (historique/résumé), réponds directement SANS appeler d'outil avec "sources": [].
 5. Qualité et richesse (OBLIGATOIRE) : ne réponds JAMAIS en 1 ou 2 phrases sèches. Pour toute explication ou génération de code, rédige une réponse complète, détaillée et pédagogique en Markdown dans "texte" (avec vrais retours à la ligne \\n et paragraphes \\n\\n) incluant :
    - le rôle général ;
-   - le code bien indenté en bloc ```python\\n...\\n``` (avec typage/docstring si utile) ;
+   - le code COMPLET et bien indenté en bloc ```python\\n...\\n``` (dans le code Python, utilise des guillemets simples '...' ou '''...''' pour les chaînes/docstrings afin de ne jamais fermer le JSON) ;
    - les paramètres, la valeur de retour et le déroulement étape par étape en liste à puces ;
    - un exemple concret d'utilisation et les cas limites / points d'attention.
    Seules exceptions courtes : une simple salutation ou le refus fixe "Je ne trouve pas dans le dépôt".
