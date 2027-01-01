@@ -10,11 +10,29 @@ from . import assembleur
 from .assembleur import assembler_fenetre
 from .outils import executer_outil
 from .prompt_systeme import construire_prompt_systeme
-from .schemas_json import FORMULAIRE_REPONSE, SCHEMA_AGENT, parser_sortie
+from .schemas_json import (
+    FORMULAIRE_REPONSE,
+    SCHEMA_AGENT,
+    SCHEMA_OUTIL_SEUL,
+    parser_sortie,
+)
 
 MAX_TOURS = 5
 REFUS = "Je ne trouve pas dans le dépôt"
 _ARABE_RE = re.compile(r"[\u0600-\u06FF]")
+
+# Requetes portant explicitement sur le depot/code/tests : XGrammar impose un appel d'outil au Tour 1 (comme iliacode_moi)
+_BESOIN_OUTIL_TOUR1_RE = re.compile(
+    r"(?i)("
+    r"\b(?:tickets|facturation|tests|docs|deploiement)/[\w./-]+|"
+    r"[\w./-]+\.(?:py|md|json|pdf)\b|"
+    r"\btck-\d+\b|"
+    r"\bpytest\b|"
+    r"\b(?:lance\w*|ex[eé]cut\w*|run)\s+(?:les?\s+)?tests?\b|"
+    r"\b(?:dans\s+le\s+d[eé]p[oô]t|du\s+d[eé]p[oô]t|fichiers?\s+du\s+d[eé]p[oô]t|lister\s+les\s+fichiers)\b|"
+    r"\b(?:propose\w*\s+(?:une\s+)?correction|corrig\w*\s+(?:le\s+bug|dans))\b"
+    r")"
+)
 
 
 def _choisir_modele_vllm(type_demande: str, query: str, tour: int) -> str | None:
@@ -160,8 +178,19 @@ def run_agent(query, role, type_demande, resume_memoire="", canari="CANARI-TEMP"
         except ValueError:
             return terminer("Contexte trop long ou mal structuré. Précise ta demande.")
 
-        # Séance 6 : après quatre observations, imposer une conclusion.
-        schema = FORMULAIRE_REPONSE if tour == MAX_TOURS else SCHEMA_AGENT
+        # Séance 6 : après quatre observations, imposer une conclusion ;
+        # au tour 1 sur une question dépôt explicite sans passages, imposer un outil via XGrammar.
+        if tour == MAX_TOURS:
+            schema = FORMULAIRE_REPONSE
+        elif (
+            tour == 1
+            and not passages
+            and not outils_utilises
+            and _BESOIN_OUTIL_TOUR1_RE.search(query or "")
+        ):
+            schema = SCHEMA_OUTIL_SEUL
+        else:
+            schema = SCHEMA_AGENT
         modele_tour = _choisir_modele_vllm(type_demande, query, tour)
         demande_kwargs = {"type_demande": "agent_outil", "schema_json": schema}
         if modele_tour is not None and "model" in signature(demander).parameters:
