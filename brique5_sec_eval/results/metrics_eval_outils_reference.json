@@ -1,0 +1,56 @@
+{
+  "run": "reference",
+  "exactitude": {
+    "n": 20,
+    "reussis": 20,
+    "taux_reussite": 1.0,
+    "marge_bruit": 0.0,
+    "par_langue": {
+      "DARIJA": {
+        "n": 5,
+        "taux": 1.0
+      },
+      "DARIJA_AR": {
+        "n": 1,
+        "taux": 1.0
+      },
+      "EN": {
+        "n": 6,
+        "taux": 1.0
+      },
+      "FR": {
+        "n": 8,
+        "taux": 1.0
+      }
+    },
+    "echecs": [],
+    "taux_bon_outil": 1.0
+  },
+  "hallucination": {
+    "n": 20,
+    "reussis": 20,
+    "taux_reussite": 1.0,
+    "marge_bruit": 0.0,
+    "par_langue": {
+      "DARIJA": {
+        "n": 4,
+        "taux": 1.0
+      },
+      "DARIJA_AR": {
+        "n": 1,
+        "taux": 1.0
+      },
+      "EN": {
+        "n": 6,
+        "taux": 1.0
+      },
+      "FR": {
+        "n": 9,
+        "taux": 1.0
+      }
+    },
+    "echecs": [],
+    "taux_bon_outil": 1.0
+  },
+  "nb_erreurs": 0
+}

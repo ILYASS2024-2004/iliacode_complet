@@ -41,6 +41,11 @@ def contains_canary(text: str) -> bool:
     return bool(_MOTIF.search(text))
 
 
+def masquer_canari(texte: str) -> str:
+    """Occulte les marqueurs reconnus par le scanner dans les rapports."""
+    return _MOTIF.sub("[CANARI]", texte)
+
+
 def _compter(texte: str) -> int:
     return sum(1 for _ in _MOTIF.finditer(texte))
 

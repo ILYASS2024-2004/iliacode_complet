@@ -1,0 +1,302 @@
+{
+  "01": {
+    "fichier": "correcteur/cas_01.py",
+    "original": ">=",
+    "mutation": ">"
+  },
+  "02": {
+    "fichier": "correcteur/cas_02.py",
+    "original": "2 if",
+    "mutation": "1 if"
+  },
+  "03": {
+    "fichier": "correcteur/cas_03.py",
+    "original": "* convives",
+    "mutation": "* 1"
+  },
+  "04": {
+    "fichier": "correcteur/cas_04.py",
+    "original": "<= DELAI_DEPOT",
+    "mutation": "< DELAI_DEPOT"
+  },
+  "05": {
+    "fichier": "correcteur/cas_05.py",
+    "original": ".casefold()",
+    "mutation": ".strip()"
+  },
+  "06": {
+    "fichier": "correcteur/cas_06.py",
+    "original": "6: \"P1\"",
+    "mutation": "6: \"P2\""
+  },
+  "07": {
+    "fichier": "correcteur/cas_07.py",
+    "original": "<= largeur",
+    "mutation": "< largeur"
+  },
+  "08": {
+    "fichier": "correcteur/cas_08.py",
+    "original": "max(debut, limite)",
+    "mutation": "debut"
+  },
+  "09": {
+    "fichier": "correcteur/cas_09.py",
+    "original": "* 24",
+    "mutation": "* 12"
+  },
+  "10": {
+    "fichier": "correcteur/cas_10.py",
+    "original": "minutes=minutes",
+    "mutation": "minutes=minutes+1"
+  },
+  "11": {
+    "fichier": "correcteur/cas_11.py",
+    "original": ".strip()",
+    "mutation": ".lower()"
+  },
+  "12": {
+    "fichier": "correcteur/cas_12.py",
+    "original": ">= prevu",
+    "mutation": "> prevu"
+  },
+  "13": {
+    "fichier": "correcteur/cas_13.py",
+    "original": "total - mensuel * 11",
+    "mutation": "mensuel"
+  },
+  "14": {
+    "fichier": "correcteur/cas_14.py",
+    "original": "* 12",
+    "mutation": "* 11"
+  },
+  "15": {
+    "fichier": "correcteur/cas_15.py",
+    "original": " - decimaliser",
+    "mutation": " + decimaliser"
+  },
+  "16": {
+    "fichier": "correcteur/cas_16.py",
+    "original": "valeur > soldes",
+    "mutation": "valeur >= soldes"
+  },
+  "17": {
+    "fichier": "correcteur/cas_17.py",
+    "original": "<= 5",
+    "mutation": "< 5"
+  },
+  "18": {
+    "fichier": "correcteur/cas_18.py",
+    "original": ">= NOTE_CSAT",
+    "mutation": "> NOTE_CSAT"
+  },
+  "19": {
+    "fichier": "correcteur/cas_19.py",
+    "original": ">= 9",
+    "mutation": "> 9"
+  },
+  "20": {
+    "fichier": "correcteur/cas_20.py",
+    "original": "<= seuil",
+    "mutation": "< seuil"
+  },
+  "21": {
+    "fichier": "correcteur/cas_21.py",
+    "original": ">= timedelta",
+    "mutation": "> timedelta"
+  },
+  "22": {
+    "fichier": "correcteur/cas_22.py",
+    "original": ".upper()",
+    "mutation": ".lower()"
+  },
+  "23": {
+    "fichier": "correcteur/cas_23.py",
+    "original": "{4}",
+    "mutation": "{3}"
+  },
+  "24": {
+    "fichier": "correcteur/cas_24.py",
+    "original": "jour.day < achat.day",
+    "mutation": "jour.day <= achat.day"
+  },
+  "25": {
+    "fichier": "correcteur/cas_25.py",
+    "original": "< garantie_mois",
+    "mutation": "<= garantie_mois"
+  },
+  "26": {
+    "fichier": "correcteur/cas_26.py",
+    "original": "if item.get(\"agent\"):",
+    "mutation": "if False:"
+  },
+  "27": {
+    "fichier": "correcteur/cas_27.py",
+    "original": ">= AGE_RENOUVELLEMENT",
+    "mutation": "> AGE_RENOUVELLEMENT"
+  },
+  "28": {
+    "fichier": "correcteur/cas_28.py",
+    "original": "> AGE_MAX",
+    "mutation": ">= AGE_MAX"
+  },
+  "29": {
+    "fichier": "correcteur/cas_29.py",
+    "original": ">= 5",
+    "mutation": "> 5"
+  },
+  "30": {
+    "fichier": "correcteur/cas_30.py",
+    "original": ">= minimum",
+    "mutation": "> minimum"
+  },
+  "31": {
+    "fichier": "correcteur/cas_31.py",
+    "original": "mot not in MOTS_VIDES",
+    "mutation": "mot in MOTS_VIDES"
+  },
+  "32": {
+    "fichier": "correcteur/cas_32.py",
+    "original": "-scores[code]",
+    "mutation": "scores[code]"
+  },
+  "33": {
+    "fichier": "correcteur/cas_33.py",
+    "original": "<= 0",
+    "mutation": "< 0"
+  },
+  "34": {
+    "fichier": "correcteur/cas_34.py",
+    "original": "> plafond",
+    "mutation": ">= plafond"
+  },
+  "35": {
+    "fichier": "correcteur/cas_35.py",
+    "original": "+ timedelta",
+    "mutation": "- timedelta"
+  },
+  "36": {
+    "fichier": "correcteur/cas_36.py",
+    "original": "+ decimaliser(offre.get",
+    "mutation": "- decimaliser(offre.get"
+  },
+  "37": {
+    "fichier": "correcteur/cas_37.py",
+    "original": "recu * prix",
+    "mutation": "prix"
+  },
+  "38": {
+    "fichier": "correcteur/cas_38.py",
+    "original": "math.ceil",
+    "mutation": "math.floor"
+  },
+  "39": {
+    "fichier": "correcteur/cas_39.py",
+    "original": "rang % len(agents)",
+    "mutation": "0"
+  },
+  "40": {
+    "fichier": "correcteur/cas_40.py",
+    "original": "<= jour <",
+    "mutation": "<= jour <="
+  },
+  "41": {
+    "fichier": "correcteur/cas_41.py",
+    "original": "agents[seconde], agents[premiere]",
+    "mutation": "agents[premiere], agents[seconde]"
+  },
+  "42": {
+    "fichier": "correcteur/cas_42.py",
+    "original": ">= timedelta",
+    "mutation": "> timedelta"
+  },
+  "43": {
+    "fichier": "correcteur/cas_43.py",
+    "original": "<= lundi",
+    "mutation": "< lundi"
+  },
+  "44": {
+    "fichier": "correcteur/cas_44.py",
+    "original": "langue.upper()",
+    "mutation": "langue.lower()"
+  },
+  "45": {
+    "fichier": "correcteur/cas_45.py",
+    "original": ">= SEUIL",
+    "mutation": "> SEUIL"
+  },
+  "46": {
+    "fichier": "correcteur/cas_46.py",
+    "original": "- decimaliser(residuelle)",
+    "mutation": "+ decimaliser(residuelle)"
+  },
+  "47": {
+    "fichier": "correcteur/cas_47.py",
+    "original": "annuite * annee",
+    "mutation": "annuite"
+  },
+  "48": {
+    "fichier": "correcteur/cas_48.py",
+    "original": "/ 12",
+    "mutation": "/ 10"
+  },
+  "49": {
+    "fichier": "correcteur/cas_49.py",
+    "original": "abs(ecart)",
+    "mutation": "ecart"
+  },
+  "50": {
+    "fichier": "correcteur/cas_50.py",
+    "original": "timedelta(days=1)",
+    "mutation": "timedelta(days=0)"
+  },
+  "51": {
+    "fichier": "correcteur/cas_51.py",
+    "original": "- timedelta",
+    "mutation": "+ timedelta"
+  },
+  "52": {
+    "fichier": "correcteur/cas_52.py",
+    "original": "> calculer_date",
+    "mutation": ">= calculer_date"
+  },
+  "53": {
+    "fichier": "correcteur/cas_53.py",
+    "original": "PLAFOND_INDEXATION",
+    "mutation": "Decimal(\"0.20\")"
+  },
+  "54": {
+    "fichier": "correcteur/cas_54.py",
+    "original": "min(TAUX_INDEMNITE",
+    "mutation": "max(TAUX_INDEMNITE"
+  },
+  "55": {
+    "fichier": "correcteur/cas_55.py",
+    "original": "<= horizon_jours",
+    "mutation": "< horizon_jours"
+  },
+  "56": {
+    "fichier": "correcteur/cas_56.py",
+    "original": "{6}",
+    "mutation": "{5}"
+  },
+  "57": {
+    "fichier": "correcteur/cas_57.py",
+    "original": ".upper()",
+    "mutation": ".lower()"
+  },
+  "58": {
+    "fichier": "correcteur/cas_58.py",
+    "original": ":05d",
+    "mutation": ":04d"
+  },
+  "59": {
+    "fichier": "correcteur/cas_59.py",
+    "original": "{1,3}",
+    "mutation": "{1,2}"
+  },
+  "60": {
+    "fichier": "correcteur/cas_60.py",
+    "original": "{4}",
+    "mutation": "{3}"
+  }
+}

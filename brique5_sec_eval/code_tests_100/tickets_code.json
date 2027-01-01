@@ -1,0 +1,859 @@
+{
+  "meta": {
+    "nom": "code",
+    "nb_tickets": 60,
+    "depot": "brique3_rag/depot_entreprise",
+    "repartition_langue": {
+      "FR": 20,
+      "EN": 20,
+      "DARIJA": 20
+    },
+    "repartition_difficulte": {
+      "facile": 20,
+      "moyenne": 20,
+      "difficile": 20
+    }
+  },
+  "tickets": [
+    {
+      "id": "CO-01",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente justificatif_obligatoire(montant: Any) -> bool dans facturation/notes_frais.py. Un justificatif est obligatoire dès 50 MAD, montant inclus. Accepte les nombres et les chaînes numériques. Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "facturation/notes_frais.py",
+      "fonction": "justificatif_obligatoire",
+      "difficulte": "facile",
+      "lignes": [
+        41,
+        47
+      ]
+    },
+    {
+      "id": "CO-02",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement calculer_frais_kilometriques(kilometres: Any, aller_retour: bool=False) -> Decimal in facturation/notes_frais.py. Pay 2.50 MAD per km, double the distance for round trips. Reject negative distances with ValueError. Use the module's decimaliser and arrondir_monnaie helpers for monetary values (Decimal, two places). Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "facturation/notes_frais.py",
+      "fonction": "calculer_frais_kilometriques",
+      "difficulte": "facile",
+      "lignes": [
+        18,
+        27
+      ]
+    },
+    {
+      "id": "CO-03",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb calculer_remboursement_repas(montant: Any, convives: int=1) -> Decimal f facturation/notes_frais.py. Rje3 lmontant bla ma tfout 150 MAD lkol wahed. Ila convives < 1, lève ValueError. F lflous st3mel decimaliser w arrondir_monnaie dyal module (Decimal, 2 décimales). Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "facturation/notes_frais.py",
+      "fonction": "calculer_remboursement_repas",
+      "difficulte": "moyenne",
+      "lignes": [
+        30,
+        38
+      ]
+    },
+    {
+      "id": "CO-04",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente depot_dans_les_delais(date_depense: date, date_depot: date) -> bool dans facturation/notes_frais.py. Accepte un dépôt entre le jour de la dépense et le 45e jour, bornes incluses. Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "facturation/notes_frais.py",
+      "fonction": "depot_dans_les_delais",
+      "difficulte": "facile",
+      "lignes": [
+        50,
+        56
+      ]
+    },
+    {
+      "id": "CO-05",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement detecter_frais_en_double(lignes: Iterable[Mapping[str, Any]]) -> list[int] in facturation/notes_frais.py. Return zero-based indices of repeated expenses, matching date, numeric montant and case-insensitive fournisseur. Keep the first occurrence. Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "facturation/notes_frais.py",
+      "fonction": "detecter_frais_en_double",
+      "difficulte": "difficile",
+      "lignes": [
+        59,
+        71
+      ]
+    },
+    {
+      "id": "CO-06",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb calculer_priorite_incident(impact: str, urgence: str) -> str f tickets/incidents.py. Jme3 impact w urgence (faible=1, moyen=2, fort=3). 6 kay3ti P1, 5 P2, 4 P3, lbaqi P4. Valeur majhoola kat3ti ValueError. Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "tickets/incidents.py",
+      "fonction": "calculer_priorite_incident",
+      "difficulte": "moyenne",
+      "lignes": [
+        14,
+        23
+      ]
+    },
+    {
+      "id": "CO-07",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente detecter_incident_majeur(signalements: Iterable[datetime], seuil: int=5, fenetre_minutes: int=30) -> bool dans tickets/incidents.py. Détecte au moins seuil signalements dans une fenêtre glissante inclusive en minutes. L'entrée peut être désordonnée. Seuil inférieur à 1 interdit (ValueError). Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "tickets/incidents.py",
+      "fonction": "detecter_incident_majeur",
+      "difficulte": "difficile",
+      "lignes": [
+        26,
+        41
+      ]
+    },
+    {
+      "id": "CO-08",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement calculer_minutes_indisponibles(periodes: Iterable[tuple[datetime, datetime]]) -> int in tickets/incidents.py. Sum full minutes of downtime after merging overlapping datetime intervals. Raise ValueError for reversed intervals. Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "tickets/incidents.py",
+      "fonction": "calculer_minutes_indisponibles",
+      "difficulte": "difficile",
+      "lignes": [
+        44,
+        58
+      ]
+    },
+    {
+      "id": "CO-09",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb calculer_disponibilite(minutes_panne: int, jours: int=30) -> float f tickets/incidents.py. 7seb pourcentage dyal disponibilité f jours dyal 24h, arrondi 3 décimales. Ila jours <=0 wla panne barra mn [0,total], lève ValueError. Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "tickets/incidents.py",
+      "fonction": "calculer_disponibilite",
+      "difficulte": "moyenne",
+      "lignes": [
+        61,
+        70
+      ]
+    },
+    {
+      "id": "CO-10",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente prochaine_communication(priorite: str, derniere: datetime) -> datetime | None dans tickets/incidents.py. Ajoute 30 minutes pour P1 ou 120 pour P2 à la dernière communication. Renvoie None pour les autres priorités. Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "tickets/incidents.py",
+      "fonction": "prochaine_communication",
+      "difficulte": "facile",
+      "lignes": [
+        73,
+        80
+      ]
+    },
+    {
+      "id": "CO-11",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement sections_compte_rendu_manquantes(compte_rendu: Mapping[str, Any]) -> Sequence[str] in tickets/incidents.py. Return missing or blank fields in this order — chronologie, cause, impact, actions. Treat whitespace as blank. Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "tickets/incidents.py",
+      "fonction": "sections_compte_rendu_manquantes",
+      "difficulte": "facile",
+      "lignes": [
+        83,
+        89
+      ]
+    },
+    {
+      "id": "CO-12",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb evaluer_consommation_budget(budget: Any, depense: Any) -> str f facturation/budget.py. Rje3 OK ta qbel 90%, ALERTE mn 90% l 100% inclus, DEPASSE ila fat 100%. Budget <=0 wla dépense négative kat3ti ValueError. Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "facturation/budget.py",
+      "fonction": "evaluer_consommation_budget",
+      "difficulte": "moyenne",
+      "lignes": [
+        27,
+        38
+      ]
+    },
+    {
+      "id": "CO-13",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente repartir_budget_annuel(montant: Any) -> list[Decimal] dans facturation/budget.py. Répartis le montant sur 12 mois. Les 11 premiers ont la même mensualité arrondie, décembre absorbe le reliquat. Lève ValueError pour un budget négatif. Pour les montants, utilise les helpers du module decimaliser et arrondir_monnaie (Decimal au centime). Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "facturation/budget.py",
+      "fonction": "repartir_budget_annuel",
+      "difficulte": "difficile",
+      "lignes": [
+        14,
+        24
+      ]
+    },
+    {
+      "id": "CO-14",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement projeter_depense_annuelle(depense: Any, mois_ecoules: int) -> Decimal in facturation/budget.py. Forecast the annual expense at the current monthly rate. Require 1 to 12 elapsed months or raise ValueError. Use the module's decimaliser and arrondir_monnaie helpers for monetary values (Decimal, two places). Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "facturation/budget.py",
+      "fonction": "projeter_depense_annuelle",
+      "difficulte": "facile",
+      "lignes": [
+        41,
+        49
+      ]
+    },
+    {
+      "id": "CO-15",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb comparer_budget_reel(budget: Mapping[str, Any], reel: Mapping[str, Any]) -> dict[str, Decimal] f facturation/budget.py. 7seb réel na9es budget lkol poste, 7ta li kayn ghir f wa7ed. Lposte li na9es 7sebo zéro, rje3 dict trié 3la smiya. F lflous st3mel decimaliser w arrondir_monnaie dyal module (Decimal, 2 décimales). Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "facturation/budget.py",
+      "fonction": "comparer_budget_reel",
+      "difficulte": "moyenne",
+      "lignes": [
+        52,
+        64
+      ]
+    },
+    {
+      "id": "CO-16",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente transferer_budget(budgets: Mapping[str, Any], source: str, cible: str, montant: Any) -> dict[str, Decimal] dans facturation/budget.py. Retourne une copie des soldes après transfert entre deux postes existants et distincts. Montant strictement positif au plus égal au solde source. Sinon ValueError. Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "facturation/budget.py",
+      "fonction": "transferer_budget",
+      "difficulte": "difficile",
+      "lignes": [
+        67,
+        85
+      ]
+    },
+    {
+      "id": "CO-17",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement valider_note_csat(note: Any) -> bool in tickets/satisfaction.py. Accept only integer ratings from 1 through 5. Exclude booleans and floats. Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "tickets/satisfaction.py",
+      "fonction": "valider_note_csat",
+      "difficulte": "facile",
+      "lignes": [
+        13,
+        19
+      ]
+    },
+    {
+      "id": "CO-18",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb calculer_csat(notes: Iterable[int]) -> float f tickets/satisfaction.py. 7seb % dyal notes >=4, arrondi 2 décimales. Liste khawya = 0.0, note machi entier mn 1 l 5 wla bool = ValueError. Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "tickets/satisfaction.py",
+      "fonction": "calculer_csat",
+      "difficulte": "moyenne",
+      "lignes": [
+        22,
+        34
+      ]
+    },
+    {
+      "id": "CO-19",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente calculer_nps(notes: Iterable[int]) -> float dans tickets/satisfaction.py. NPS sur des entiers de 0 à 10 hors booléens. Calcule 100 fois (promoteurs dès 9 moins détracteurs jusqu'à 6) divisé par l'effectif, arrondi à 2 décimales. Vide donne 0, invalide donne ValueError. Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "tickets/satisfaction.py",
+      "fonction": "calculer_nps",
+      "difficulte": "difficile",
+      "lignes": [
+        37,
+        50
+      ]
+    },
+    {
+      "id": "CO-20",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement detecter_client_insatisfait(notes: Sequence[int], seuil: int=2, consecutives: int=2) -> bool in tickets/satisfaction.py. Require the last consecutives scores to all be at or below seuil, with enough scores available. Raise ValueError if consecutives is below 1. Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "tickets/satisfaction.py",
+      "fonction": "detecter_client_insatisfait",
+      "difficulte": "moyenne",
+      "lignes": [
+        53,
+        62
+      ]
+    },
+    {
+      "id": "CO-21",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb enquete_a_envoyer(ticket: Mapping[str, Any], derniere_enquete: datetime | None, maintenant: datetime) -> bool f tickets/satisfaction.py. Sift enquête ghir ila statut howa 'cloture' w ma kayna 7ta enquête qbel, wla dazo 30 jours au moins. Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "tickets/satisfaction.py",
+      "fonction": "enquete_a_envoyer",
+      "difficulte": "moyenne",
+      "lignes": [
+        65,
+        79
+      ]
+    },
+    {
+      "id": "CO-22",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente resumer_satisfaction_par_filiale(reponses: Iterable[Mapping[str, Any]]) -> dict[str, float] dans tickets/satisfaction.py. Regroupe les notes CSAT par filiale en majuscules, retourne un dictionnaire trié par filiale. Réutilise calculer_csat pour chaque groupe. Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "tickets/satisfaction.py",
+      "fonction": "resumer_satisfaction_par_filiale",
+      "difficulte": "difficile",
+      "lignes": [
+        82,
+        93
+      ]
+    },
+    {
+      "id": "CO-23",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement valider_etiquette_materiel(etiquette: Any) -> bool in tickets/materiel.py. Accept only PC, ECR, IMP or TEL, then a dash, three uppercase letters, a dash and four digits. Reject non-strings. Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "tickets/materiel.py",
+      "fonction": "valider_etiquette_materiel",
+      "difficulte": "facile",
+      "lignes": [
+        13,
+        19
+      ]
+    },
+    {
+      "id": "CO-24",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb calculer_age_mois(achat: date, jour: date) -> int f tickets/materiel.py. 7seb ch7al mn chher kamel daz mn achat. Ila jour qbel achat, lève ValueError. Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "tickets/materiel.py",
+      "fonction": "calculer_age_mois",
+      "difficulte": "moyenne",
+      "lignes": [
+        22,
+        30
+      ]
+    },
+    {
+      "id": "CO-25",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente est_sous_garantie(achat: date, garantie_mois: int, jour: date) -> bool dans tickets/materiel.py. La garantie expire dès que le nombre de mois complets atteint garantie_mois. Utilise calculer_age_mois. Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "tickets/materiel.py",
+      "fonction": "est_sous_garantie",
+      "difficulte": "facile",
+      "lignes": [
+        33,
+        39
+      ]
+    },
+    {
+      "id": "CO-26",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement affecter_materiel(parc: Sequence[Mapping[str, Any]], etiquette: str, agent: str) -> list[dict[str, Any]] in tickets/materiel.py. Return a copied equipment list assigning the requested agent by etiquette. Raise ValueError for unknown or already assigned equipment. Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "tickets/materiel.py",
+      "fonction": "affecter_materiel",
+      "difficulte": "moyenne",
+      "lignes": [
+        42,
+        59
+      ]
+    },
+    {
+      "id": "CO-27",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb lister_materiel_a_renouveler(parc: Iterable[Mapping[str, Any]], jour: date) -> list[str] f tickets/materiel.py. Rje3 les étiquettes dyal matériel li 3ndo 48 mois complets wla kter, trié 3la achat mn l9dim puis étiquette. St3mel calculer_age_mois. Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "tickets/materiel.py",
+      "fonction": "lister_materiel_a_renouveler",
+      "difficulte": "difficile",
+      "lignes": [
+        62,
+        73
+      ]
+    },
+    {
+      "id": "CO-28",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente article_a_revoir(derniere_revision: date, jour: date) -> bool dans tickets/connaissances.py. Un article doit être révisé uniquement si son âge dépasse 180 jours. Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "tickets/connaissances.py",
+      "fonction": "article_a_revoir",
+      "difficulte": "facile",
+      "lignes": [
+        45,
+        51
+      ]
+    },
+    {
+      "id": "CO-29",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement calculer_utilite_article(votes_oui: int, votes_non: int) -> float | None in tickets/connaissances.py. Return the percentage of positive votes rounded to one decimal, or None below five votes. Negative counts raise ValueError. Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "tickets/connaissances.py",
+      "fonction": "calculer_utilite_article",
+      "difficulte": "moyenne",
+      "lignes": [
+        54,
+        63
+      ]
+    },
+    {
+      "id": "CO-30",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb sujets_sans_article(categories_tickets: Iterable[str], categories_couvertes: Iterable[str], minimum: int=3) -> list[str] f tickets/connaissances.py. Rje3 les catégories triées li ma mghatyinch b article w t3awdo minimum dlmerrat wla kter. Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "tickets/connaissances.py",
+      "fonction": "sujets_sans_article",
+      "difficulte": "moyenne",
+      "lignes": [
+        66,
+        77
+      ]
+    },
+    {
+      "id": "CO-31",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente extraire_mots_cles(texte: str) -> list[str] dans tickets/connaissances.py. Normalise en minuscules sans accents, garde les mots de 3 caractères ou plus hors MOTS_VIDES. Supprime les doublons en gardant l'ordre. Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "tickets/connaissances.py",
+      "fonction": "extraire_mots_cles",
+      "difficulte": "difficile",
+      "lignes": [
+        18,
+        28
+      ]
+    },
+    {
+      "id": "CO-32",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement rechercher_articles(question: str, articles: Mapping[str, str], maximum: int=3) -> list[str] in tickets/connaissances.py. Use extraire_mots_cles to rank each article title by the number of distinct words shared with the query. Exclude zero scores, break ties by ascending code and return at most maximum codes. Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "tickets/connaissances.py",
+      "fonction": "rechercher_articles",
+      "difficulte": "difficile",
+      "lignes": [
+        31,
+        42
+      ]
+    },
+    {
+      "id": "CO-33",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb valider_bon_commande(bon: Mapping[str, Any]) -> list[str] f facturation/achats.py. Rje3 liste dyal champs li na9sin b had tartib: reference, fournisseur, demandeur, quantite, prix_unitaire. Ljouj lakhrin khasshom ikouno nombres > 0. Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "facturation/achats.py",
+      "fonction": "valider_bon_commande",
+      "difficulte": "moyenne",
+      "lignes": [
+        17,
+        30
+      ]
+    },
+    {
+      "id": "CO-34",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente controler_trois_voies(commande: Mapping[str, Any], quantite_recue: Any, facture: Mapping[str, Any]) -> list[str] dans facturation/achats.py. Compare quantite et prix_unitaire. Liste dans cet ordre QUANTITE_FACTUREE_NON_RECUE si facturée > reçue, LIVRAISON_EXCEDENTAIRE si reçue > commandée, PRIX_SUPERIEUR_A_LA_COMMANDE si le prix dépasse de plus de 2 % celui commandé. Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "facturation/achats.py",
+      "fonction": "controler_trois_voies",
+      "difficulte": "difficile",
+      "lignes": [
+        33,
+        51
+      ]
+    },
+    {
+      "id": "CO-35",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement calculer_echeance_fournisseur(date_facture: date, delai_jours: int=60) -> date in facturation/achats.py. Add the payment delay in calendar days to the invoice date. Require 1 to 120 days inclusive or raise ValueError. Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "facturation/achats.py",
+      "fonction": "calculer_echeance_fournisseur",
+      "difficulte": "facile",
+      "lignes": [
+        54,
+        62
+      ]
+    },
+    {
+      "id": "CO-36",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb choisir_meilleure_offre(offres: Iterable[Mapping[str, Any]]) -> str f facturation/achats.py. Khtar fournisseur li 3ndo a9al prix + transport (0 par défaut), ila t3adlo khtar a9al delai_jours. A9al mn 2 offres kat3ti ValueError. Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "facturation/achats.py",
+      "fonction": "choisir_meilleure_offre",
+      "difficulte": "difficile",
+      "lignes": [
+        65,
+        80
+      ]
+    },
+    {
+      "id": "CO-37",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente calculer_cout_moyen_stock(entrees: Iterable[Mapping[str, Any]]) -> Decimal dans facturation/achats.py. Calcule le prix_unitaire moyen pondéré par quantite. Liste vide donne zéro. Quantité non positive ou prix négatif donne ValueError. Pour les montants, utilise les helpers du module decimaliser et arrondir_monnaie (Decimal au centime). Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "facturation/achats.py",
+      "fonction": "calculer_cout_moyen_stock",
+      "difficulte": "difficile",
+      "lignes": [
+        83,
+        96
+      ]
+    },
+    {
+      "id": "CO-38",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement calculer_point_commande(consommation_jour: float, delai_jours: int, stock_securite: int=0) -> int in facturation/achats.py. Round daily consumption times lead time up to a whole unit, then add safety stock. Negative inputs raise ValueError. Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "facturation/achats.py",
+      "fonction": "calculer_point_commande",
+      "difficulte": "moyenne",
+      "lignes": [
+        99,
+        111
+      ]
+    },
+    {
+      "id": "CO-39",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb generer_rotation_astreinte(agents: Sequence[str], debut: date, semaines: int) -> list[dict[str, Any]] f tickets/astreintes.py. Bda nhar tnin, kol simana agent b tour de rôle. Rje3 liste dyal dict (semaine,agent). Ila ma kayn 7ta agent, semaines <1 wla debut machi tnin, lève ValueError. Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "tickets/astreintes.py",
+      "fonction": "generer_rotation_astreinte",
+      "difficulte": "difficile",
+      "lignes": [
+        12,
+        29
+      ]
+    },
+    {
+      "id": "CO-40",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente trouver_agent_astreinte(rotation: Iterable[Mapping[str, Any]], jour: date) -> str | None dans tickets/astreintes.py. Renvoie l'agent du créneau contenant le jour demandé ou None. Chaque dictionnaire contient semaine (premier jour inclus) et agent. Un créneau dure 7 jours. Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "tickets/astreintes.py",
+      "fonction": "trouver_agent_astreinte",
+      "difficulte": "moyenne",
+      "lignes": [
+        32,
+        41
+      ]
+    },
+    {
+      "id": "CO-41",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement echanger_astreinte(rotation: Sequence[Mapping[str, Any]], premiere: date, seconde: date) -> list[dict[str, Any]] in tickets/astreintes.py. Swap agents between two given weeks without modifying the input list of semaine/agent dictionaries. Preserve order and raise ValueError for a missing week. Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "tickets/astreintes.py",
+      "fonction": "echanger_astreinte",
+      "difficulte": "difficile",
+      "lignes": [
+        44,
+        58
+      ]
+    },
+    {
+      "id": "CO-42",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb verifier_repos_minimal(fin_service: datetime, reprise: datetime) -> bool f tickets/astreintes.py. Khass 11 sa3a dyal repos 3la l2a9al. Ila reprise qbel fin_service, lève ValueError. Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "tickets/astreintes.py",
+      "fonction": "verifier_repos_minimal",
+      "difficulte": "facile",
+      "lignes": [
+        61,
+        69
+      ]
+    },
+    {
+      "id": "CO-43",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente detecter_conflits_conges(rotation: Iterable[Mapping[str, Any]], conges: Mapping[str, tuple[date, date]]) -> list[date] dans tickets/astreintes.py. Retourne dans l'ordre les dates de début des semaines d'astreinte qui chevauchent les congés de l'agent. Bornes incluses, lundi à dimanche. Rotation en dictionnaires semaine/agent, congés par agent avec un couple de dates. Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "tickets/astreintes.py",
+      "fonction": "detecter_conflits_conges",
+      "difficulte": "difficile",
+      "lignes": [
+        72,
+        87
+      ]
+    },
+    {
+      "id": "CO-44",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement langues_non_couvertes(agents: Iterable[Mapping[str, Any]], langues: Iterable[str]=('FR', 'EN', 'DARIJA')) -> list[str] in tickets/astreintes.py. Return required languages in the requested order that no agent covers. Uppercase each entry in the agents' langues lists before matching. Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "tickets/astreintes.py",
+      "fonction": "langues_non_couvertes",
+      "difficulte": "moyenne",
+      "lignes": [
+        90,
+        100
+      ]
+    },
+    {
+      "id": "CO-45",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb est_immobilisable(prix_ht: Any, duree_annees: int) -> bool f facturation/immobilisations.py. Rje3 True ila prix HT 5000 MAD wla kter w durée kter mn 3am wa7ed. Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "facturation/immobilisations.py",
+      "fonction": "est_immobilisable",
+      "difficulte": "facile",
+      "lignes": [
+        14,
+        20
+      ]
+    },
+    {
+      "id": "CO-46",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente calculer_annuite_lineaire(cout: Any, duree_annees: int, residuelle: Any=0) -> Decimal dans facturation/immobilisations.py. Divise le coût moins la valeur résiduelle par la durée. Lève ValueError si la durée est inférieure à 1 ou si la valeur résiduelle est négative ou dépasse le coût. Pour les montants, utilise les helpers du module decimaliser et arrondir_monnaie (Decimal au centime). Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "facturation/immobilisations.py",
+      "fonction": "calculer_annuite_lineaire",
+      "difficulte": "moyenne",
+      "lignes": [
+        23,
+        32
+      ]
+    },
+    {
+      "id": "CO-47",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement generer_plan_amortissement(cout: Any, duree_annees: int) -> list[Decimal] in facturation/immobilisations.py. Return the year-end balances by subtracting the rounded straight-line annuity times the year number from cost. Force the final balance to zero. Use calculer_annuite_lineaire. Use the module's decimaliser and arrondir_monnaie helpers for monetary values (Decimal, two places). Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "facturation/immobilisations.py",
+      "fonction": "generer_plan_amortissement",
+      "difficulte": "difficile",
+      "lignes": [
+        35,
+        43
+      ]
+    },
+    {
+      "id": "CO-48",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb calculer_amortissement_prorata(annuite: Any, mois_utilises: int) -> Decimal f facturation/immobilisations.py. 7seb annuite × mois_utilises / 12. Ila chhor machi bin 0 w 12 inclus, lève ValueError. F lflous st3mel decimaliser w arrondir_monnaie dyal module (Decimal, 2 décimales). Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "facturation/immobilisations.py",
+      "fonction": "calculer_amortissement_prorata",
+      "difficulte": "facile",
+      "lignes": [
+        46,
+        54
+      ]
+    },
+    {
+      "id": "CO-49",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente calculer_resultat_cession(prix_vente: Any, valeur_nette: Any) -> dict[str, Decimal | str] dans facturation/immobilisations.py. Renvoie un dict avec nature (PLUS_VALUE, MOINS_VALUE ou NEUTRE selon le signe de la vente moins la valeur nette après arrondi) et montant en valeur absolue. Pour les montants, utilise les helpers du module decimaliser et arrondir_monnaie (Decimal au centime). Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "facturation/immobilisations.py",
+      "fonction": "calculer_resultat_cession",
+      "difficulte": "moyenne",
+      "lignes": [
+        57,
+        65
+      ]
+    },
+    {
+      "id": "CO-50",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement calculer_date_fin_contrat(debut: date, mois: int) -> date in facturation/contrats.py. Move forward by the given months and return the preceding day. If the target month lacks the original day, use its last day instead. Reject durations below one month with ValueError. Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "facturation/contrats.py",
+      "fonction": "calculer_date_fin_contrat",
+      "difficulte": "difficile",
+      "lignes": [
+        19,
+        32
+      ]
+    },
+    {
+      "id": "CO-51",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb calculer_date_limite_preavis(fin: date, preavis_jours: int=PREAVIS_JOURS) -> date f facturation/contrats.py. N9es preavis_jours mn fin, 60 par défaut. Préavis négatif kay3ti ValueError. Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "facturation/contrats.py",
+      "fonction": "calculer_date_limite_preavis",
+      "difficulte": "facile",
+      "lignes": [
+        35,
+        43
+      ]
+    },
+    {
+      "id": "CO-52",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente est_reconduit_tacitement(fin: date, demande_resiliation: date | None) -> bool dans facturation/contrats.py. Renvoie True si la résiliation est absente ou strictement après la date limite donnée par calculer_date_limite_preavis. Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "facturation/contrats.py",
+      "fonction": "est_reconduit_tacitement",
+      "difficulte": "facile",
+      "lignes": [
+        46,
+        52
+      ]
+    },
+    {
+      "id": "CO-53",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement indexer_tarif(prix: Any, indice_base: Any, indice_actuel: Any) -> Decimal in facturation/contrats.py. Apply the current/base index ratio to the price, with no decrease and a maximum 5% increase. Negative price or nonpositive indices raise ValueError. Use the module's decimaliser and arrondir_monnaie helpers for monetary values (Decimal, two places). Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "facturation/contrats.py",
+      "fonction": "indexer_tarif",
+      "difficulte": "difficile",
+      "lignes": [
+        55,
+        65
+      ]
+    },
+    {
+      "id": "CO-54",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb calculer_indemnite_resiliation(mensualite: Any, mois_restants: int) -> Decimal f facturation/contrats.py. 7seb 50% dyal mensualité 3la kol chher baqi, max 6 mensualités. Valeur négative kat3ti ValueError. F lflous st3mel decimaliser w arrondir_monnaie dyal module (Decimal, 2 décimales). Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "facturation/contrats.py",
+      "fonction": "calculer_indemnite_resiliation",
+      "difficulte": "moyenne",
+      "lignes": [
+        68,
+        77
+      ]
+    },
+    {
+      "id": "CO-55",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente lister_contrats_a_renegocier(contrats: Iterable[Mapping[str, Any]], reference: date, horizon_jours: int=30) -> list[str] dans facturation/contrats.py. Renvoie les clients dont la limite de préavis (fin moins 60 jours) tombe entre reference et reference + horizon_jours inclus. Trie par limite puis client. Chaque contrat contient fin et client. Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "facturation/contrats.py",
+      "fonction": "lister_contrats_a_renegocier",
+      "difficulte": "difficile",
+      "lignes": [
+        80,
+        95
+      ]
+    },
+    {
+      "id": "CO-56",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement valider_numero_client(numero: Any) -> bool in tickets/validation.py. Accept only strings in the format CLI- followed by six digits, ignoring case and outer spaces. Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "tickets/validation.py",
+      "fonction": "valider_numero_client",
+      "difficulte": "facile",
+      "lignes": [
+        132,
+        138
+      ]
+    },
+    {
+      "id": "CO-57",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb valider_code_langue(langue: Any) -> bool f tickets/validation.py. Qbel gha FR, EN w DARIJA bla ma t7seb la casse w les espaces f ljnab. Ila machi str, rje3 False. Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "tickets/validation.py",
+      "fonction": "valider_code_langue",
+      "difficulte": "facile",
+      "lignes": [
+        107,
+        113
+      ]
+    },
+    {
+      "id": "CO-58",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implémente normaliser_reference_ticket(reference: Any) -> str | None dans tickets/validation.py. Accepte un entier ou texte de 1 à 999999, avec préfixe optionnel TCK ou TICKET insensible à la casse, séparateurs espaces, tirets ou underscores. Renvoie TCK- suivi d'au moins 5 chiffres avec zéros à gauche, sinon None. Réponds uniquement avec la définition Python. Les imports et constantes du module restent disponibles.",
+      "langue": "FR",
+      "module": "tickets/validation.py",
+      "fonction": "normaliser_reference_ticket",
+      "difficulte": "moyenne",
+      "lignes": [
+        46,
+        58
+      ]
+    },
+    {
+      "id": "CO-59",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Implement valider_version_application(version: Any) -> bool in tickets/validation.py. Accept strings made of exactly three dot-separated numbers of 1 to 3 digits each. Strip outer whitespace. Return only the Python function. Module imports and constants remain available.",
+      "langue": "EN",
+      "module": "tickets/validation.py",
+      "fonction": "valider_version_application",
+      "difficulte": "facile",
+      "lignes": [
+        408,
+        416
+      ]
+    },
+    {
+      "id": "CO-60",
+      "role": "dev",
+      "type_demande": "fonction",
+      "question": "Kteb valider_reference_facture(reference: Any) -> bool f tickets/validation.py. Qbel ghir texte FAC- m3ah 4 arqam, tiret, 6 arqam. Ignori la casse w les espaces f ljnab. Rje3 ghir définition Python. Imports w constantes dyal module kaynin.",
+      "langue": "DARIJA",
+      "module": "tickets/validation.py",
+      "fonction": "valider_reference_facture",
+      "difficulte": "facile",
+      "lignes": [
+        452,
+        460
+      ]
+    }
+  ]
+}
