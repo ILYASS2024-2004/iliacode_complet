@@ -1,19 +1,29 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
-import { UserPlus, Users as UsersIcon } from "lucide-react";
-import { workspace, roles, type User } from "../api";
+import { Trash2, UserPlus, Users as UsersIcon } from "lucide-react";
+import { workspace, roles, type Role, type User } from "../api";
 
 const api = workspace("admin");
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 /** Admin-only user list. Rendered by Settings when the current role is admin. */
-export function Users() {
+export function Users({
+  currentUserId,
+  authMode = "local",
+}: {
+  currentUserId?: string;
+  authMode?: string;
+}) {
   const [users, setUsers] = useState<User[] | null>(null),
     [adding, setAdding] = useState(false),
     [name, setName] = useState(""),
     [email, setEmail] = useState(""),
+    [userRole, setUserRole] = useState<Role>("dev"),
+    [password, setPassword] = useState(""),
     [saving, setSaving] = useState(false),
     [error, setError] = useState("");
+
+  const passwordRequired = authMode === "users";
 
   useEffect(() => {
     let active = true;
@@ -30,6 +40,8 @@ export function Users() {
     setAdding(false);
     setName("");
     setEmail("");
+    setUserRole("dev");
+    setPassword("");
     setError("");
   }
 
@@ -38,7 +50,12 @@ export function Users() {
     setSaving(true);
     setError("");
     try {
-      const user = await api.addUser(name.trim(), email.trim());
+      const user = await api.addUser(
+        name.trim(),
+        email.trim(),
+        userRole,
+        password || undefined,
+      );
       setUsers((rows) => [user, ...(rows ?? [])]);
       close();
     } catch (e) {
@@ -48,11 +65,22 @@ export function Users() {
     }
   }
 
+  async function removeUser(u: User) {
+    if (!window.confirm(`Supprimer le profil ${u.name} (${u.email}) ?`)) return;
+    setError("");
+    try {
+      await api.deleteUser(u.id);
+      setUsers((rows) => (rows ?? []).filter((x) => x.id !== u.id));
+    } catch (e) {
+      setError(message(e));
+    }
+  }
+
   return (
     <div className="card">
       <div className="param-card-head">
         <h2>
-          <UsersIcon size={16} /> Users
+          <UsersIcon size={16} /> Gestion des profils (Admin)
         </h2>
         {!adding && (
           <button
@@ -61,7 +89,7 @@ export function Users() {
             onClick={() => setAdding(true)}
           >
             <UserPlus size={14} />
-            Add user
+            Créer un profil
           </button>
         )}
       </div>
@@ -69,12 +97,13 @@ export function Users() {
       {adding && (
         <form className="user-form" onSubmit={submit}>
           <label>
-            Name
+            Nom complet
             <input
               className="setting-select"
               required
               autoFocus
               maxLength={100}
+              placeholder="ex: Salma Bennani"
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
@@ -86,17 +115,50 @@ export function Users() {
               type="email"
               required
               maxLength={254}
+              placeholder="salma@iliacode.ma"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+            />
+          </label>
+          <label>
+            Rôle RBAC
+            <select
+              className="setting-select"
+              value={userRole}
+              onChange={(e) => setUserRole(e.target.value as Role)}
+            >
+              {Object.entries(roles).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Mot de passe {passwordRequired ? "(min. 6 caractères)" : "(optionnel)"}
+            <input
+              className="setting-select"
+              type="password"
+              required={passwordRequired}
+              minLength={passwordRequired ? 6 : undefined}
+              maxLength={128}
+              placeholder="••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
             />
           </label>
           <div className="user-form-actions">
             <button
               type="submit"
               className="primary"
-              disabled={saving || !name.trim() || !email.trim()}
+              disabled={
+                saving ||
+                !name.trim() ||
+                !email.trim() ||
+                (passwordRequired && password.length < 6)
+              }
             >
-              {saving ? "Adding…" : "Add developer"}
+              {saving ? "Création…" : "Créer le compte"}
             </button>
             <button
               type="button"
@@ -104,7 +166,7 @@ export function Users() {
               disabled={saving}
               onClick={close}
             >
-              Cancel
+              Annuler
             </button>
           </div>
         </form>
@@ -122,10 +184,24 @@ export function Users() {
             <b>{u.name}</b>
             <small>{u.email}</small>
           </span>
-          <span className="badge">{roles[u.role]}</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <span className="badge">{roles[u.role]}</span>
+            {u.id !== currentUserId && (
+              <button
+                type="button"
+                className="secondary"
+                title={`Supprimer ${u.name}`}
+                aria-label={`Supprimer ${u.name}`}
+                onClick={() => removeUser(u)}
+                style={{ padding: "4px 7px" }}
+              >
+                <Trash2 size={13} />
+              </button>
+            )}
+          </div>
         </div>
       ))}
-      {users?.length === 0 && <p>No users yet.</p>}
+      {users?.length === 0 && <p>Aucun utilisateur pour le moment.</p>}
     </div>
   );
 }

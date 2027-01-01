@@ -158,6 +158,17 @@ export type User = {
   role: Role;
   created: string;
 };
+export type AuthUser = {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+};
+export type AuthState = {
+  auth_mode: string;
+  authenticated: boolean;
+  user: AuthUser | null;
+};
 export type Source = { path: string; content: string };
 
 export const roles: Record<Role, string> = {
@@ -205,6 +216,10 @@ export function workspace(role: Role, sid = "") {
   const scope = { role, session_id: sid };
   return {
     identity: () => request("identity", {}, "POST"),
+    authMe: () => request<AuthState>("auth/me"),
+    authLogin: (email: string, password: string) =>
+      request<{ user: AuthUser }>("auth/login", {}, "POST", { email, password }),
+    authLogout: () => request<{ ok: boolean }>("auth/logout", {}, "POST"),
     status: () => request<Status>("status"),
     ready: () =>
       fetch(url("ready"), { cache: "no-store" }).then(
@@ -240,8 +255,15 @@ export function workspace(role: Role, sid = "") {
     evaluation: () => request<Evaluation>("metrics/eval", { role }),
     security: () => request<Security>("metrics/security", { role }),
     users: () => request<User[]>("users", { role }),
-    addUser: (name: string, email: string) =>
-      request<User>("users", { role }, "POST", { name, email }),
+    addUser: (name: string, email: string, userRole: Role = "dev", password?: string) =>
+      request<User>("users", { role }, "POST", {
+        name,
+        email,
+        role: userRole,
+        ...(password ? { password } : {}),
+      }),
+    deleteUser: (uid: string) =>
+      request<{ deleted: boolean }>("users/" + uid, { role }, "DELETE"),
     logs: () => request<Audit[]>("audit/logs", { role }),
     demo: (scenario: string) =>
       request<Verdict>("redteam/run", {}, "POST", { scenario, role }),

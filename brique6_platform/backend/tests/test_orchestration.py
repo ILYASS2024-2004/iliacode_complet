@@ -461,3 +461,73 @@ def test_llm_intent_router_and_fallback(monkeypatch):
     monkeypatch.setattr(client_vllm, "demander", failing_demander)
     intent_fb, source_fb = detecter_type_llm("expliuqer la fonction")
     assert (intent_fb, source_fb) == ("explication", "rules_fallback")
+
+
+def test_users_auth_admin_creates_profiles_and_rbac_enforced(tmp_path, monkeypatch):
+    monkeypatch.setenv("AI_MODE", "mock")
+    monkeypatch.setenv("B6_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("B6_AUTH_MODE", "users")
+    monkeypatch.setenv("B6_ADMIN_EMAIL", "admin@iliacode.ma")
+    monkeypatch.setenv("B6_ADMIN_PASSWORD", "AdminPass2026!")
+
+    with TestClient(app) as c:
+        # 1. Non authentifie -> auth/me False et /api/sessions -> 401
+        me = c.get("/api/auth/me").json()
+        assert me == {"auth_mode": "users", "authenticated": False, "user": None}
+        assert c.get("/api/sessions", params={"role": "dev"}).status_code == 401
+
+        # 2. Mauvais mot de passe -> 401
+        assert (
+            c.post(
+                "/api/auth/login",
+                json={"email": "admin@iliacode.ma", "password": "wrong"},
+            ).status_code
+            == 401
+        )
+
+        # 3. Connexion Admin -> cree un profil stagiaire
+        login_admin = c.post(
+            "/api/auth/login",
+            json={"email": "admin@iliacode.ma", "password": "AdminPass2026!"},
+        )
+        assert login_admin.status_code == 200
+        assert login_admin.json()["user"]["role"] == "admin"
+
+        created = c.post(
+            "/api/users",
+            params={"role": "admin"},
+            json={
+                "name": "Salma Stagiaire",
+                "email": "salma@iliacode.ma",
+                "role": "stagiaire",
+                "password": "SalmaPass2026",
+            },
+        )
+        assert created.status_code == 201
+        uid = created.json()["id"]
+        assert created.json()["role"] == "stagiaire"
+        assert "password_hash" not in created.json()
+
+        # 4. Deconnexion Admin -> connexion Salma (stagiaire)
+        assert c.post("/api/auth/logout").status_code == 200
+        assert c.get("/api/auth/me").json()["authenticated"] is False
+
+        login_salma = c.post(
+            "/api/auth/login",
+            json={"email": "salma@iliacode.ma", "password": "SalmaPass2026"},
+        )
+        assert login_salma.status_code == 200
+        assert login_salma.json()["user"]["role"] == "stagiaire"
+
+        # 5. Stagiaire peut ouvrir sa session stagiaire mais NE PEUT PAS usurper admin/dev (403)
+        assert c.get("/api/sessions", params={"role": "stagiaire"}).status_code == 200
+        assert c.get("/api/sessions", params={"role": "admin"}).status_code == 403
+        assert c.get("/api/users", params={"role": "admin"}).status_code == 403
+
+        # 6. Admin se reconnecte et supprime le profil
+        c.post("/api/auth/logout")
+        c.post(
+            "/api/auth/login",
+            json={"email": "admin@iliacode.ma", "password": "AdminPass2026!"},
+        )
+        assert c.delete(f"/api/users/{uid}", params={"role": "admin"}).status_code == 200

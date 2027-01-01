@@ -15,15 +15,36 @@ router = APIRouter(prefix="/api")
 
 def owner(
     ilia_user: str | None = Cookie(default=None),
+    ilia_session: str | None = Cookie(default=None),
     request: Request = None,  # type: ignore[assignment]
 ):
-    # En JWT, seul Bearer est accepté; en local, le cookie conservé reste inchangé.
-    if os.getenv("B6_AUTH_MODE", "local") == "jwt":
+    auth_mode = os.getenv("B6_AUTH_MODE", "local")
+    # En JWT, seul Bearer est accepté.
+    if auth_mode == "jwt":
         if request is None:
             raise HTTPException(401, "JWT authentication required")
         account = verify_access_token(request)
         request.state.auth_principal = account
         return sha256(account["username"].encode()).hexdigest()
+
+    # En mode users (comptes créés par l'Admin), session HttpOnly liée à la table users.
+    if auth_mode == "users":
+        if not ilia_session or len(ilia_session) != 64:
+            raise HTTPException(401, "Authentication required")
+        token_hash = sha256(ilia_session.encode()).hexdigest()
+        with database() as db:
+            row = db.execute(
+                "SELECT u.id, u.name, u.email, u.role "
+                "FROM auth_sessions s JOIN users u ON u.id = s.user_id "
+                "WHERE s.token_hash = ?",
+                (token_hash,),
+            ).fetchone()
+        if not row:
+            raise HTTPException(401, "Authentication required")
+        principal = dict(row)
+        if request is not None:
+            request.state.auth_principal = principal
+        return principal["id"]
 
     if not ilia_user or len(ilia_user) != 64:
         raise HTTPException(401, "Initialize the local workspace")
@@ -35,13 +56,14 @@ def owner(
 
 
 def resolve_request_role(request: Request, requested_role: str):
-    # En JWT, le role vient du compte serveur et doit correspondre exactement à la requête.
-    if os.getenv("B6_AUTH_MODE", "local") != "jwt":
+    # En JWT / users, le role vient du compte serveur et doit correspondre exactement à la requête.
+    auth_mode = os.getenv("B6_AUTH_MODE", "local")
+    if auth_mode not in {"jwt", "users"}:
         return resolve_role(requested_role)
 
     principal = getattr(request.state, "auth_principal", None)
     if principal is None:
-        raise HTTPException(401, "JWT authentication required")
+        raise HTTPException(401, "Authentication required")
     server_role = principal["role"]
     if not isinstance(requested_role, str) or requested_role.strip() != server_role:
         raise HTTPException(403, "Role does not match the authenticated account")

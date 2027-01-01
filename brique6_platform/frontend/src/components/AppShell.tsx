@@ -8,7 +8,6 @@ import {
   ShieldCheck,
   Settings as SettingsIcon,
   Plus,
-  Terminal,
   PanelRight,
   ChevronRight,
   ChevronLeft,
@@ -17,10 +16,12 @@ import {
   Star,
   Sun,
   Moon,
+  LogOut,
 } from "lucide-react";
 import {
   workspace,
   roles,
+  type AuthUser,
   type Role,
   type Page,
   type Session,
@@ -32,6 +33,7 @@ import { ChatWorkspace } from "./ChatWorkspace";
 import { Repository, type Target } from "./Repository";
 import { Observatory } from "./Observatory";
 import { Settings } from "./Settings";
+import { LoginScreen } from "./LoginScreen";
 
 const items = [
   { name: "Chat", icon: LayoutGrid },
@@ -46,6 +48,9 @@ export function AppShell() {
     // Kept here because Shell remounts when the role changes
     [page, setPage] = useState<Page>("Chat"),
     [status, setStatus] = useState<Status | null>(null),
+    [authMode, setAuthMode] = useState<string>("local"),
+    [currentUser, setCurrentUser] = useState<AuthUser | null>(null),
+    [authChecked, setAuthChecked] = useState(false),
     [attempt, setAttempt] = useState(0),
     [error, setError] = useState("");
 
@@ -53,20 +58,81 @@ export function AppShell() {
     let active = true;
     const api = workspace("dev");
     api
-      .identity()
-      .then(() => api.status())
-      .then((s) => active && setStatus(s))
-      .catch((e) => active && setError(String(e)));
+      .authMe()
+      .then(async (auth) => {
+        if (!active) return;
+        setAuthMode(auth.auth_mode);
+        if (auth.auth_mode === "users") {
+          if (auth.authenticated && auth.user) {
+            setCurrentUser(auth.user);
+            setRole(auth.user.role);
+            const s = await api.status();
+            if (active) setStatus(s);
+          } else {
+            setCurrentUser(null);
+            setStatus(null);
+          }
+          if (active) setAuthChecked(true);
+          return;
+        }
+        await api.identity();
+        const s = await api.status();
+        if (active) {
+          setCurrentUser(null);
+          setStatus(s);
+          setAuthChecked(true);
+        }
+      })
+      .catch((e) => {
+        if (active) {
+          setError(String(e));
+          setAuthChecked(true);
+        }
+      });
     return () => {
       active = false;
     };
   }, [attempt]);
 
+  async function handleLoggedIn(user: AuthUser) {
+    setCurrentUser(user);
+    setRole(user.role);
+    setPage("Chat");
+    setError("");
+    try {
+      const s = await workspace(user.role).status();
+      setStatus(s);
+    } catch (e) {
+      setError(String(e));
+    }
+  }
+
+  async function handleLogout() {
+    try {
+      await workspace(role).authLogout();
+    } catch {
+      // Ignore network errors during logout
+    }
+    setCurrentUser(null);
+    setStatus(null);
+    setPage("Chat");
+  }
+
+  if (authChecked && authMode === "users" && !currentUser) {
+    return <LoginScreen onLoggedIn={handleLoggedIn} />;
+  }
+
   if (!status)
     return (
       <div className="boot">
-        <div className="hero-icon">
-          <Terminal size={26} />
+        <div className="hero-icon" style={{ padding: 0, overflow: "hidden" }}>
+          <img
+            src="/logo_ilia_code.jpeg"
+            alt="ILIACode"
+            width={56}
+            height={56}
+            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          />
         </div>
         <h1>ILIACode</h1>
         <p>{error || "Connecting to your workspace…"}</p>
@@ -87,12 +153,15 @@ export function AppShell() {
   return (
     <MotionConfig reducedMotion="user">
       <Shell
-        key={role}
+        key={`${role}-${currentUser?.id ?? "local"}`}
         role={role}
         setRole={setRole}
         page={page}
         setPage={setPage}
         status={status}
+        authMode={authMode}
+        currentUser={currentUser}
+        onLogout={handleLogout}
         onRefreshStatus={() =>
           workspace(role)
             .status()
@@ -131,6 +200,9 @@ function Shell({
   page,
   setPage,
   status,
+  authMode,
+  currentUser,
+  onLogout,
   onRefreshStatus,
 }: {
   role: Role;
@@ -138,6 +210,9 @@ function Shell({
   page: Page;
   setPage: (p: Page) => void;
   status: Status;
+  authMode: string;
+  currentUser: AuthUser | null;
+  onLogout: () => void;
   onRefreshStatus: () => void;
 }) {
   const [sessions, setSessions] = useState<Session[]>([]),
@@ -444,15 +519,34 @@ function Shell({
           </div>
 
           <div className="header-brand">
-            <span className="brand-dots">
-              <Terminal size={13} />
-            </span>
+            <img
+              src="/logo_ilia_code.jpeg"
+              alt="ILIACode"
+              width={26}
+              height={26}
+              style={{
+                borderRadius: 6,
+                objectFit: "cover",
+                border: "1px solid var(--border)",
+              }}
+            />
             <span>
               ILIA<span style={{ fontWeight: 420, color: "var(--muted)" }}>Code</span>
             </span>
           </div>
 
           <div className="header-right">
+            {authMode === "users" && currentUser && (
+              <button
+                type="button"
+                className="circle-btn"
+                title={`Déconnexion (${currentUser.name})`}
+                aria-label="Déconnexion"
+                onClick={onLogout}
+              >
+                <LogOut size={15} />
+              </button>
+            )}
             <button
               type="button"
               className="circle-btn"
@@ -527,6 +621,9 @@ function Shell({
               selectedModel={selectedModel}
               onSelectModel={setSelectedModel}
               onRefreshStatus={onRefreshStatus}
+              authMode={authMode}
+              currentUser={currentUser}
+              onLogout={onLogout}
             />
           ) : (
             <Observatory key={page} page={page} role={role} status={status} />
@@ -555,11 +652,15 @@ function Shell({
 
         <button
           className="rail-avatar"
-          title={`Role: ${roles[role]} · Open Settings`}
+          title={
+            currentUser
+              ? `${currentUser.name} (${roles[role]}) · Settings`
+              : `Role: ${roles[role]} · Open Settings`
+          }
           aria-label={`Current role ${roles[role]}`}
           onClick={() => navigate("Settings")}
         >
-          {roles[role].slice(0, 2).toUpperCase()}
+          {(currentUser?.name || roles[role]).slice(0, 2).toUpperCase()}
         </button>
       </aside>
     </div>

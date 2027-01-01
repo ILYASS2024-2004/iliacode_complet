@@ -96,7 +96,7 @@ def _observe_stage(metrics, stage: str, active_mode: str, started: float) -> Non
 
 
 def prepare_chat(req, user, tasks, provider_factory=provider, summarize=update_memory):
-    if os.getenv("B6_AUTH_MODE", "local") != "jwt":
+    if os.getenv("B6_AUTH_MODE", "local") not in {"jwt", "users"}:
         req.role = resolve_role(req.role)
     active_mode = mode()
     state = resources.get()

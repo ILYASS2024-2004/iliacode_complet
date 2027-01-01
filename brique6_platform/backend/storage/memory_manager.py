@@ -1,13 +1,52 @@
+import hashlib
+import hmac
 import json
 import os
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
+from secrets import token_hex
 from uuid import uuid4
 
 from fastapi import HTTPException
 
 from ..config import BACKEND_DIR, mode
+
+
+def hash_user_password(password: str, salt: str | None = None) -> tuple[str, str]:
+    """Derive a PBKDF2-SHA256 password hash with a per-user salt."""
+    used_salt = salt or token_hex(16)
+    digest = hashlib.pbkdf2_hmac(
+        "sha256",
+        password.encode("utf-8"),
+        used_salt.encode("utf-8"),
+        200_000,
+    ).hex()
+    return digest, used_salt
+
+
+def verify_user_password(password: str, salt: str, expected_hash: str) -> bool:
+    if not password or not salt or not expected_hash:
+        return False
+    digest, _ = hash_user_password(password, salt)
+    return hmac.compare_digest(digest, expected_hash)
+
+
+def ensure_default_admin(db: sqlite3.Connection) -> None:
+    """Create the initial Admin account when B6_AUTH_MODE=users and none exists."""
+    if os.getenv("B6_AUTH_MODE", "local") != "users":
+        return
+    existing = db.execute("SELECT 1 FROM users WHERE role='admin' LIMIT 1").fetchone()
+    if existing:
+        return
+    email = os.getenv("B6_ADMIN_EMAIL", "admin@iliacode.ma").strip().lower()
+    name = os.getenv("B6_ADMIN_NAME", "Admin ILIACode").strip() or "Admin ILIACode"
+    password = os.getenv("B6_ADMIN_PASSWORD", "Admin@ILIACode2026")
+    pwd_hash, pwd_salt = hash_user_password(password)
+    db.execute(
+        "INSERT OR IGNORE INTO users(id, name, email, role, password_hash, password_salt) VALUES(?,?,?,?,?,?)",
+        (uuid4().hex, name, email, "admin", pwd_hash, pwd_salt),
+    )
 
 
 @contextmanager
@@ -22,9 +61,16 @@ def database():
         CREATE TABLE IF NOT EXISTS edits(sid TEXT, path TEXT, content TEXT, PRIMARY KEY(sid,path));
         CREATE TABLE IF NOT EXISTS turns(seq INTEGER PRIMARY KEY, sid TEXT, question TEXT, result TEXT);
         CREATE TABLE IF NOT EXISTS archives(seq INTEGER PRIMARY KEY,user_id TEXT,role TEXT,response TEXT);
-        CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE, role TEXT NOT NULL, created TEXT DEFAULT CURRENT_TIMESTAMP);
+        CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE, role TEXT NOT NULL, password_hash TEXT NOT NULL DEFAULT '', password_salt TEXT NOT NULL DEFAULT '', created TEXT DEFAULT CURRENT_TIMESTAMP);
+        CREATE TABLE IF NOT EXISTS auth_sessions(token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, created TEXT DEFAULT CURRENT_TIMESTAMP);
         CREATE TABLE IF NOT EXISTS audit(seq INTEGER PRIMARY KEY, user_id TEXT, role TEXT, event TEXT, detail TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP);
         """)
+        cols = {r[1] for r in db.execute("PRAGMA table_info(users)").fetchall()}
+        if "password_hash" not in cols:
+            db.execute("ALTER TABLE users ADD COLUMN password_hash TEXT NOT NULL DEFAULT ''")
+        if "password_salt" not in cols:
+            db.execute("ALTER TABLE users ADD COLUMN password_salt TEXT NOT NULL DEFAULT ''")
+        ensure_default_admin(db)
         with db:
             yield db
     finally:

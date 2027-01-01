@@ -3,6 +3,7 @@ import { useState } from "react";
 import {
   Cpu,
   KeyRound,
+  LogOut,
   RefreshCw,
   ShieldCheck,
   CheckCircle2,
@@ -12,6 +13,7 @@ import { Users } from "./Users";
 import {
   workspace,
   roles,
+  type AuthUser,
   type Role,
   type Status,
   type ProviderCheck,
@@ -25,6 +27,9 @@ export function Settings({
   selectedModel,
   onSelectModel,
   onRefreshStatus,
+  authMode = "local",
+  currentUser = null,
+  onLogout,
 }: {
   role: Role;
   onSelectRole: (r: Role) => void;
@@ -33,6 +38,9 @@ export function Settings({
   selectedModel: string;
   onSelectModel: (m: string) => void;
   onRefreshStatus: () => void;
+  authMode?: string;
+  currentUser?: AuthUser | null;
+  onLogout?: () => void;
 }) {
   const [probe, setProbe] = useState<ProviderCheck | null>(null);
   const [checking, setChecking] = useState(false);
@@ -159,22 +167,49 @@ export function Settings({
               ))}
             </select>
           </div>
-          <div className="pair">
-            <span>Active demo role</span>
-            <select
-              className="setting-select"
-              aria-label="Workspace role"
-              disabled={busy}
-              value={role}
-              onChange={(e) => onSelectRole(e.target.value as Role)}
-            >
-              {Object.entries(roles).map(([k, v]) => (
-                <option key={k} value={k}>
-                  {v}
-                </option>
-              ))}
-            </select>
-          </div>
+          {authMode === "users" && currentUser ? (
+            <>
+              <div className="pair">
+                <span>Compte connecté</span>
+                <b>
+                  {currentUser.name} ({currentUser.email})
+                </b>
+              </div>
+              <div className="pair">
+                <span>Rôle attribué (serveur)</span>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <span className="badge ok">{roles[currentUser.role]}</span>
+                  {onLogout && (
+                    <button
+                      type="button"
+                      className="secondary"
+                      onClick={onLogout}
+                      style={{ padding: "4px 10px" }}
+                    >
+                      <LogOut size={12} /> Déconnexion
+                    </button>
+                  )}
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="pair">
+              <span>Active demo role</span>
+              <select
+                className="setting-select"
+                aria-label="Workspace role"
+                disabled={busy}
+                value={role}
+                onChange={(e) => onSelectRole(e.target.value as Role)}
+              >
+                {Object.entries(roles).map(([k, v]) => (
+                  <option key={k} value={k}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
         </div>
 
         <div className="card">
@@ -210,7 +245,9 @@ export function Settings({
         </div>
       </div>
 
-      {role === "admin" && <Users />}
+      {role === "admin" && (
+        <Users currentUserId={currentUser?.id} authMode={authMode} />
+      )}
 
       <div className="card">
         <h2>

@@ -438,8 +438,14 @@ export function ChatWorkspace({
     return (
       <div className="assistant-row">
         <div className="assistant-gutter">
-          <div className="gutter-emblem" title="ILIACode">
-            <Terminal size={16} />
+          <div className="gutter-emblem" title="ILIACode" style={{ padding: 0, overflow: "hidden" }}>
+            <img
+              src="/logo_ilia_code.jpeg"
+              alt="ILIACode"
+              width={28}
+              height={28}
+              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+            />
           </div>
           <div className="gutter-pill">
             <button
@@ -849,8 +855,14 @@ export function ChatWorkspace({
           )}
           {history.turns.length === 0 && !question && (
             <div className="welcome">
-              <div className="hero-icon">
-                <Terminal size={28} />
+              <div className="hero-icon" style={{ padding: 0, overflow: "hidden" }}>
+                <img
+                  src="/logo_ilia_code.jpeg"
+                  alt="ILIACode"
+                  width={56}
+                  height={56}
+                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                />
               </div>
               <h1>What are we building?</h1>
               <p>
@@ -890,8 +902,14 @@ export function ChatWorkspace({
               </div>
               <div className="assistant-row">
                 <div className="assistant-gutter">
-                  <div className="gutter-emblem">
-                    <Terminal size={16} />
+                  <div className="gutter-emblem" style={{ padding: 0, overflow: "hidden" }}>
+                    <img
+                      src="/logo_ilia_code.jpeg"
+                      alt="ILIACode"
+                      width={28}
+                      height={28}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                    />
                   </div>
                 </div>
                 <div className="assistant-card">
