@@ -54,9 +54,10 @@ def construire_bloc_outils():
 # 4. REGLES AGENT - Séance 6
 # ==========================================
 
-REGLES_AGENT = """JSON STRICT (un seul objet, rien autour, jamais de ``` autour du JSON) :
+REGLES_AGENT = """JSON STRICT (un seul objet, rien autour, jamais de ``` autour du JSON).
+Dans "texte", utilise TOUJOURS \\n pour les sauts de ligne (jamais de retour ligne brut) :
 - Outil : {"type":"outil","nom":"<nom>","args":{...}}
-- Reponse : {"type":"reponse","texte":"<Markdown detaille>","sources":["fichier:debut-fin"]}"""
+- Reponse : {"type":"reponse","texte":"### Rôle\\nExplication claire.\\n\\n```python\\ndef exemple(x: int) -> int:\\n    return x + 1\\n```\\n\\n- **Paramètre** : `x`","sources":["fichier:debut-fin"]}"""
 
 
 # ==========================================
