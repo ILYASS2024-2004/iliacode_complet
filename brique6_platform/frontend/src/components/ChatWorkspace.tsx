@@ -301,8 +301,6 @@ type Props = {
   history: History;
   status: Status;
   selectedModel: string;
-  samplingParams: SamplingParams;
-  samplingCustom: boolean;
   refresh: () => Promise<void>;
   open: (path: string, line: number, diff?: Diff, endLine?: number) => void;
   busy: (v: boolean) => void;
@@ -313,8 +311,6 @@ export function ChatWorkspace({
   history,
   status,
   selectedModel,
-  samplingParams,
-  samplingCustom,
   refresh,
   open,
   busy,
@@ -379,9 +375,6 @@ export function ChatWorkspace({
           type_demande: intent || null,
           question: q,
           model: isExternal ? selectedModel : undefined,
-          temperature: samplingCustom ? samplingParams.temperature : undefined,
-          top_p: samplingCustom ? samplingParams.top_p : undefined,
-          max_tokens: samplingCustom ? samplingParams.max_tokens : undefined,
           allow_external_free_text: isExternal ? allowFreeText : false,
         },
         abort.signal,

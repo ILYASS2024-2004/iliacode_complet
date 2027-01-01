@@ -228,7 +228,14 @@ def chercher_dans_depot(role, requete, top_k=3):
         return {"resultat": "Aucun passage trouve dans le depot.", **metadata}
     sources = [f"{p['source']}:{p['lignes'][0]}-{p['lignes'][1]}" for p in passages]
     part = BUDGET // len(passages) - 5
-    blocs = [_borner([f"[{s}]", *p["texte"].splitlines()], part)[0] for s, p in zip(sources, passages)]
+    blocs = [
+        _borner(
+            [f"[{s}]", *p["texte"].splitlines()],
+            part,
+            "[tronque : {n} lignes de plus, appelle lire_fichier pour lire tout le code]",
+        )[0]
+        for s, p in zip(sources, passages)
+    ]
     return {"resultat": "\n\n".join(blocs), "sources": sources,
             "_passages": passages, **metadata}
 

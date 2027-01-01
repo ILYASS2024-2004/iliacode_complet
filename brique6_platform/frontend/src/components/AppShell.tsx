@@ -27,7 +27,6 @@ import {
   type History,
   type Status,
   type Diff,
-  type SamplingParams,
 } from "../api";
 import { ChatWorkspace } from "./ChatWorkspace";
 import { Repository, type Target } from "./Repository";
@@ -105,37 +104,6 @@ export function AppShell() {
   );
 }
 
-const DEFAULT_PARAMS: SamplingParams = {
-  temperature: 0.2,
-  top_p: 0.95,
-  max_tokens: 512,
-};
-
-function readParams(): SamplingParams {
-  if (typeof window === "undefined") return DEFAULT_PARAMS;
-  try {
-    const raw = window.localStorage.getItem("iliacode.params");
-    if (!raw) return DEFAULT_PARAMS;
-    const p = JSON.parse(raw) as Partial<SamplingParams>;
-    return {
-      temperature:
-        typeof p.temperature === "number" && p.temperature >= 0 && p.temperature <= 2
-          ? p.temperature
-          : DEFAULT_PARAMS.temperature,
-      top_p:
-        typeof p.top_p === "number" && p.top_p >= 0.05 && p.top_p <= 1
-          ? p.top_p
-          : DEFAULT_PARAMS.top_p,
-      max_tokens:
-        typeof p.max_tokens === "number" && p.max_tokens >= 64 && p.max_tokens <= 4096
-          ? Math.round(p.max_tokens)
-          : DEFAULT_PARAMS.max_tokens,
-    };
-  } catch {
-    return DEFAULT_PARAMS;
-  }
-}
-
 function readTheme(): "light" | "dark" {
   if (typeof window === "undefined") return "light";
   try {
@@ -183,22 +151,9 @@ function Shell({
     [histTab, setHistTab] = useState<"recent" | "saved">("recent"),
     [savedIds, setSavedIds] = useState<string[]>(() => readSaved(role)),
     [theme, setTheme] = useState<"light" | "dark">(readTheme),
-    [samplingParams, setSamplingParams] = useState<SamplingParams>(readParams),
-    [samplingCustom, setSamplingCustom] = useState(false),
     [selectedModel, setSelectedModel] = useState(
       status.model || (status.mode === "api_demo" ? "deepseek-flash" : "mock-simulator"),
     );
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(
-        "iliacode.params",
-        JSON.stringify(samplingParams),
-      );
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [samplingParams]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -545,8 +500,6 @@ function Shell({
               status={status}
               role={role}
               selectedModel={selectedModel}
-              samplingParams={samplingParams}
-              samplingCustom={samplingCustom}
               refresh={async () => {
                 await refresh();
                 setSessions(await api.sessions());
@@ -574,15 +527,6 @@ function Shell({
               selectedModel={selectedModel}
               onSelectModel={setSelectedModel}
               onRefreshStatus={onRefreshStatus}
-              samplingParams={samplingParams}
-              onChangeParams={(p) => {
-                setSamplingParams(p);
-                setSamplingCustom(true);
-              }}
-              onResetParams={() => {
-                setSamplingParams(DEFAULT_PARAMS);
-                setSamplingCustom(false);
-              }}
             />
           ) : (
             <Observatory key={page} page={page} role={role} status={status} />

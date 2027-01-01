@@ -66,6 +66,7 @@ REGLES_AGENT = """
 6. Choix strict des outils (avant de conclure) :
    - Question sur un ticket (ex: TCK-...), une règle, une convention, un bug, un PDF ou un sujet du dépôt -> appelle D'ABORD `chercher_dans_depot` avec une requête descriptive complète (mots-clés + identifiant, ex: "ticket TCK-1004 diagnostic resolution", jamais juste un code isolé).
    - Question sur un fichier ou une fonction nommée -> appelle `lire_fichier` (avec `symbole` si connu ; sinon lis le plan puis rappelle avec `symbole` ou `debut`/`fin`).
+   - Extrait de code tronqué : si `chercher_dans_depot` renvoie un extrait marqué `[tronque` ou ne montre que la signature/docstring d'une fonction, appelle OBLIGATOIREMENT `lire_fichier(chemin=..., symbole=...)` au tour suivant pour lire tout le corps réel de la fonction avant de l'expliquer ou d'afficher son code. Ne devine JAMAIS les lignes coupées.
    - Demande d'exécuter ou vérifier des tests -> appelle OBLIGATOIREMENT `lancer_tests` (n'annonce jamais un résultat sans l'avoir exécuté).
    - Demande de correction de code -> lis D'ABORD la fonction avec `lire_fichier`, puis appelle `proposer_correction` (ne modifie jamais les fichiers).
    - Salutation ou fonction générique hors dépôt (ex: "bonjour", "écris somme(a, b)") -> réponds directement sans outil (`"sources":[]`).

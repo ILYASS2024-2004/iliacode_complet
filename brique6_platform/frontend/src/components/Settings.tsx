@@ -4,9 +4,7 @@ import {
   Cpu,
   KeyRound,
   RefreshCw,
-  RotateCcw,
   ShieldCheck,
-  SlidersHorizontal,
   CheckCircle2,
   AlertTriangle,
 } from "lucide-react";
@@ -15,7 +13,6 @@ import {
   workspace,
   roles,
   type Role,
-  type SamplingParams,
   type Status,
   type ProviderCheck,
 } from "../api";
@@ -28,9 +25,6 @@ export function Settings({
   selectedModel,
   onSelectModel,
   onRefreshStatus,
-  samplingParams,
-  onChangeParams,
-  onResetParams,
 }: {
   role: Role;
   onSelectRole: (r: Role) => void;
@@ -39,9 +33,6 @@ export function Settings({
   selectedModel: string;
   onSelectModel: (m: string) => void;
   onRefreshStatus: () => void;
-  samplingParams: SamplingParams;
-  onChangeParams: (p: SamplingParams) => void;
-  onResetParams: () => void;
 }) {
   const [probe, setProbe] = useState<ProviderCheck | null>(null);
   const [checking, setChecking] = useState(false);
@@ -220,97 +211,6 @@ export function Settings({
       </div>
 
       {role === "admin" && <Users />}
-
-      <div className="card">
-        <div className="param-card-head">
-          <h2>
-            <SlidersHorizontal size={16} /> Generation parameters
-          </h2>
-          <button
-            type="button"
-            className="param-reset"
-            onClick={onResetParams}
-            title="Reset to B1 calibrated defaults (0.2 / 0.95 / 512)"
-          >
-            <RotateCcw size={11} />
-            Reset
-          </button>
-        </div>
-
-        <div className="param-group">
-          <div className="param-item">
-            <div className="param-head">
-              <label htmlFor="param-temperature">Temperature</label>
-              <span className="param-value">
-                {samplingParams.temperature.toFixed(2)}
-              </span>
-            </div>
-            <input
-              id="param-temperature"
-              className="param-slider"
-              type="range"
-              min={0}
-              max={2}
-              step={0.05}
-              value={samplingParams.temperature}
-              onChange={(e) =>
-                onChangeParams({
-                  ...samplingParams,
-                  temperature: Number(e.target.value),
-                })
-              }
-            />
-          </div>
-
-          <div className="param-item">
-            <div className="param-head">
-              <label htmlFor="param-top-p">Top-p</label>
-              <span className="param-value">
-                {samplingParams.top_p.toFixed(2)}
-              </span>
-            </div>
-            <input
-              id="param-top-p"
-              className="param-slider"
-              type="range"
-              min={0.05}
-              max={1}
-              step={0.05}
-              value={samplingParams.top_p}
-              onChange={(e) =>
-                onChangeParams({
-                  ...samplingParams,
-                  top_p: Number(e.target.value),
-                })
-              }
-            />
-          </div>
-
-          <div className="param-item">
-            <div className="param-head">
-              <label htmlFor="param-max-tokens">Max tokens</label>
-              <span className="param-value">
-                {samplingParams.max_tokens}
-              </span>
-            </div>
-            <input
-              id="param-max-tokens"
-              className="param-slider"
-              type="range"
-              min={64}
-              max={2048}
-              step={64}
-              value={samplingParams.max_tokens}
-              onChange={(e) =>
-                onChangeParams({
-                  ...samplingParams,
-                  max_tokens: Number(e.target.value),
-                })
-              }
-            />
-          </div>
-        </div>
-      </div>
 
       <div className="card">
         <h2>
