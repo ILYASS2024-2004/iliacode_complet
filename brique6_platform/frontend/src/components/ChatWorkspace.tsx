@@ -24,6 +24,8 @@ import {
   ChevronDown,
   ExternalLink,
   Play,
+  RefreshCw,
+  Trash2,
 } from "lucide-react";
 import {
   stream,
@@ -300,6 +302,7 @@ type Props = {
   status: Status;
   selectedModel: string;
   samplingParams: SamplingParams;
+  samplingCustom: boolean;
   refresh: () => Promise<void>;
   open: (path: string, line: number, diff?: Diff, endLine?: number) => void;
   busy: (v: boolean) => void;
@@ -311,6 +314,7 @@ export function ChatWorkspace({
   status,
   selectedModel,
   samplingParams,
+  samplingCustom,
   refresh,
   open,
   busy,
@@ -340,8 +344,16 @@ export function ChatWorkspace({
 
   const isExternal = status.mode === "api_demo";
   const [allowFreeText, setAllowFreeText] = useState(false);
+  const [memoryBusy, setMemoryBusy] = useState(false);
+  const summaryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => () => controller.current?.abort(), []);
+  useEffect(
+    () => () => {
+      controller.current?.abort();
+      if (summaryTimer.current) clearTimeout(summaryTimer.current);
+    },
+    [],
+  );
   useEffect(() => {
     tail.current?.scrollIntoView({ block: "nearest" });
   }, [live, history.turns.length]);
@@ -367,9 +379,9 @@ export function ChatWorkspace({
           type_demande: intent || null,
           question: q,
           model: isExternal ? selectedModel : undefined,
-          temperature: samplingParams.temperature,
-          top_p: samplingParams.top_p,
-          max_tokens: samplingParams.max_tokens,
+          temperature: samplingCustom ? samplingParams.temperature : undefined,
+          top_p: samplingCustom ? samplingParams.top_p : undefined,
+          max_tokens: samplingCustom ? samplingParams.max_tokens : undefined,
           allow_external_free_text: isExternal ? allowFreeText : false,
         },
         abort.signal,
@@ -405,6 +417,10 @@ export function ChatWorkspace({
       await refresh();
       setQuestion("");
       setMeta(null);
+      if (summaryTimer.current) clearTimeout(summaryTimer.current);
+      summaryTimer.current = setTimeout(() => {
+        void refresh();
+      }, 2500);
     } catch (e) {
       setError(abort.signal.aborted ? "Generation stopped." : String(e));
       setPrompt(q);
@@ -777,6 +793,67 @@ export function ChatWorkspace({
     <div className="chat-split">
       <section className="chat">
         <div className="thread">
+          {(history.turns.length > 0 || Boolean(history.summary)) && (
+            <details className="tool-activity" style={{ marginBottom: 14 }}>
+              <summary>
+                <span className="tool-summary-left">
+                  <BookOpen size={14} />
+                  <span>
+                    Mémoire · Résumé de la conversation ({history.turns.length}{" "}
+                    {history.turns.length > 1 ? "tours" : "tour"})
+                  </span>
+                </span>
+                <span className="badge">
+                  {history.summary ? "Résumé prêt" : "En cours…"}
+                </span>
+              </summary>
+              <div style={{ padding: "10px 12px", fontSize: 13, lineHeight: 1.5 }}>
+                <p style={{ margin: "0 0 10px", whiteSpace: "pre-wrap" }} dir="auto">
+                  {history.summary ||
+                    "Le résumé de la conversation est en cours de génération en arrière-plan. Cliquez sur Actualiser dans quelques secondes."}
+                </p>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  <button
+                    type="button"
+                    className="secondary"
+                    disabled={memoryBusy || running}
+                    onClick={async () => {
+                      setMemoryBusy(true);
+                      try {
+                        await refresh();
+                      } finally {
+                        setMemoryBusy(false);
+                      }
+                    }}
+                  >
+                    <RefreshCw size={12} /> Actualiser le résumé
+                  </button>
+                  <button
+                    type="button"
+                    className="secondary"
+                    disabled={memoryBusy || running}
+                    onClick={async () => {
+                      if (
+                        !window.confirm(
+                          "Effacer le résumé et l'historique actif de cette conversation ?",
+                        )
+                      )
+                        return;
+                      setMemoryBusy(true);
+                      try {
+                        await workspace(role, history.id).clearMemory();
+                        await refresh();
+                      } finally {
+                        setMemoryBusy(false);
+                      }
+                    }}
+                  >
+                    <Trash2 size={12} /> Effacer la mémoire
+                  </button>
+                </div>
+              </div>
+            </details>
+          )}
           {history.turns.length === 0 && !question && (
             <div className="welcome">
               <div className="hero-icon">

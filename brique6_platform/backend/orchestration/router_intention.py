@@ -2,20 +2,49 @@ import re
 
 from ..config import SETTINGS
 
-INTENT_RULES = (
-    (
-        "agent_outil",
-        r"run|lance|شغل|chgh?el|corrig|fix|répar|selleh|صلح|صلّح|search|cherche",
-    ),
-    ("tests", r"test|اختبار|جرّب|jerr?eb|jereb"),
-    ("fonction", r"fonction|function|write|implément|kteb|كتب|دالة"),
+_AGENT_OUTIL_RE = re.compile(
+    r"\b(?:run|lance\w*|ex[ée]cut\w*|pytest|corrig\w*|fix\w*|patch\w*|r[ée]par\w*|"
+    r"selleh|salla7|chgh?el|search|cherch\w*|lister|lis|lire\s+(?:le\s+)?fichier|"
+    r"inspect\w*|ouvre|diff)\b|propos\w*\s+(?:une\s+|un\s+)?(?:correct\w*|patch|diff)|"
+    r"شغل|صلح|صلّح",
+    re.I,
+)
+_TESTS_RE = re.compile(
+    r"test\w*|unitaire|assert|اختبار|جرّب|jerr?eb|jereb",
+    re.I,
+)
+_EXPLICATION_RE = re.compile(
+    r"expli[qu]{2}\w*|explain|chre[7h]|chra[7h]|شرح|فسر|d[ée]cri\w*|r[ée]sum\w*|"
+    r"what\s+does|que\s+fait|[àa]\s+quoi\s+sert|comment\s+fonctionne|c'?est\s+quoi|"
+    r"pourquoi|ach\s+katdir|chno\s+katdir|que\s+s'?est-il",
+    re.I,
+)
+_CREATION_RE = re.compile(
+    r"\b(?:[ée]cri\w*|cr[ée]e\w*|cr[ée]er|write|impl[ée]ment\w*|g[ée]n[èe]r\w*|"
+    r"cod[ae]r|kteb|sawb)\b|كتب|صاوب",
+    re.I,
+)
+_FONCTION_RE = re.compile(
+    r"fonctio\w*|function|\bdef\s+\w|[ée]cri\w*|cr[ée]e\w*|cr[ée]er|write|"
+    r"impl[ée]ment\w*|g[ée]n[èe]r\w*|code\s+(?:de\s+la|d'une|une|un)|kteb|كتب|دالة|صاوب|sawb",
+    re.I,
 )
 
 
-def detecter_type(question):
-    for intent, pattern in INTENT_RULES:
-        if re.search(pattern, question, re.I):
-            return intent
+def detecter_type(question: str) -> str:
+    """Route la demande vers l'intention la plus pertinente (FR/EN/Darija/AR, tolérant aux fautes)."""
+    text = (question or "").strip()
+    if not text:
+        return "explication"
+    if _AGENT_OUTIL_RE.search(text):
+        return "agent_outil"
+    if _TESTS_RE.search(text):
+        return "tests"
+    # "explique la fonction" / "chre7 liya l-fonction" -> explication (sauf verbe explicite d'écriture)
+    if _EXPLICATION_RE.search(text) and not _CREATION_RE.search(text):
+        return "explication"
+    if _FONCTION_RE.search(text):
+        return "fonction"
     return "explication"
 
 

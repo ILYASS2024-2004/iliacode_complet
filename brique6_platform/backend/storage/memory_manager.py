@@ -59,6 +59,10 @@ def persist(owner, role, sid, question, result, elapsed, expected_revision):
             "INSERT INTO turns(sid,question,result) VALUES(?,?,?)",
             (sid, question, json.dumps(result)),
         )
+        if row["title"] == "New conversation":
+            auto_title = " ".join(question.split()).strip()[:56]
+            if auto_title:
+                db.execute("UPDATE sessions SET title=? WHERE id=?", (auto_title, sid))
         db.execute("UPDATE sessions SET rev=rev+1 WHERE id=?", (sid,))
         record(
             db,

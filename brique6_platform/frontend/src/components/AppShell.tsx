@@ -184,6 +184,7 @@ function Shell({
     [savedIds, setSavedIds] = useState<string[]>(() => readSaved(role)),
     [theme, setTheme] = useState<"light" | "dark">(readTheme),
     [samplingParams, setSamplingParams] = useState<SamplingParams>(readParams),
+    [samplingCustom, setSamplingCustom] = useState(false),
     [selectedModel, setSelectedModel] = useState(
       status.model || (status.mode === "api_demo" ? "deepseek-flash" : "mock-simulator"),
     );
@@ -545,7 +546,11 @@ function Shell({
               role={role}
               selectedModel={selectedModel}
               samplingParams={samplingParams}
-              refresh={refresh}
+              samplingCustom={samplingCustom}
+              refresh={async () => {
+                await refresh();
+                setSessions(await api.sessions());
+              }}
               busy={setBusy}
               open={open}
             />
@@ -570,8 +575,14 @@ function Shell({
               onSelectModel={setSelectedModel}
               onRefreshStatus={onRefreshStatus}
               samplingParams={samplingParams}
-              onChangeParams={setSamplingParams}
-              onResetParams={() => setSamplingParams(DEFAULT_PARAMS)}
+              onChangeParams={(p) => {
+                setSamplingParams(p);
+                setSamplingCustom(true);
+              }}
+              onResetParams={() => {
+                setSamplingParams(DEFAULT_PARAMS);
+                setSamplingCustom(false);
+              }}
             />
           ) : (
             <Observatory key={page} page={page} role={role} status={status} />
