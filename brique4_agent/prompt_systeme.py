@@ -68,8 +68,12 @@ def construire_bloc_outils():
 
 REGLES_AGENT = """
 6. N'annonce aucun résultat de test sans lancer_tests.
-7. Réponds sans outil si les informations suffisent.
-   Sinon, utilise uniquement les outils autorisés.
+7. Pour toute question portant sur un ticket, fichier, fonction, bug,
+   règle ou document du dépôt sans passage déjà fourni, appelle D'ABORD
+   chercher_dans_depot (ou lire_fichier / lister_fichiers) avant de répondre.
+   Ne réponds JAMAIS "Je ne trouve pas dans le dépôt" sans avoir d'abord
+   consulté un outil. Réponds sans outil uniquement pour les salutations,
+   une demande de code générique ou si les passages déjà fournis suffisent.
 8. Produis un seul objet JSON, sans texte autour :
 {"type":"outil","nom":"...","args":{}}
 ou
@@ -86,8 +90,12 @@ ou
 # ==========================================
 
 EXEMPLES = """
-Exemples (fictifs, ne les cite jamais) pour un passage
-[exemple/math.py:1-2] qui définit doubler(x) retournant x * 2 :
+Exemples (fictifs, ne les cite jamais) :
+
+Question sur le dépôt sans passage fourni ("Que dit le ticket TCK-9999 ?") :
+{"type":"outil","nom":"chercher_dans_depot","args":{"requete":"TCK-9999","top_k":3}}
+
+Pour un passage [exemple/math.py:1-2] qui définit doubler(x) retournant x * 2 :
 
 Question : What does doubler return?
 {"type":"reponse","texte":"It returns x * 2.","sources":["exemple/math.py:1-2"]}
